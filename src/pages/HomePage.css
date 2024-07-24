@@ -1,0 +1,40 @@
+.role-text-animation {
+  position: absolute;
+  opacity: 0;
+}
+
+.role-text-animation {
+  animation: fadeInOutRoles 6s infinite;
+}
+
+.role-text-animation:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.role-text-animation:nth-child(2) {
+  animation-delay: 3s;
+}
+
+@keyframes fadeInOutGreetings {
+  0%,
+  33.33%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInOutRoles {
+  0%,
+  50%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  45% {
+    opacity: 1;
+  }
+}
