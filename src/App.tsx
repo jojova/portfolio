@@ -1,7 +1,9 @@
+import HomePage from './pages/HomePage';
+
 function App() {
   return (
-    <div className="flex h-screen w-screen items-center justify-center bg-[#FF0000] text-white">
-      Hello World!
+    <div className="flex min-h-screen w-full items-center justify-center overflow-y-auto bg-[#1A2130] py-4">
+      <HomePage />
     </div>
   );
 }
