@@ -19,33 +19,28 @@ import { BiLogoPostgresql } from 'react-icons/bi';
 import { TbApi } from 'react-icons/tb';
 import { VscVscode } from 'react-icons/vsc';
 import profilePicture from '../assets/profilePicture.jpeg';
-import './HomePage.css';
 import Navbar from '../components/Navbar';
 import IntroductionCard from '../components/IntroductionCard';
 import SkillIconWithText from '../components/SkillIconWithText';
 
 const HomePage = () => {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-evenly gap-y-4">
+    <div className="flex w-full max-w-6xl flex-col items-center px-4 lg:px-0">
       {/* Top Section */}
-      <div className="flex h-[39%] w-[93%] justify-between rounded-xl">
+      <div className="flex w-full flex-col justify-between gap-4 lg:flex-row">
         <Navbar />
-
         <IntroductionCard />
-
-        {/* Image */}
         <img
           src={profilePicture}
           alt="Profile Picture"
-          className="pointer-events-none rounded-xl"
+          className="max-h-[200px] w-full rounded-xl object-contain lg:h-full lg:w-auto"
         />
       </div>
 
       {/* Bottom Section - Skills */}
-      <div className="flex h-fit w-[93%] flex-col items-center justify-around gap-y-4 rounded-xl bg-[#3D4365] p-4">
-        <h2 className="text-xl font-semibold text-white">Skills</h2>
-
-        <div className="grid grid-cols-4 grid-rows-4 gap-x-2 gap-y-8 lg:grid-cols-8 lg:grid-rows-2">
+      <div className="mt-4 w-full rounded-xl bg-[#3D4365] p-4">
+        <h2 className="text-center text-xl font-semibold text-white">Skills</h2>
+        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8">
           <SkillIconWithText icon={FaReact} hoverColor="#017FA5" text="React" />
           <SkillIconWithText
             icon={FaNodeJs}

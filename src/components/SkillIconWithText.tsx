@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 type SkillIconWithTextProps = {
   icon: React.ElementType;
-  hoverColor?: string;
+  hoverColor: string;
   text: string;
   isTextSmall?: boolean;
 };
