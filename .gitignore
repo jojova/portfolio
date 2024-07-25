@@ -25,3 +25,4 @@ dist-ssr
 src/assets/profilePicture.jpeg
 .firebaserc
 firebase.json
+src/assets/testImage.png

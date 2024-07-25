@@ -33,7 +33,7 @@ const HomePage = () => {
         <img
           src={profilePicture}
           alt="Profile Picture"
-          className="max-h-[200px] w-full rounded-xl object-contain lg:h-full lg:w-auto"
+          className="pointer-events-none my-auto max-h-[200px] w-full rounded-xl object-contain lg:h-full lg:w-auto"
         />
       </div>
 
