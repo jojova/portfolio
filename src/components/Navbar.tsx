@@ -1,15 +1,27 @@
+import { useState } from 'react';
 import { SiLinkedin, SiGithub, SiLeetcode } from 'react-icons/si';
 
 const Navbar = () => {
+  const [selectedPage, setSelectedPage] = useState('/');
+
   return (
     <div className="flex flex-col items-start justify-between gap-4 lg:w-[12.5%] lg:items-center">
-      <div className="text-md w-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center font-semibold text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6]">
+      <div
+        onClick={() => setSelectedPage('/')}
+        className={`text-md w-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center font-semibold text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6] ${selectedPage === '/' ? 'bg-[#DFD5D6] text-[#1A2130] hover:text-[#3D4365]' : ''}`}
+      >
         Home
       </div>
-      <div className="text-md w-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center font-semibold text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6]">
+      <div
+        onClick={() => setSelectedPage('/experience')}
+        className={`text-md w-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center font-semibold text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6] ${selectedPage === '/experience' ? 'bg-[#DFD5D6] text-[#1A2130] hover:text-[#3D4365]' : ''}`}
+      >
         Experience
       </div>
-      <div className="text-md w-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center font-semibold text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6]">
+      <div
+        onClick={() => setSelectedPage('/projects')}
+        className={`text-md w-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center font-semibold text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6] ${selectedPage === '/projects' ? 'bg-[#DFD5D6] text-[#1A2130] hover:text-[#3D4365]' : ''}`}
+      >
         Projects
       </div>
       <a
