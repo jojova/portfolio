@@ -7,6 +7,7 @@ import {
 } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import SkillsSection from './components/SkillsSection';
+import ExperienceSection from './components/ExperienceSection';
 import InProgressCard from './components/common/InProgressCard';
 
 const AppContent = () => {
@@ -19,9 +20,7 @@ const AppContent = () => {
 
       {/* Right Half - Conditionally Render Components */}
       {location.pathname === '/' && <SkillsSection />}
-      {location.pathname === '/experience' && (
-        <InProgressCard text="Experience" />
-      )}
+      {location.pathname === '/experience' && <ExperienceSection />}
       {location.pathname === '/projects' && <InProgressCard text="Projects" />}
     </div>
   );
