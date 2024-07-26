@@ -1,4 +1,4 @@
-import SkillIconWithText from './SkillIconWithText';
+import SkillIconWithText from './common/SkillIconWithText';
 import {
   FaReact,
   FaNodeJs,
@@ -20,7 +20,7 @@ import { BiLogoPostgresql } from 'react-icons/bi';
 import { TbApi } from 'react-icons/tb';
 import { VscVscode } from 'react-icons/vsc';
 
-const SkillsCard = () => {
+const SkillsSection = () => {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center rounded-xl bg-[#3D4365] p-4 lg:h-[92vh] lg:w-[71vw]">
       <h1 className="text-2xl font-semibold text-white">Skills</h1>
@@ -82,4 +82,4 @@ const SkillsCard = () => {
   );
 };
 
-export default SkillsCard;
+export default SkillsSection;

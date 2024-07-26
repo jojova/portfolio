@@ -1,4 +1,4 @@
-import workInProgress from '../assets/workInProgress.png';
+import workInProgress from '../../assets/workInProgress.png';
 
 type InProgressCardProps = {
   text: string;

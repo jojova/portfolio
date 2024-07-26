@@ -1,4 +1,4 @@
-import './IntroductionCard.css';
+import './styles/IntroductionCard.css';
 
 const IntroductionCard = () => {
   return (
