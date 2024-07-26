@@ -3,8 +3,12 @@ import IntroductionCard from '../components/IntroductionCard';
 import Navbar from '../components/Navbar';
 import SocialMediaButtons from '../components/SocialMediaButtons';
 import SkillsCard from '../components/SkillsCard';
+import { useLocation } from 'react-router-dom';
+import InProgressCard from '../components/InProgressCard';
 
 const HomePage = () => {
+  const location = useLocation();
+
   return (
     <div className="flex min-h-screen w-full flex-col items-center justify-around gap-y-[2vh] p-4 lg:flex-row">
       {/* Left Half - Introduction and Navbar */}
@@ -26,7 +30,15 @@ const HomePage = () => {
       </div>
 
       {/* Right Half - Conditionally Render Components */}
-      <SkillsCard />
+      {location.pathname === '/' ? (
+        <SkillsCard />
+      ) : location.pathname === '/experience' ? (
+        <InProgressCard text="Experience" />
+      ) : location.pathname === '/projects' ? (
+        <InProgressCard text="Projects" />
+      ) : (
+        ''
+      )}
     </div>
   );
 };

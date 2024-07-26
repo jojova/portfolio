@@ -1,25 +1,26 @@
-import { useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 const Navbar = () => {
-  const [selectedPage, setSelectedPage] = useState('/');
+  const navigate = useNavigate();
+  const location = useLocation();
 
   return (
     <div className="grid w-full grid-cols-2 grid-rows-2 gap-[2vh] lg:flex lg:w-[21vw] lg:flex-col">
       <div
-        onClick={() => setSelectedPage('/')}
-        className={`h-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center text-2xl font-semibold lg:h-[9.25vh] ${selectedPage === '/' ? 'bg-[#DFD5D6] text-[#1A2130]' : 'text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6]'}`}
+        onClick={() => navigate('/')}
+        className={`h-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center text-2xl font-semibold lg:h-[9.25vh] ${location.pathname === '/' ? 'bg-[#DFD5D6] text-[#1A2130]' : 'text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6]'}`}
       >
         Home
       </div>
       <div
-        onClick={() => setSelectedPage('/experience')}
-        className={`h-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center text-2xl font-semibold lg:h-[9.25vh] ${selectedPage === '/experience' ? 'bg-[#DFD5D6] text-[#1A2130]' : 'text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6]'}`}
+        onClick={() => navigate('/experience')}
+        className={`h-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center text-2xl font-semibold lg:h-[9.25vh] ${location.pathname === '/experience' ? 'bg-[#DFD5D6] text-[#1A2130]' : 'text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6]'}`}
       >
         Experience
       </div>
       <div
-        onClick={() => setSelectedPage('/projects')}
-        className={`h-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center text-2xl font-semibold lg:h-[9.25vh] ${selectedPage === '/projects' ? 'bg-[#DFD5D6] text-[#1A2130]' : 'text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6]'}`}
+        onClick={() => navigate('/projects')}
+        className={`h-full cursor-pointer rounded-lg border-2 border-transparent bg-[#3D4365] py-2 text-center text-2xl font-semibold lg:h-[9.25vh] ${location.pathname === '/projects' ? 'bg-[#DFD5D6] text-[#1A2130]' : 'text-white hover:border-[#DFD5D6] hover:text-[#DFD5D6]'}`}
       >
         Projects
       </div>
