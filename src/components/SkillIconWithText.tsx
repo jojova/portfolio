@@ -16,13 +16,15 @@ const SkillIconWithText: React.FC<SkillIconWithTextProps> = (props) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       <props.icon
-        className="text-6xl"
+        className="text-5xl"
         style={{
           color: isHovered ? props.hoverColor : '#DFD5D6',
           transition: 'color 0.3s',
         }}
       />
-      <h2 className="text-center text-lg text-white">{props.text}</h2>
+      <h2 className="text-center text-sm text-white lg:text-lg">
+        {props.text}
+      </h2>
     </div>
   );
 };

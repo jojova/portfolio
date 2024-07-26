@@ -24,7 +24,7 @@ const SkillsCard = () => {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center rounded-xl bg-[#3D4365] p-4 lg:h-[92vh] lg:w-[71vw]">
       <h1 className="text-2xl font-semibold text-white">Skills</h1>
-      <div className="grid h-full w-full grid-cols-4 grid-rows-4">
+      <div className="grid h-full w-full grid-cols-4 grid-rows-4 gap-x-[2vh] lg:gap-0">
         <SkillIconWithText icon={FaReact} hoverColor="#017FA5" text="React" />
         <SkillIconWithText
           icon={FaNodeJs}
