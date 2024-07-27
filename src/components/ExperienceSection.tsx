@@ -12,15 +12,15 @@ const ExperienceSection = () => {
   return (
     <div className="custom-scrollbar flex h-full w-full flex-col items-center gap-y-4 overflow-y-auto rounded-xl lg:h-[92vh] lg:w-[71vw] lg:px-4">
       <div className="flex h-fit w-full flex-col gap-y-4 rounded-lg bg-[#3D4365] p-4">
-        <h2 className="text-2xl font-bold text-[#DFD5D6] lg:text-3xl">
+        <h2 className="text-2xl font-bold text-[#76ABAE] lg:text-3xl">
           Software Engineer Intern
         </h2>
 
         <div className="flex flex-col items-start justify-between lg:flex-row lg:items-center">
-          <h2 className="text-lg font-semibold text-[#DFD5D6]">
+          <h2 className="text-lg font-semibold text-[#76ABAE]">
             Visteon Corporation • Trivandrum, India
           </h2>
-          <h2 className="text-lg font-semibold text-[#DFD5D6]">
+          <h2 className="text-lg font-semibold text-[#76ABAE]">
             January 2024 - June 2024
           </h2>
         </div>
@@ -39,8 +39,8 @@ const ExperienceSection = () => {
           </h2>
         </div>
 
-        <div className="flex flex-col gap-x-2">
-          <h2 className="text-xl font-semibold text-[#DFD5D6]">
+        <div className="flex flex-col gap-x-4">
+          <h2 className="text-xl font-semibold text-[#76ABAE]">
             Tech Stack Utilized
           </h2>
 
@@ -71,15 +71,15 @@ const ExperienceSection = () => {
       </div>
 
       <div className="flex h-fit w-full flex-col gap-y-4 rounded-lg bg-[#3D4365] p-4">
-        <h2 className="text-2xl font-bold text-[#DFD5D6] lg:text-3xl">
+        <h2 className="text-2xl font-bold text-[#76ABAE] lg:text-3xl">
           Software Engineer Intern
         </h2>
 
         <div className="flex flex-col items-start justify-between lg:flex-row lg:items-center">
-          <h2 className="text-lg font-semibold text-[#DFD5D6]">
+          <h2 className="text-lg font-semibold text-[#76ABAE]">
             Homomorphic Software Pvt. Ltd. • Kochi, India
           </h2>
-          <h2 className="text-lg font-semibold text-[#DFD5D6]">
+          <h2 className="text-lg font-semibold text-[#76ABAE]">
             May 2023 - July 2023
           </h2>
         </div>
@@ -99,8 +99,8 @@ const ExperienceSection = () => {
           </h2>
         </div>
 
-        <div className="flex flex-col gap-x-2">
-          <h2 className="text-xl font-semibold text-[#DFD5D6]">
+        <div className="flex flex-col gap-x-4">
+          <h2 className="text-xl font-semibold text-[#76ABAE]">
             Tech Stack Utilized
           </h2>
 

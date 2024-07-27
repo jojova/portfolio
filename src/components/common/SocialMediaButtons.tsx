@@ -2,7 +2,7 @@ import { SiLinkedin, SiGithub, SiLeetcode } from 'react-icons/si';
 
 const SocialMediaButtons = () => {
   return (
-    <div className="flex h-fit w-full items-center justify-between">
+    <div className="flex h-fit w-full items-center justify-around lg:justify-between">
       <a
         href="https://www.linkedin.com/in/joeljohnvarghese1/"
         target="_blank"
