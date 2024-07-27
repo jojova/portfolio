@@ -10,7 +10,7 @@ const IntroductionCard = () => {
         Joel John Varghese
       </h2>
       <div className="relative flex h-fit w-full items-center justify-center py-8">
-        <h2 className="role-text-animation text-center text-2xl font-light text-white lg:text-lg">
+        <h2 className="role-text-animation text-center text-xl font-light text-white lg:text-lg">
           Full Stack Web Developer
         </h2>
         <h2 className="role-text-animation text-center text-2xl font-light text-white lg:text-lg">
