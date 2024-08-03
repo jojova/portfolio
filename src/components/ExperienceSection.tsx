@@ -10,7 +10,7 @@ import { TbApi } from 'react-icons/tb';
 
 const ExperienceSection = () => {
   return (
-    <div className="custom-scrollbar flex h-full w-full flex-col items-center gap-y-4 overflow-y-auto rounded-xl lg:h-[92vh] lg:w-[71vw] lg:px-4">
+    <div className="custom-scrollbar flex h-full w-full flex-col items-center gap-y-4 overflow-y-auto rounded-xl lg:h-[92vh] lg:w-[71vw] lg:pr-4">
       <div className="flex h-fit w-full flex-col gap-y-4 rounded-lg bg-[#3D4365] p-4">
         <h2 className="text-2xl font-bold text-[#76ABAE] lg:text-3xl">
           Software Engineer Intern
