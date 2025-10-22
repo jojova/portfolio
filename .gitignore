@@ -22,12 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-src/assets/profilePicture.jpeg
+
+.firebase/*
 .firebaserc
 firebase.json
-src/assets/testImage.png
-.firebase/hosting.ZGlzdA.cache
-src/assets/Bootstrap.png
-src/assets/ExpenseTracker.png
-src/assets/MSMErise.png
-src/assets/WPI.jpeg
+
+src/assets/*
