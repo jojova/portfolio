@@ -6,7 +6,7 @@ import { projects, type Project } from '@/data/projects';
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-surface-raised transition-colors hover:border-accent/30">
-      <div className="overflow-hidden">
+      <div className="overflow-hidden bg-surface-base" style={{ aspectRatio: '16/9' }}>
         <img
           src={project.image}
           alt={project.title}
@@ -14,7 +14,7 @@ function ProjectCard({ project }: { project: Project }) {
           decoding="async"
           draggable={false}
           onContextMenu={(e) => e.preventDefault()}
-          className="h-48 w-full object-cover select-none transition-transform duration-500 group-hover:scale-[1.03]"
+          className="h-full w-full select-none object-contain transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
