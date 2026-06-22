@@ -10,7 +10,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     category: 'Frontend',
-    skills: ['React', 'Redux', 'Tailwind CSS', 'HTML', 'CSS'],
+    skills: ['React', 'Redux', 'Microfrontends', 'Module Federation', 'Tailwind CSS', 'HTML', 'CSS'],
   },
   {
     category: 'Backend',
@@ -28,8 +28,6 @@ export const skillCategories: SkillCategory[] = [
       'AWS Bedrock',
       'Langfuse',
       'RAG',
-      'HuggingFace',
-      'BERT',
       'Prompt Engineering',
     ],
   },

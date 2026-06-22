@@ -16,7 +16,7 @@ export const experiences: Experience[] = [
     startDate: '2024-08',
     endDate: null,
     description: [
-      'Built backend APIs and OEM admin dashboard for vehicle management — enabling OEMs to configure models, variants, and country-specific app releases across 4 vehicle models and 8+ variants serving 2.2M+ users.',
+      'Built backend APIs and OEM admin dashboard for vehicle management — enabling OEMs to configure models, variants, and country-specific app releases across multiple vehicle models and variants serving 2.2M+ users.',
       'Developed an AI chatbot using LangChain, LangGraph, and AWS Bedrock that converts natural language queries into SQL via RAG, renders results as tables or visual graphs, and includes guardrails for sensitive content filtering.',
       'Designed an LLM evaluation framework with Langfuse tracking response quality, latency (TTFT), and cost across multiple models using LLM-as-a-Judge — enabling structured model selection with ~90% inference cost reduction.',
       'Automated production release workflows with CI/CD pipelines using Jenkins and Docker; led data migrations during architectural changes with zero data loss.',
@@ -40,7 +40,7 @@ export const experiences: Experience[] = [
     role: 'Software Engineer Intern',
     location: 'Trivandrum, India',
     startDate: '2024-01',
-    endDate: '2024-07',
+    endDate: '2024-06',
     description: [
       'Built the Admin Portal PoC for AllGo using React and TypeScript, enabling internal tracking and performance monitoring of third-party apps across OEM manufacturers and vehicle models.',
       'Implemented OEM and vehicle configuration management features, and created reporting interfaces for app performance metrics across platforms.',

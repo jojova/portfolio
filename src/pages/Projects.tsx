@@ -51,17 +51,6 @@ function ProjectCard({ project }: { project: Project }) {
               Live demo
             </a>
           )}
-          {project.publication && (
-            <a
-              href={project.publication.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-ink-muted transition-colors hover:text-ink-secondary"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              {project.publication.label}
-            </a>
-          )}
         </div>
       </div>
     </article>

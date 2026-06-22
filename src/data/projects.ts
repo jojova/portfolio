@@ -10,7 +10,6 @@ export interface Project {
   image: string;
   githubUrl: string;
   demoUrl?: string;
-  publication?: { label: string; href: string };
 }
 
 export const projects: Project[] = [
@@ -39,15 +38,11 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/jojova',
   },
   {
-    title: 'AI-Generated Text Detector',
+    title: 'Expense Tracker',
     description:
-      'Fine-tuned a BERT binary classifier on 1M+ academic abstracts to distinguish AI-generated from human-written text. Computed readability metrics (Flesch-Kincaid, Gunning Fog, SMOG) at scale and tracked lexical frequency shifts. Published in Humanities and Social Sciences Communications (Nature Portfolio), July 2025.',
-    tech: ['Python', 'HuggingFace Transformers', 'BERT', 'pandas'],
+      'A personal finance web app to log and review daily transactions. Add, edit, and delete transactions with category, mode, amount, and date. Browse by month with income/expense summaries, search and filter across all fields, and highlights the transaction you just added or edited.',
+    tech: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Firebase', 'TanStack Query', 'Jotai', 'Radix UI'],
     image: expenseTrackerImage,
     githubUrl: 'https://github.com/jojova',
-    publication: {
-      label: 'Nature Portfolio',
-      href: 'https://www.nature.com/articles/s41599-025-04836-7',
-    },
   },
 ];
