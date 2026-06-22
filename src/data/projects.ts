@@ -8,7 +8,8 @@ export interface Project {
   description: string;
   tech: string[];
   image: string;
-  githubUrl: string;
+  githubUrl?: string;
+  githubNote?: string; // shown as tooltip when githubUrl is absent
   demoUrl?: string;
 }
 
@@ -43,7 +44,7 @@ export const projects: Project[] = [
       'API Gateway',
     ],
     image: bootstrapImage,
-    githubUrl: 'https://github.com/jojova?tab=repositories&q=MSMErise',
+    githubNote: 'Enterprise project — repository is private and cannot be shared.',
   },
   {
     title: 'MSMErise',
@@ -51,7 +52,7 @@ export const projects: Project[] = [
       'A web platform for small and medium enterprises covering asset management, investment and lending portfolio tracking, crowdfunding project management, and a shared marketplace.',
     tech: ['React', 'TypeScript', 'NestJS', 'AWS Lambda', 'DynamoDB'],
     image: msmeriseImage,
-    githubUrl: 'https://github.com/jojova',
+    githubUrl: 'https://github.com/jojova?tab=repositories&q=MSMErise',
   },
   {
     title: 'Expense Tracker',

@@ -33,15 +33,25 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
         <div className="mt-5 flex items-center gap-4 border-t border-surface-border pt-4">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity hover:opacity-80"
-          >
-            <FaGithub className="h-4 w-4" />
-            View on GitHub
-          </a>
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity hover:opacity-80"
+            >
+              <FaGithub className="h-4 w-4" />
+              View on GitHub
+            </a>
+          ) : (
+            <span
+              title={project.githubNote ?? 'Source not available'}
+              className="flex cursor-not-allowed items-center gap-1.5 text-sm font-medium text-ink-muted"
+            >
+              <FaGithub className="h-4 w-4" />
+              View on GitHub
+            </span>
+          )}
           {project.demoUrl && (
             <a
               href={project.demoUrl}
