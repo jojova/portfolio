@@ -16,10 +16,11 @@ function getDuration(startDate: string, endDate: string | null): string {
     ? endDate.split('-').map(Number)
     : [now.getFullYear(), now.getMonth() + 1];
   const months = (ey - sy) * 12 + (em - sm) + 1;
-  if (months < 12) return `${months}mo`;
+  if (months < 12) return `${months} ${months === 1 ? 'month' : 'months'}`;
   const years = Math.floor(months / 12);
   const rem = months % 12;
-  return rem > 0 ? `${years}y ${rem}mo` : `${years}y`;
+  const yearStr = `${years} ${years === 1 ? 'year' : 'years'}`;
+  return rem > 0 ? `${yearStr} ${rem} ${rem === 1 ? 'month' : 'months'}` : yearStr;
 }
 
 function ExperienceItem({ exp }: { exp: Experience }) {
