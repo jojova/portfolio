@@ -23,30 +23,24 @@ function getDuration(startDate: string, endDate: string | null): string {
 
 function ExperienceItem({ exp }: { exp: Experience }) {
   return (
-    <article className="grid grid-cols-1 gap-4 border-b border-surface-border pb-10 last:border-0 last:pb-0 md:grid-cols-[180px_1fr] md:gap-10">
-      {/* Left meta — all muted, clearly support content */}
-      <div className="flex flex-row flex-wrap gap-x-3 gap-y-0.5 md:flex-col md:gap-y-1 md:pt-1">
-        <p className="text-xs font-medium text-ink-secondary">
+    <article className="grid grid-cols-1 gap-3 border-b border-surface-border pb-10 last:border-0 last:pb-0 md:grid-cols-[160px_1fr] md:gap-10">
+      {/* Left meta */}
+      <div className="flex flex-row flex-wrap items-center gap-x-2 gap-y-0 text-xs text-ink-muted md:flex-col md:items-start md:gap-y-1 md:pt-1">
+        <p className="font-medium text-ink-secondary">
           {formatDate(exp.startDate)} — {exp.endDate ? formatDate(exp.endDate) : 'Present'}
         </p>
-        <p className="text-xs text-ink-muted">{getDuration(exp.startDate, exp.endDate)}</p>
-        <p className="text-xs text-ink-muted">{exp.location}</p>
+        <span className="md:hidden">·</span>
+        <p>{getDuration(exp.startDate, exp.endDate)}</p>
+        <span className="md:hidden">·</span>
+        <p>{exp.location}</p>
       </div>
 
-      {/* Right content — clear 3-level hierarchy */}
+      {/* Right content */}
       <div>
-        {/* Level 1 — role title, dominant */}
-        <h3 className="text-lg font-semibold leading-snug text-ink-primary">
-          {exp.role}
-        </h3>
+        <h3 className="text-lg font-semibold leading-snug text-ink-primary">{exp.role}</h3>
+        <p className="mt-1 text-sm font-medium text-accent">{exp.company}</p>
 
-        {/* Level 2 — company, accent color signals it's important but subordinate */}
-        <p className="mt-0.5 text-sm font-medium text-accent">
-          {exp.company}
-        </p>
-
-        {/* Level 3 — bullet points, regular weight, muted */}
-        <ul className="mt-4 space-y-2.5">
+        <ul className="mt-5 space-y-2.5">
           {exp.description.map((point, i) => (
             <li key={i} className="flex gap-3 text-sm leading-relaxed text-ink-secondary">
               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink-muted" />
@@ -55,8 +49,7 @@ function ExperienceItem({ exp }: { exp: Experience }) {
           ))}
         </ul>
 
-        {/* Tags — clearly the lowest level, smallest, most muted */}
-        <div className="mt-5 flex flex-wrap gap-1.5">
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {exp.tech.map((t) => (
             <span
               key={t}
@@ -74,10 +67,9 @@ function ExperienceItem({ exp }: { exp: Experience }) {
 export default function Experience() {
   return (
     <PageWrapper>
-      <h1 className="mb-12 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
+      <h1 className="mb-10 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
         Experience
       </h1>
-
       <div className="flex flex-col gap-10">
         {experiences.map((exp, i) => (
           <ExperienceItem key={i} exp={exp} />

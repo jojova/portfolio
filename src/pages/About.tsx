@@ -24,14 +24,13 @@ export default function About() {
 
   return (
     <PageWrapper>
-      <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-20">
+      <div className="grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-20">
         {/* ── Bio ───────────────────────────────────────────── */}
         <div>
-          <h1 className="mb-8 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
+          <h1 className="mb-6 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
             About
           </h1>
 
-          {/* Level 1 — bio text, full readable size */}
           <div className="space-y-4">
             {profile.bio.map((para, i) => (
               <p key={i} className="text-sm leading-relaxed text-ink-secondary">
@@ -40,8 +39,7 @@ export default function About() {
             ))}
           </div>
 
-          {/* Level 2 — social links, medium prominence */}
-          <div className="mt-10 flex flex-wrap items-center gap-5">
+          <div className="mt-8 flex flex-wrap items-center gap-5">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
               return (
@@ -59,12 +57,10 @@ export default function About() {
             })}
           </div>
 
-          <div className="mt-10 h-px bg-surface-border" />
+          <div className="mt-8 h-px bg-surface-border" />
 
-          {/* Level 3 — current employer block */}
-          <div className="mt-8">
-            <p className="mb-2 text-xs text-ink-muted">Currently at</p>
-            {/* Company name — medium weight, stands out from label */}
+          <div className="mt-6">
+            <p className="mb-1.5 text-xs text-ink-muted">Currently at</p>
             <p className="text-base font-semibold text-ink-primary">Visteon Corporation</p>
             <p className="mt-0.5 text-xs text-ink-muted">Trivandrum, India</p>
           </div>
@@ -72,26 +68,23 @@ export default function About() {
 
         {/* ── Contact ───────────────────────────────────────── */}
         <div>
-          <h2 className="mb-8 text-xl font-semibold text-ink-primary">
+          <h2 className="mb-6 text-xl font-semibold text-ink-primary">
             Get in touch
           </h2>
 
           {status === 'sent' ? (
             <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
-              {/* Success — accent title + muted body */}
               <p className="text-sm font-semibold text-accent">Message sent.</p>
               <p className="mt-1.5 text-xs text-ink-secondary">
                 Thanks for reaching out — I'll get back to you soon.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                {/* Label — small, muted */}
                 <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="name">
                   Name
                 </label>
-                {/* Input — primary text inside, clearly interactive */}
                 <input
                   id="name"
                   type="text"
@@ -102,7 +95,6 @@ export default function About() {
                   placeholder="Your name"
                 />
               </div>
-
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="email">
                   Email
@@ -117,7 +109,6 @@ export default function About() {
                   placeholder="you@example.com"
                 />
               </div>
-
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="message">
                   Message
@@ -132,12 +123,10 @@ export default function About() {
                   placeholder="What's on your mind?"
                 />
               </div>
-
-              {/* Primary CTA — filled, full-width, high contrast, semibold */}
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full rounded-lg bg-accent py-3 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="mt-2 w-full rounded-lg bg-accent py-3 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>
