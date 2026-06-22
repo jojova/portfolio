@@ -33,7 +33,7 @@ export default function Navbar() {
       <header className="fixed inset-x-0 top-0 z-50 hidden border-b border-surface-border bg-surface-base/90 backdrop-blur-md md:block">
         <nav className="mx-auto flex h-14 max-w-5xl items-center justify-between px-8">
           {/* Logo — fades in when hero name scrolls out of view */}
-          <Link to="/" className={`group flex items-center gap-2.5 transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+          <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className={`group flex items-center gap-2.5 transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
             <img
               src={profilePic}
               alt={profile.name}
@@ -99,6 +99,7 @@ export default function Navbar() {
           {/* Logo — fades in when hero name scrolls out of view */}
           <Link
             to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className={`flex items-center gap-2 transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             <img
