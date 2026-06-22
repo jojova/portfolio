@@ -27,20 +27,22 @@ export default function About() {
       <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-20">
         {/* ── Bio ───────────────────────────────────────────── */}
         <div>
-          <p className="text-ink-muted mb-8 text-xs font-medium uppercase tracking-widest">
+          {/* Page label */}
+          <p className="mb-8 text-xs font-medium uppercase tracking-[0.15em] text-ink-muted">
             About
           </p>
 
+          {/* Level 1 — bio text, full readable size */}
           <div className="space-y-4">
             {profile.bio.map((para, i) => (
-              <p key={i} className="text-ink-secondary text-sm leading-relaxed">
+              <p key={i} className="text-sm leading-relaxed text-ink-secondary">
                 {para}
               </p>
             ))}
           </div>
 
-          {/* Social links */}
-          <div className="mt-10 flex items-center gap-4">
+          {/* Level 2 — social links, medium prominence */}
+          <div className="mt-10 flex flex-wrap items-center gap-5">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
               return (
@@ -49,7 +51,7 @@ export default function About() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-ink-secondary hover:text-ink-primary flex items-center gap-1.5 text-sm transition-colors"
+                  className="flex items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink-primary"
                 >
                   <Icon className="h-4 w-4" />
                   {label}
@@ -58,59 +60,53 @@ export default function About() {
             })}
           </div>
 
-          <div className="bg-surface-border mt-8 h-px" />
+          <div className="mt-10 h-px bg-surface-border" />
 
+          {/* Level 3 — current employer block */}
           <div className="mt-8">
-            <p className="text-ink-muted mb-3 text-xs">Currently at</p>
-            <p className="text-ink-primary text-sm font-medium">
-              Visteon Corporation
-            </p>
-            <p className="text-ink-secondary mt-0.5 text-xs">
-              Trivandrum, India
-            </p>
+            <p className="mb-2 text-xs text-ink-muted">Currently at</p>
+            {/* Company name — medium weight, stands out from label */}
+            <p className="text-base font-semibold text-ink-primary">Visteon Corporation</p>
+            <p className="mt-0.5 text-xs text-ink-muted">Trivandrum, India</p>
           </div>
         </div>
 
         {/* ── Contact ───────────────────────────────────────── */}
         <div>
-          <p className="text-ink-muted mb-8 text-xs font-medium uppercase tracking-widest">
+          {/* Page label */}
+          <p className="mb-8 text-xs font-medium uppercase tracking-[0.15em] text-ink-muted">
             Get in touch
           </p>
 
           {status === 'sent' ? (
-            <div className="border-surface-border bg-surface-raised rounded-xl border p-6">
-              <p className="text-accent text-sm font-medium">Message sent.</p>
-              <p className="text-ink-secondary mt-1 text-xs">
+            <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
+              {/* Success — accent title + muted body */}
+              <p className="text-sm font-semibold text-accent">Message sent.</p>
+              <p className="mt-1.5 text-xs text-ink-secondary">
                 Thanks for reaching out — I'll get back to you soon.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label
-                  className="text-ink-muted mb-1.5 block text-xs"
-                  htmlFor="name"
-                >
+                {/* Label — small, muted */}
+                <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="name">
                   Name
                 </label>
+                {/* Input — primary text inside, clearly interactive */}
                 <input
                   id="name"
                   type="text"
                   required
                   value={form.name}
-                  onChange={(e) =>
-                    setForm((f) => ({ ...f, name: e.target.value }))
-                  }
+                  onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   className={inputClass}
                   placeholder="Your name"
                 />
               </div>
 
               <div>
-                <label
-                  className="text-ink-muted mb-1.5 block text-xs"
-                  htmlFor="email"
-                >
+                <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="email">
                   Email
                 </label>
                 <input
@@ -118,19 +114,14 @@ export default function About() {
                   type="email"
                   required
                   value={form.email}
-                  onChange={(e) =>
-                    setForm((f) => ({ ...f, email: e.target.value }))
-                  }
+                  onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                   className={inputClass}
                   placeholder="you@example.com"
                 />
               </div>
 
               <div>
-                <label
-                  className="text-ink-muted mb-1.5 block text-xs"
-                  htmlFor="message"
-                >
+                <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="message">
                   Message
                 </label>
                 <textarea
@@ -138,18 +129,17 @@ export default function About() {
                   required
                   rows={5}
                   value={form.message}
-                  onChange={(e) =>
-                    setForm((f) => ({ ...f, message: e.target.value }))
-                  }
+                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                   className={`${inputClass} resize-none`}
                   placeholder="What's on your mind?"
                 />
               </div>
 
+              {/* Primary CTA — filled, full-width, high contrast, semibold */}
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="bg-accent text-surface-base w-full rounded-lg py-2.5 text-sm font-medium transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="w-full rounded-lg bg-accent py-3 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>
