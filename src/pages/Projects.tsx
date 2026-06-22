@@ -52,7 +52,7 @@ function ProjectCard({ project }: { project: Project }) {
                 <FaGithub className="h-4 w-4" />
                 View on GitHub
               </span>
-              <div className="relative">
+              <div className="relative" onMouseEnter={() => setNoteOpen(true)} onMouseLeave={() => setNoteOpen(false)}>
                 <button
                   onClick={() => setNoteOpen((o) => !o)}
                   aria-label="Why is this unavailable?"
