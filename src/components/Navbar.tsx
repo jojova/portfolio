@@ -94,22 +94,21 @@ export default function Navbar() {
       {/* ── Mobile top bar ──────────────────────────────────────── */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-surface-border bg-surface-base/90 backdrop-blur-md md:hidden">
         <div className="flex h-12 items-center justify-between px-5">
-          {/* Logo — only shown when hero name is out of view */}
-          {scrolled ? (
-            <Link to="/" className="flex items-center gap-2">
-              <img
-                src={profilePic}
-                alt={profile.name}
-                decoding="async"
-                className="h-6 w-6 rounded-full object-cover ring-1 ring-accent/40"
-              />
-              <span className="text-sm font-medium tracking-tight text-ink-primary">
-                {profile.name}
-              </span>
-            </Link>
-          ) : (
-            <div />
-          )}
+          {/* Logo — fades in when hero name scrolls out of view */}
+          <Link
+            to="/"
+            className={`flex items-center gap-2 transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+          >
+            <img
+              src={profilePic}
+              alt={profile.name}
+              decoding="async"
+              className="h-6 w-6 rounded-full object-cover ring-1 ring-accent/40"
+            />
+            <span className="text-sm font-medium tracking-tight text-ink-primary">
+              {profile.name}
+            </span>
+          </Link>
 
           {/* Social icons visible on mobile top bar */}
           <div className="flex items-center gap-4">
