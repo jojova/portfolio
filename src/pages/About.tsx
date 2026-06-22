@@ -27,14 +27,14 @@ export default function About() {
       <div className="grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-20">
         {/* ── Bio column ────────────────────────────────────── */}
         <div>
-          <h1 className="mb-6 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
+          <h1 className="text-ink-primary mb-6 text-3xl font-semibold tracking-tight md:text-4xl">
             About
           </h1>
 
           {/* Short bio */}
           <div className="space-y-3">
             {profile.bio.map((para, i) => (
-              <p key={i} className="text-sm leading-relaxed text-ink-secondary">
+              <p key={i} className="text-ink-secondary text-sm leading-relaxed">
                 {para}
               </p>
             ))}
@@ -45,16 +45,18 @@ export default function About() {
             {profile.highlights.map(({ label, value }) => (
               <div
                 key={label}
-                className="rounded-xl border border-surface-border bg-surface-raised p-4"
+                className="border-surface-border bg-surface-raised rounded-xl border p-4"
               >
-                <p className="text-base font-semibold text-ink-primary">{value}</p>
-                <p className="mt-0.5 text-xs text-ink-muted">{label}</p>
+                <p className="text-ink-primary text-base font-semibold">
+                  {value}
+                </p>
+                <p className="text-ink-muted mt-0.5 text-xs">{label}</p>
               </div>
             ))}
           </div>
 
           {/* Social links */}
-          <div className="mt-8 flex flex-wrap items-center gap-6">
+          <div className="mt-8 flex items-center justify-evenly">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
               return (
@@ -63,9 +65,9 @@ export default function About() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink-primary"
+                  className="text-ink-secondary hover:text-ink-primary flex items-center gap-1.5 text-sm font-medium transition-colors"
                 >
-                  <Icon className="h-5 w-5 text-accent" />
+                  <Icon className="text-accent h-5 w-5" />
                   {label}
                 </a>
               );
@@ -73,29 +75,36 @@ export default function About() {
           </div>
 
           {/* Current role */}
-          <div className="mt-8 h-px bg-surface-border" />
+          <div className="bg-surface-border mt-8 h-px" />
           <div className="mt-6">
-            <p className="mb-1.5 text-xs text-ink-muted">Currently at</p>
-            <p className="text-base font-semibold text-ink-primary">Visteon Corporation</p>
-            <p className="mt-0.5 text-xs text-ink-muted">Trivandrum, India</p>
+            <p className="text-ink-muted mb-1.5 text-xs">Currently at</p>
+            <p className="text-ink-primary text-base font-semibold">
+              Visteon Corporation
+            </p>
+            <p className="text-ink-muted mt-0.5 text-xs">Trivandrum, India</p>
           </div>
         </div>
 
         {/* ── Contact column ────────────────────────────────── */}
         <div>
-          <h2 className="mb-6 text-xl font-semibold text-ink-primary">Get in touch</h2>
+          <h2 className="text-ink-primary mb-6 text-xl font-semibold">
+            Get in touch
+          </h2>
 
           {status === 'sent' ? (
-            <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
-              <p className="text-sm font-semibold text-accent">Message sent.</p>
-              <p className="mt-1.5 text-xs text-ink-secondary">
+            <div className="border-surface-border bg-surface-raised rounded-xl border p-6">
+              <p className="text-accent text-sm font-semibold">Message sent.</p>
+              <p className="text-ink-secondary mt-1.5 text-xs">
                 Thanks for reaching out — I'll get back to you soon.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="name">
+                <label
+                  className="text-ink-muted mb-1.5 block text-xs font-medium"
+                  htmlFor="name"
+                >
                   Name
                 </label>
                 <input
@@ -103,13 +112,18 @@ export default function About() {
                   type="text"
                   required
                   value={form.name}
-                  onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, name: e.target.value }))
+                  }
                   className={inputClass}
                   placeholder="Your name"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="email">
+                <label
+                  className="text-ink-muted mb-1.5 block text-xs font-medium"
+                  htmlFor="email"
+                >
                   Email
                 </label>
                 <input
@@ -117,13 +131,18 @@ export default function About() {
                   type="email"
                   required
                   value={form.email}
-                  onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, email: e.target.value }))
+                  }
                   className={inputClass}
                   placeholder="you@example.com"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="message">
+                <label
+                  className="text-ink-muted mb-1.5 block text-xs font-medium"
+                  htmlFor="message"
+                >
                   Message
                 </label>
                 <textarea
@@ -131,7 +150,9 @@ export default function About() {
                   required
                   rows={5}
                   value={form.message}
-                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, message: e.target.value }))
+                  }
                   className={`${inputClass} resize-none`}
                   placeholder="What's on your mind?"
                 />
@@ -139,7 +160,7 @@ export default function About() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="mt-2 w-full rounded-lg bg-accent py-3 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="bg-accent text-surface-base mt-2 w-full rounded-lg py-3 text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>

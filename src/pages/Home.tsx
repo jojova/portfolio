@@ -7,7 +7,7 @@ import profilePic from '../assets/image.jpeg';
 const quickLinks = [
   { label: 'Work experience', stat: '3 roles', sub: 'startups & enterprise', href: '/experience' },
   { label: 'Projects',        stat: '4 shipped', sub: 'web, AI, and research', href: '/projects' },
-  { label: 'Get in touch',    stat: 'Open to work', sub: 'full-time & freelance', href: '/about' },
+  { label: 'Get in touch',    stat: 'Open to new roles', sub: 'full-time & freelance', href: '/about' },
 ];
 
 export default function Home() {
@@ -34,7 +34,7 @@ export default function Home() {
 
         <div>
           <p className="mb-2 text-xs font-medium uppercase tracking-widest text-accent">
-            Available for opportunities
+            Open to new roles
           </p>
           {/* Full name + role shown only on desktop */}
           <h1 className="hidden text-5xl font-semibold leading-none tracking-tight text-ink-primary md:block md:text-6xl">
