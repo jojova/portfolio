@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import PageWrapper from '@/components/PageWrapper';
 import { projects, type Project } from '@/data/projects';
 
 function ProjectCard({ project }: { project: Project }) {
+  const [noteOpen, setNoteOpen] = useState(false);
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-surface-raised transition-colors hover:border-accent/30">
       <div className="overflow-hidden bg-surface-base" style={{ aspectRatio: '16/9' }}>
@@ -44,13 +47,26 @@ function ProjectCard({ project }: { project: Project }) {
               View on GitHub
             </a>
           ) : (
-            <span
-              title={project.githubNote ?? 'Source not available'}
-              className="flex cursor-not-allowed items-center gap-1.5 text-sm font-medium text-ink-muted"
-            >
-              <FaGithub className="h-4 w-4" />
-              View on GitHub
-            </span>
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center gap-2">
+                <span className="flex cursor-not-allowed items-center gap-1.5 text-sm font-medium text-ink-muted">
+                  <FaGithub className="h-4 w-4" />
+                  View on GitHub
+                </span>
+                <button
+                  onClick={() => setNoteOpen((o) => !o)}
+                  aria-label="Why is this unavailable?"
+                  className="flex h-4 w-4 items-center justify-center rounded-full border border-ink-muted text-[10px] font-semibold text-ink-muted transition-colors hover:border-ink-secondary hover:text-ink-secondary"
+                >
+                  i
+                </button>
+              </div>
+              {noteOpen && (
+                <p className="text-xs text-ink-muted">
+                  {project.githubNote ?? 'Source not available.'}
+                </p>
+              )}
+            </div>
           )}
           {project.demoUrl && (
             <a
