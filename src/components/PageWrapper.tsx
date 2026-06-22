@@ -3,10 +3,11 @@ import { motion } from 'framer-motion';
 export default function PageWrapper({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="mx-auto max-w-5xl px-6 py-24"
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      // pt: top bar (56px mobile / 56px desktop), pb: bottom tab bar (64px mobile) + breathing room
+      className="mx-auto max-w-5xl px-5 pt-20 pb-28 md:px-8 md:pt-24 md:pb-20"
     >
       {children}
     </motion.div>

@@ -1,6 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import PageWrapper from '@/components/PageWrapper';
 import { profile } from '@/data/profile';
 import { skillCategories } from '@/data/skills';
@@ -9,52 +7,87 @@ import profilePic from '../assets/image.jpeg';
 export default function Home() {
   return (
     <PageWrapper>
-      {/* Hero */}
-      <section className="flex flex-col items-center gap-10 text-center md:flex-row md:items-center md:text-left md:gap-16">
+      {/* ── Hero ─────────────────────────────────────────────── */}
+      <section className="flex flex-col gap-8 md:flex-row md:items-center md:gap-16">
         <img
           src={profilePic}
           alt={profile.name}
-          className="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-primary-cyan shadow-cyan-glow"
+          className="h-24 w-24 rounded-2xl object-cover md:h-32 md:w-32 shrink-0"
         />
+
         <div>
-          <h1 className="text-4xl font-bold text-text-primary sm:text-5xl">
+          <p className="mb-2 text-xs font-medium uppercase tracking-widest text-accent">
+            Available for opportunities
+          </p>
+          <h1 className="text-3xl font-semibold text-ink-primary sm:text-4xl md:text-5xl leading-tight">
             {profile.name}
           </h1>
-          <p className="mt-3 text-lg text-text-secondary">{profile.role}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
-            <Button asChild className="bg-primary-cyan text-background-dark hover:bg-primary-cyan/90">
-              <Link to="/projects">View Projects</Link>
-            </Button>
-            <Button asChild variant="outline" className="border-ui-border text-text-secondary hover:text-text-primary">
-              <Link to="/about">Get in touch</Link>
-            </Button>
+          <p className="mt-2 text-base text-ink-secondary md:text-lg">
+            {profile.role}
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface-base transition-opacity hover:opacity-90"
+            >
+              View Projects
+            </Link>
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border px-4 py-2 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/40 hover:text-ink-primary"
+            >
+              Get in touch
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Skills */}
-      <section className="mt-20">
-        <h2 className="text-xs font-semibold uppercase tracking-widest text-text-muted">
+      {/* ── Divider ──────────────────────────────────────────── */}
+      <div className="mt-16 h-px bg-surface-border" />
+
+      {/* ── Skills ───────────────────────────────────────────── */}
+      <section className="mt-14">
+        <p className="mb-8 text-xs font-medium uppercase tracking-widest text-ink-muted">
           Tech Stack
-        </h2>
-        <div className="mt-6 space-y-6">
+        </p>
+        <div className="space-y-8">
           {skillCategories.map(({ category, skills }) => (
-            <div key={category}>
-              <p className="mb-2 text-sm text-text-secondary">{category}</p>
+            <div key={category} className="flex flex-col gap-3 sm:flex-row sm:gap-0">
+              <p className="w-28 shrink-0 text-xs text-ink-muted pt-0.5">{category}</p>
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill) => (
-                  <Badge
+                  <span
                     key={skill}
-                    variant="outline"
-                    className="border-ui-border bg-background-card text-text-secondary hover:border-primary-cyan hover:text-primary-cyan transition-colors cursor-default"
+                    className="rounded-md border border-surface-border bg-surface-raised px-3 py-1 text-xs font-medium text-ink-secondary"
                   >
                     {skill}
-                  </Badge>
+                  </span>
                 ))}
               </div>
             </div>
           ))}
         </div>
+      </section>
+
+      {/* ── Quick links ──────────────────────────────────────── */}
+      <section className="mt-16 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {[
+          { label: 'Work experience', sub: '3 roles across startups & enterprise', href: '/experience' },
+          { label: 'Projects', sub: '4 shipped projects', href: '/projects' },
+          { label: 'Get in touch', sub: 'Open to full-time & freelance', href: '/about' },
+        ].map(({ label, sub, href }) => (
+          <Link
+            key={href}
+            to={href}
+            className="group flex flex-col gap-1 rounded-xl border border-surface-border bg-surface-raised p-4 transition-colors hover:border-accent/30"
+          >
+            <span className="text-sm font-medium text-ink-primary group-hover:text-accent transition-colors">
+              {label} →
+            </span>
+            <span className="text-xs text-ink-muted">{sub}</span>
+          </Link>
+        ))}
       </section>
     </PageWrapper>
   );

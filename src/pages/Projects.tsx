@@ -1,72 +1,70 @@
 import { ExternalLink } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import PageWrapper from '@/components/PageWrapper';
 import { projects, type Project } from '@/data/projects';
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <Card className="flex flex-col border-ui-border bg-background-card overflow-hidden">
-      <img
-        src={project.image}
-        alt={project.title}
-        className="h-44 w-full object-cover"
-      />
-      <CardHeader className="pb-2">
-        <h3 className="font-semibold text-text-primary">{project.title}</h3>
-      </CardHeader>
-      <CardContent className="flex-1 pb-3">
-        <p className="text-sm text-text-secondary mb-3">{project.description}</p>
-        <div className="flex flex-wrap gap-1.5">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-surface-raised transition-colors hover:border-accent/30">
+      <div className="overflow-hidden">
+        <img
+          src={project.image}
+          alt={project.title}
+          className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-base font-semibold text-ink-primary">{project.title}</h3>
+        <p className="mt-1.5 text-sm text-ink-secondary leading-relaxed flex-1">
+          {project.description}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {project.tech.map((t) => (
-            <Badge
+            <span
               key={t}
-              variant="outline"
-              className="border-ui-border bg-background-dark text-text-muted text-xs"
+              className="rounded-md border border-surface-border px-2.5 py-0.5 text-xs text-ink-muted"
             >
               {t}
-            </Badge>
+            </span>
           ))}
         </div>
-      </CardContent>
-      <CardFooter className="gap-2 pt-0">
-        <Button
-          asChild
-          variant="outline"
-          size="sm"
-          className="border-ui-border text-text-secondary hover:border-primary-cyan hover:text-primary-cyan"
-        >
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-            <FaGithub className="h-4 w-4" />
+
+        <div className="mt-5 flex items-center gap-3 border-t border-surface-border pt-4">
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-ink-secondary transition-colors hover:text-ink-primary"
+          >
+            <FaGithub className="h-3.5 w-3.5" />
             GitHub
           </a>
-        </Button>
-        {project.demoUrl && (
-          <Button
-            asChild
-            size="sm"
-            className="bg-primary-cyan text-background-dark hover:bg-primary-cyan/90"
-          >
-            <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-              <ExternalLink className="h-4 w-4" />
-              Demo
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-xs text-accent transition-opacity hover:opacity-80"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              Live demo
             </a>
-          </Button>
-        )}
-      </CardFooter>
-    </Card>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }
 
 export default function Projects() {
   return (
     <PageWrapper>
-      <h2 className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-10">
+      <p className="mb-10 text-xs font-medium uppercase tracking-widest text-ink-muted">
         Projects
-      </h2>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
+      </p>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard key={project.title} project={project} />
         ))}

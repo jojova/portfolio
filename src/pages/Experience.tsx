@@ -1,5 +1,3 @@
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import PageWrapper from '@/components/PageWrapper';
 import { experiences, type Experience } from '@/data/experience';
 
@@ -17,62 +15,64 @@ function getDuration(startDate: string, endDate: string | null): string {
   const months =
     (end.getFullYear() - start.getFullYear()) * 12 +
     (end.getMonth() - start.getMonth());
-  if (months < 12) return `${months} mo${months !== 1 ? 's' : ''}`;
+  if (months < 12) return `${months}mo`;
   const years = Math.floor(months / 12);
   const rem = months % 12;
-  return rem > 0 ? `${years} yr ${rem} mo${rem !== 1 ? 's' : ''}` : `${years} yr${years !== 1 ? 's' : ''}`;
+  return rem > 0 ? `${years}y ${rem}mo` : `${years}y`;
 }
 
-function ExperienceCard({ exp }: { exp: Experience }) {
+function ExperienceItem({ exp }: { exp: Experience }) {
   return (
-    <Card className="border-l-2 border-l-primary-cyan border-t-0 border-r-0 border-b-0 rounded-none bg-background-card shadow-none pl-4">
-      <CardHeader className="pb-2 px-0">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-          <div>
-            <h3 className="font-semibold text-text-primary">{exp.role}</h3>
-            <p className="text-sm text-primary-cyan">{exp.company} · {exp.location}</p>
-          </div>
-          <div className="text-xs text-text-muted whitespace-nowrap">
-            {formatDate(exp.startDate)} – {exp.endDate ? formatDate(exp.endDate) : 'Present'}
-            <span className="ml-2 text-ui-border">·</span>
-            <span className="ml-2">{getDuration(exp.startDate, exp.endDate)}</span>
-          </div>
+    <article className="grid grid-cols-1 gap-4 border-b border-surface-border pb-10 last:border-0 last:pb-0 md:grid-cols-[200px_1fr] md:gap-8">
+      {/* Left: meta */}
+      <div className="md:pt-0.5">
+        <p className="text-xs text-ink-muted">
+          {formatDate(exp.startDate)} — {exp.endDate ? formatDate(exp.endDate) : 'Present'}
+        </p>
+        <p className="mt-0.5 text-xs text-ink-muted">{getDuration(exp.startDate, exp.endDate)}</p>
+        <p className="mt-2 text-xs text-ink-muted">{exp.location}</p>
+      </div>
+
+      {/* Right: content */}
+      <div>
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <h3 className="text-base font-semibold text-ink-primary">{exp.role}</h3>
+          <span className="text-sm text-accent">{exp.company}</span>
         </div>
-      </CardHeader>
-      <CardContent className="px-0 pb-0">
-        <ul className="space-y-1 mb-3">
+
+        <ul className="mt-3 space-y-2">
           {exp.description.map((point, i) => (
-            <li key={i} className="text-sm text-text-secondary flex gap-2">
-              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-text-muted" />
+            <li key={i} className="flex gap-3 text-sm text-ink-secondary leading-relaxed">
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink-muted" />
               {point}
             </li>
           ))}
         </ul>
-        <div className="flex flex-wrap gap-1.5">
+
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {exp.tech.map((t) => (
-            <Badge
+            <span
               key={t}
-              variant="outline"
-              className="border-ui-border bg-background-dark text-text-muted text-xs"
+              className="rounded-md border border-surface-border bg-surface-raised px-2.5 py-0.5 text-xs text-ink-muted"
             >
               {t}
-            </Badge>
+            </span>
           ))}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   );
 }
 
 export default function Experience() {
   return (
     <PageWrapper>
-      <h2 className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-10">
+      <p className="mb-10 text-xs font-medium uppercase tracking-widest text-ink-muted">
         Experience
-      </h2>
-      <div className="flex flex-col gap-8">
+      </p>
+      <div className="flex flex-col gap-10">
         {experiences.map((exp, i) => (
-          <ExperienceCard key={i} exp={exp} />
+          <ExperienceItem key={i} exp={exp} />
         ))}
       </div>
     </PageWrapper>

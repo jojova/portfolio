@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 235 43% 7%;
-    --foreground: 0 0% 100%;
-    --card: 235 30% 12%;
-    --card-foreground: 0 0% 100%;
-    --popover: 235 30% 12%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 191 100% 50%;
-    --primary-foreground: 235 43% 7%;
-    --secondary: 235 25% 18%;
-    --secondary-foreground: 0 0% 75%;
-    --muted: 235 25% 18%;
-    --muted-foreground: 0 0% 50%;
-    --accent: 235 25% 18%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 235 20% 20%;
-    --input: 235 20% 20%;
-    --ring: 191 100% 50%;
-    --radius: 0.5rem;
+    --background: 0 0% 4%;
+    --foreground: 36 20% 93%;
+    --card: 0 0% 7%;
+    --card-foreground: 36 20% 93%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 36 20% 93%;
+    --primary: 38 65% 58%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 36 10% 60%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 13%;
+    --accent-foreground: 36 20% 93%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 36 20% 93%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 38 65% 58%;
+    --radius: 0.75rem;
   }
 }
 
@@ -31,22 +31,29 @@
   * {
     @apply border-border;
   }
+
+  html {
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
-    @apply bg-background-dark text-text-primary;
+    background-color: #0a0a0a;
+    color: #f0ede8;
   }
 }
 
-/* Thin custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f0f23;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a3e;
-  border-radius: 3px;
+  background: #242424;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00D9FF40;
+  background: #d4a85340;
 }

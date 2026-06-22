@@ -12,7 +12,7 @@ export const experiences: Experience[] = [
   {
     company: 'Visteon Corporation',
     role: 'Software Engineer',
-    location: 'Chennai, India',
+    location: 'Trivandrum, India',
     startDate: '2024-08',
     endDate: null,
     description: [
@@ -25,7 +25,7 @@ export const experiences: Experience[] = [
   {
     company: 'Visteon Corporation',
     role: 'Software Engineer Intern',
-    location: 'Chennai, India',
+    location: 'Trivandrum, India',
     startDate: '2024-01',
     endDate: '2024-06',
     description: [
@@ -38,7 +38,7 @@ export const experiences: Experience[] = [
   {
     company: 'Homomorphic Software Pvt. Ltd.',
     role: 'Software Engineer Intern',
-    location: 'Remote',
+    location: 'Kochi, India',
     startDate: '2023-05',
     endDate: '2023-07',
     description: [

@@ -4,32 +4,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Portfolio palette
-        primary: {
-          cyan: '#00D9FF',
-          purple: '#8B5CF6',
-          'deep-purple': '#3b1f6b',
+        surface: {
+          base: '#0a0a0a',
+          raised: '#111111',
+          overlay: '#1a1a1a',
+          border: '#242424',
         },
-        background: {
-          darkest: '#0a0a14',
-          dark: '#0f0f23',
-          slate: '#1a1a2e',
-          card: '#1e1e2e',
+        ink: {
+          primary: '#f0ede8',
+          secondary: '#9a9690',
+          muted: '#4a4744',
         },
-        text: {
-          primary: '#FFFFFF',
-          secondary: '#C0C0D0',
-          muted: '#808090',
-        },
-        ui: {
-          badge: '#2a2a3e',
-          border: '#2a2a3e',
+        accent: {
+          DEFAULT: '#d4a853',
+          dim: '#b88c3a',
+          glow: 'rgba(212, 168, 83, 0.15)',
         },
         // Shadcn CSS variable mappings
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
+        primary: {
+          DEFAULT: 'hsl(var(--primary))',
+          foreground: 'hsl(var(--primary-foreground))',
+        },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',
@@ -43,7 +43,9 @@ export default {
           foreground: 'hsl(var(--muted-foreground))',
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
+          DEFAULT: '#d4a853',
+          dim: '#b88c3a',
+          glow: 'rgba(212, 168, 83, 0.15)',
           foreground: 'hsl(var(--accent-foreground))',
         },
         popover: {
@@ -55,18 +57,28 @@ export default {
           foreground: 'hsl(var(--card-foreground))',
         },
       },
-      backgroundImage: {
-        'radial-gradient':
-          'radial-gradient(ellipse at center top, #3b1f6b 0%, #1a1a2e 30%, #0f0f23 60%, #0a0a14 100%)',
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
       },
-      boxShadow: {
-        'cyan-glow': '0 0 30px rgba(0, 217, 255, 0.6)',
-        'cyan-glow-lg': '0 0 40px rgba(0, 217, 255, 0.8)',
+      fontSize: {
+        '2xs': ['0.65rem', { lineHeight: '1rem' }],
       },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+      },
+      boxShadow: {
+        'accent-glow': '0 0 40px rgba(212, 168, 83, 0.12)',
+      },
+      animation: {
+        'fade-up': 'fadeUp 0.5s ease forwards',
+      },
+      keyframes: {
+        fadeUp: {
+          from: { opacity: '0', transform: 'translateY(16px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
       },
     },
   },
