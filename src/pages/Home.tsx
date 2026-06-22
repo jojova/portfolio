@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <PageWrapper>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="flex flex-col gap-6 md:flex-row md:items-center md:gap-14">
+      <section className="flex flex-col gap-5 md:flex-row md:items-center md:gap-14">
         <img
           src={profilePic}
           alt={profile.name}
@@ -52,10 +52,10 @@ export default function Home() {
       </section>
 
       {/* ── Divider ──────────────────────────────────────────── */}
-      <div className="mt-14 h-px bg-surface-border" />
+      <div className="mt-10 h-px bg-surface-border md:mt-14" />
 
       {/* ── Skills ───────────────────────────────────────────── */}
-      <section className="mt-12">
+      <section className="mt-8 md:mt-12">
         <h2 className="mb-6 text-xl font-semibold text-ink-primary">Tech Stack</h2>
         <div className="space-y-4">
           {skillCategories.map(({ category, skills }) => (
@@ -77,7 +77,7 @@ export default function Home() {
       </section>
 
       {/* ── Quick links ──────────────────────────────────────── */}
-      <section className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <section className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 md:mt-14">
         {quickLinks.map(({ label, stat, sub, href }) => (
           <Link
             key={href}
