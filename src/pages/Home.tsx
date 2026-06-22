@@ -56,10 +56,9 @@ export default function Home() {
 
       {/* ── Skills ───────────────────────────────────────────── */}
       <section className="mt-14">
-        {/* Section label — muted, small, sits above content without competing */}
-        <p className="mb-8 text-xs font-medium uppercase tracking-[0.15em] text-ink-muted">
+        <h2 className="mb-8 text-xl font-semibold text-ink-primary">
           Tech Stack
-        </p>
+        </h2>
 
         <div className="space-y-5">
           {skillCategories.map(({ category, skills }) => (

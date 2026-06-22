@@ -74,10 +74,9 @@ function ExperienceItem({ exp }: { exp: Experience }) {
 export default function Experience() {
   return (
     <PageWrapper>
-      {/* Page label — recedes behind content */}
-      <p className="mb-12 text-xs font-medium uppercase tracking-[0.15em] text-ink-muted">
+      <h1 className="mb-12 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
         Experience
-      </p>
+      </h1>
 
       <div className="flex flex-col gap-10">
         {experiences.map((exp, i) => (

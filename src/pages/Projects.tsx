@@ -68,10 +68,9 @@ function ProjectCard({ project }: { project: Project }) {
 export default function Projects() {
   return (
     <PageWrapper>
-      {/* Page label — recedes */}
-      <p className="mb-12 text-xs font-medium uppercase tracking-[0.15em] text-ink-muted">
+      <h1 className="mb-12 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
         Projects
-      </p>
+      </h1>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {projects.map((project) => (

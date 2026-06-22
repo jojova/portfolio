@@ -27,10 +27,9 @@ export default function About() {
       <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-20">
         {/* ── Bio ───────────────────────────────────────────── */}
         <div>
-          {/* Page label */}
-          <p className="mb-8 text-xs font-medium uppercase tracking-[0.15em] text-ink-muted">
+          <h1 className="mb-8 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
             About
-          </p>
+          </h1>
 
           {/* Level 1 — bio text, full readable size */}
           <div className="space-y-4">
@@ -73,10 +72,9 @@ export default function About() {
 
         {/* ── Contact ───────────────────────────────────────── */}
         <div>
-          {/* Page label */}
-          <p className="mb-8 text-xs font-medium uppercase tracking-[0.15em] text-ink-muted">
+          <h2 className="mb-8 text-xl font-semibold text-ink-primary">
             Get in touch
-          </p>
+          </h2>
 
           {status === 'sent' ? (
             <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
