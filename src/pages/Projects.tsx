@@ -47,12 +47,12 @@ function ProjectCard({ project }: { project: Project }) {
               View on GitHub
             </a>
           ) : (
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center gap-2">
-                <span className="flex cursor-not-allowed items-center gap-1.5 text-sm font-medium text-ink-muted">
-                  <FaGithub className="h-4 w-4" />
-                  View on GitHub
-                </span>
+            <div className="flex items-center gap-2">
+              <span className="flex cursor-not-allowed items-center gap-1.5 text-sm font-medium text-ink-muted">
+                <FaGithub className="h-4 w-4" />
+                View on GitHub
+              </span>
+              <div className="relative">
                 <button
                   onClick={() => setNoteOpen((o) => !o)}
                   aria-label="Why is this unavailable?"
@@ -60,12 +60,13 @@ function ProjectCard({ project }: { project: Project }) {
                 >
                   i
                 </button>
+                {noteOpen && (
+                  <div className="absolute bottom-6 left-1/2 z-10 w-52 -translate-x-1/2 rounded-lg border border-surface-border bg-surface-raised px-3 py-2 text-xs text-ink-secondary shadow-lg">
+                    {project.githubNote ?? 'Source not available.'}
+                    <div className="absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 border-b border-r border-surface-border bg-surface-raised" />
+                  </div>
+                )}
               </div>
-              {noteOpen && (
-                <p className="text-xs text-ink-muted">
-                  {project.githubNote ?? 'Source not available.'}
-                </p>
-              )}
             </div>
           )}
           {project.demoUrl && (
