@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
@@ -16,6 +17,15 @@ const navLinks = [
 
 export default function Navbar() {
   const { pathname } = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (pathname !== '/') { setScrolled(true); return; }
+    setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
 
   return (
     <>
@@ -84,18 +94,22 @@ export default function Navbar() {
       {/* ── Mobile top bar ──────────────────────────────────────── */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-surface-border bg-surface-base/90 backdrop-blur-md md:hidden">
         <div className="flex h-12 items-center justify-between px-5">
-          {/* Logo — navigates home */}
-          <Link to="/" className="flex items-center gap-2">
-            <img
-              src={profilePic}
-              alt={profile.name}
-              decoding="async"
-              className="h-6 w-6 rounded-full object-cover ring-1 ring-accent/40"
-            />
-            <span className="text-sm font-medium tracking-tight text-ink-primary">
-              {profile.name}
-            </span>
-          </Link>
+          {/* Logo — only shown when hero name is out of view */}
+          {scrolled ? (
+            <Link to="/" className="flex items-center gap-2">
+              <img
+                src={profilePic}
+                alt={profile.name}
+                decoding="async"
+                className="h-6 w-6 rounded-full object-cover ring-1 ring-accent/40"
+              />
+              <span className="text-sm font-medium tracking-tight text-ink-primary">
+                {profile.name}
+              </span>
+            </Link>
+          ) : (
+            <div />
+          )}
 
           {/* Social icons visible on mobile top bar */}
           <div className="flex items-center gap-4">
