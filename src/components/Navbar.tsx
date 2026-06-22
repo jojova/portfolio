@@ -61,7 +61,7 @@ export default function Navbar() {
           </div>
 
           {/* Social icons */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-5">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
               return (
@@ -73,7 +73,7 @@ export default function Navbar() {
                   aria-label={label}
                   className="text-accent/70 transition-colors hover:text-accent"
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-5 w-5" />
                 </a>
               );
             })}
@@ -98,7 +98,7 @@ export default function Navbar() {
           </Link>
 
           {/* Social icons visible on mobile top bar */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
               return (
@@ -110,7 +110,7 @@ export default function Navbar() {
                   aria-label={label}
                   className="text-accent/70 transition-colors hover:text-accent"
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-5 w-5" />
                 </a>
               );
             })}

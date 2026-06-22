@@ -54,7 +54,7 @@ export default function About() {
           </div>
 
           {/* Social links */}
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <div className="mt-8 flex flex-wrap items-center gap-6">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
               return (
@@ -65,7 +65,7 @@ export default function About() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink-primary"
                 >
-                  <Icon className="h-4 w-4 text-accent" />
+                  <Icon className="h-5 w-5 text-accent" />
                   {label}
                 </a>
               );

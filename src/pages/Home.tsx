@@ -15,24 +15,36 @@ export default function Home() {
     <PageWrapper>
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="flex flex-col gap-5 md:flex-row md:items-center md:gap-14">
-        <img
-          src={profilePic}
-          alt={profile.name}
-          decoding="async"
-          className="h-20 w-20 shrink-0 rounded-2xl object-cover md:h-28 md:w-28"
-        />
+        {/* Mobile: image + name side by side. Desktop: image alone on the left */}
+        <div className="flex items-center gap-4 md:block">
+          <img
+            src={profilePic}
+            alt={profile.name}
+            decoding="async"
+            className="h-16 w-16 shrink-0 rounded-2xl object-cover md:h-28 md:w-28"
+          />
+          {/* Name + role visible inline with image on mobile only */}
+          <div className="md:hidden">
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight text-ink-primary">
+              {profile.name}
+            </h1>
+            <p className="mt-1 text-sm text-ink-secondary">{profile.role}</p>
+          </div>
+        </div>
+
         <div>
           <p className="mb-2 text-xs font-medium uppercase tracking-widest text-accent">
             Available for opportunities
           </p>
-          <h1 className="text-4xl font-semibold leading-none tracking-tight text-ink-primary sm:text-5xl md:text-6xl">
+          {/* Full name + role shown only on desktop */}
+          <h1 className="hidden text-5xl font-semibold leading-none tracking-tight text-ink-primary md:block md:text-6xl">
             {profile.name}
           </h1>
-          <p className="mt-2.5 text-lg font-normal text-ink-secondary md:text-xl">
+          <p className="hidden mt-2.5 text-lg font-normal text-ink-secondary md:block md:text-xl">
             {profile.role}
           </p>
 
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3 md:mt-7">
             {/* Primary CTA */}
             <Link
               to="/projects"
