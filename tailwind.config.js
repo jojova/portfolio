@@ -35,7 +35,7 @@ export default {
       },
       boxShadow: {
         'cyan-glow': '0 0 30px rgba(0, 217, 255, 0.6)',
-        'cyan-glow-lg': '0 0 50px rgba(0, 217, 255, 0.8)',
+        'cyan-glow-lg': '0 0 40px rgba(0, 217, 255, 0.8)',
         card: '0 4px 20px rgba(0, 0, 0, 0.5)',
       },
       borderColor: {
