@@ -5,15 +5,40 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
+    category: 'Languages',
+    skills: ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL'],
+  },
+  {
     category: 'Frontend',
-    skills: ['React', 'TypeScript', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript'],
+    skills: ['React', 'Redux', 'Tailwind CSS', 'HTML', 'CSS'],
   },
   {
     category: 'Backend',
-    skills: ['NestJS', 'Node.js', 'PostgreSQL', 'REST APIs', 'GraphQL'],
+    skills: ['NestJS', 'Node.js', 'Express', 'REST APIs'],
+  },
+  {
+    category: 'Cloud & DevOps',
+    skills: ['AWS', 'Docker', 'Jenkins', 'CI/CD', 'Google Cloud'],
+  },
+  {
+    category: 'AI / ML',
+    skills: [
+      'LangChain',
+      'LangGraph',
+      'AWS Bedrock',
+      'Langfuse',
+      'RAG',
+      'HuggingFace',
+      'BERT',
+      'Prompt Engineering',
+    ],
+  },
+  {
+    category: 'Databases',
+    skills: ['PostgreSQL', 'DynamoDB'],
   },
   {
     category: 'Tools',
-    skills: ['Git', 'AWS', 'Docker', 'Postman', 'Jenkins'],
+    skills: ['Git', 'Postman', 'VS Code'],
   },
 ];

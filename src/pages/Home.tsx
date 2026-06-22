@@ -6,7 +6,7 @@ import profilePic from '../assets/image.jpeg';
 
 const quickLinks = [
   { label: 'Work experience', stat: '3 roles', sub: 'startups & enterprise', href: '/experience' },
-  { label: 'Projects',        stat: '4 shipped', sub: 'open source & client work', href: '/projects' },
+  { label: 'Projects',        stat: '4 shipped', sub: 'web, AI, and research', href: '/projects' },
   { label: 'Get in touch',    stat: 'Open to work', sub: 'full-time & freelance', href: '/about' },
 ];
 

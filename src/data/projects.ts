@@ -10,39 +10,44 @@ export interface Project {
   image: string;
   githubUrl: string;
   demoUrl?: string;
+  publication?: { label: string; href: string };
 }
 
 export const projects: Project[] = [
   {
-    title: 'Web Page Insights',
+    title: 'WebPage Insights',
     description:
-      'A Chrome extension that analyses web pages and provides accessibility, performance, and SEO insights in real time.',
-    tech: ['JavaScript', 'Chrome APIs', 'HTML', 'CSS'],
+      'A browser-integrated tool for real-time webpage summarisation, video transcription, and CSV data visualisation. Includes a Plasmo-based Chrome extension with image scraping and auto-captioning — reduced content processing time by 70%.',
+    tech: ['React', 'TypeScript', 'Plasmo', 'FastAPI', 'LangChain', 'HuggingFace', 'SpaCy'],
     image: wpiImage,
     githubUrl: 'https://github.com/jojova',
   },
   {
     title: 'Bootstrap',
     description:
-      'A developer onboarding CLI tool that automates project scaffolding, dependency installation, and environment setup.',
-    tech: ['Node.js', 'TypeScript', 'CLI'],
+      'A QR code-based asset management web app for restaurant institutions, deployed to production and actively used by two restaurants in Singapore. Built and shipped the full stack — frontend, backend, APIs, and AWS infrastructure — within 3 months.',
+    tech: ['React', 'TypeScript', 'NestJS', 'AWS Lambda', 'RDS', 'EC2', 'API Gateway'],
     image: bootstrapImage,
     githubUrl: 'https://github.com/jojova',
   },
   {
     title: 'MSMErise',
     description:
-      'A platform connecting micro and small businesses with digital tools for inventory management, invoicing, and analytics.',
-    tech: ['React', 'NestJS', 'PostgreSQL', 'TypeScript'],
+      'A web platform for small and medium enterprises covering asset management, investment and lending portfolio tracking, crowdfunding project management, and a shared marketplace.',
+    tech: ['React', 'TypeScript', 'NestJS', 'AWS Lambda', 'DynamoDB'],
     image: msmeriseImage,
     githubUrl: 'https://github.com/jojova',
   },
   {
-    title: 'Expense Tracker',
+    title: 'AI-Generated Text Detector',
     description:
-      'A personal finance app for tracking income and expenses with category breakdowns and monthly trend visualisations.',
-    tech: ['React', 'TypeScript', 'Tailwind CSS'],
+      'Fine-tuned a BERT binary classifier on 1M+ academic abstracts to distinguish AI-generated from human-written text. Computed readability metrics (Flesch-Kincaid, Gunning Fog, SMOG) at scale and tracked lexical frequency shifts. Published in Humanities and Social Sciences Communications (Nature Portfolio), July 2025.',
+    tech: ['Python', 'HuggingFace Transformers', 'BERT', 'pandas'],
     image: expenseTrackerImage,
     githubUrl: 'https://github.com/jojova',
+    publication: {
+      label: 'Nature Portfolio',
+      href: 'https://www.nature.com/articles/s41599-025-04836-7',
+    },
   },
 ];

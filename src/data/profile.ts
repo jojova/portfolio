@@ -1,9 +1,10 @@
 export const profile = {
   name: 'Joel John Varghese',
-  role: 'Software Engineer & Full Stack Web Developer',
+  role: 'Full-Stack Engineer · Backend APIs, cloud infrastructure, and AI systems',
   bio: [
-    "I'm a Software Engineer passionate about building clean, performant web applications. I enjoy working across the full stack — from designing intuitive UIs to architecting scalable backend systems.",
-    'Currently at Visteon Corporation, I work on AI-powered features, streaming APIs, and internal tooling. I care deeply about code quality, developer experience, and shipping things that actually work.',
+    "I'm a software engineer at Visteon Corporation in Trivandrum, where I build and maintain AllGo — an Android Automotive OS app store platform shipped to OEMs including Volkswagen, Škoda, Maruti Suzuki, Mitsubishi, and Renault. The platform serves over 2.2 million vehicle users across 4 models and 8+ variants, with APIs powering both web portals and in-vehicle infotainment systems.",
+    "I graduated from CUSAT in 2024 with a B.Tech in Computer Science. My work spans backend API development, cloud infrastructure on AWS, and full-stack product engineering. More recently I've been building AI systems — an LLM-powered chatbot with natural language to SQL, RAG-based contextual search, and an evaluation framework to benchmark models on quality, latency, and cost. I also co-authored a paper published in Humanities and Social Sciences Communications (Nature Portfolio) on detecting AI-generated academic writing, where I built the NLP pipeline.",
+    "I hold a GATE CS 2024 score at the 90th percentile and qualified JEE Main 2020 with 99.34 percentile. I'm interested in backend, full-stack, and AI engineering roles where the problems are real and the scale is meaningful.",
   ],
   socialLinks: [
     {
