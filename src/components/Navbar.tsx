@@ -1,229 +1,132 @@
-import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
-import { HiX, HiMenuAlt3 } from 'react-icons/hi';
+import { Menu } from 'lucide-react';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
+import { profile } from '@/data/profile';
+import profilePic from '../assets/image.jpeg';
 
-interface NavItem {
-  name: string;
-  path: string;
-  external?: boolean;
-}
+const iconMap = { FaGithub, FaLinkedin, SiLeetcode };
 
-interface SocialLink {
-  name: string;
-  icon: React.ElementType;
-  url: string;
-  ariaLabel: string;
-}
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Experience', href: '/experience' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'About', href: '/about' },
+];
 
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
-
-  const navItems: NavItem[] = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Experience', path: '/experience' },
-    { name: 'Projects', path: '/projects' },
-    {
-      name: 'Resume',
-      path: 'https://drive.google.com/file/d/1cRt6V5Gb_Bsxae5zRoMCqeUh9gTGNh1n/view?usp=sharing',
-      external: true,
-    },
-  ];
-
-  const socialLinks: SocialLink[] = [
-    {
-      name: 'LinkedIn',
-      icon: FaLinkedin,
-      url: 'https://linkedin.com/in/joeljohnvarghese1',
-      ariaLabel: 'LinkedIn Profile',
-    },
-    {
-      name: 'GitHub',
-      icon: FaGithub,
-      url: 'https://github.com/jojova',
-      ariaLabel: 'GitHub Profile',
-    },
-    {
-      name: 'LeetCode',
-      icon: SiLeetcode,
-      url: 'https://leetcode.com/u/j0j0v4 ',
-      ariaLabel: 'LeetCode Profile',
-    },
-  ];
-
-  const isActive = (path: string) => location.pathname === path;
-
-  const handleNavClick = () => {
-    setIsMenuOpen(false);
-  };
-
-  const renderNavItem = (item: NavItem) => {
-    if (item.external) {
-      return (
-        <a
-          key={item.name}
-          href={item.path}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative text-text-secondary transition-colors hover:text-primary-cyan"
-        >
-          {item.name}
-          <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary-cyan transition-all duration-300 group-hover:w-full"></span>
-        </a>
-      );
-    }
-
-    return (
-      <Link
-        key={item.name}
-        to={item.path}
-        onClick={handleNavClick}
-        className={`group relative transition-colors ${
-          isActive(item.path)
-            ? 'text-primary-cyan'
-            : 'text-text-secondary hover:text-primary-cyan'
-        }`}
-      >
-        {item.name}
-        <span
-          className={`absolute -bottom-1 left-0 h-0.5 bg-primary-cyan transition-all duration-300 ${
-            isActive(item.path) ? 'w-full' : 'w-0 group-hover:w-full'
-          }`}
-        ></span>
-      </Link>
-    );
-  };
-
-  const renderMobileNavItem = (item: NavItem) => {
-    if (item.external) {
-      return (
-        <a
-          key={item.name}
-          href={item.path}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={handleNavClick}
-          className="block py-2 text-text-secondary transition-colors hover:text-primary-cyan"
-        >
-          {item.name}
-        </a>
-      );
-    }
-
-    return (
-      <Link
-        key={item.name}
-        to={item.path}
-        onClick={handleNavClick}
-        className={`block py-2 transition-colors ${
-          isActive(item.path)
-            ? 'text-primary-cyan'
-            : 'text-text-secondary hover:text-primary-cyan'
-        }`}
-      >
-        {item.name}
-      </Link>
-    );
-  };
+export default function Navbar() {
+  const { pathname } = useLocation();
 
   return (
-    <nav className="fixed left-0 right-0 top-0 z-50 border-b border-ui-border bg-background-slate/95 backdrop-blur-sm">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between md:h-20">
-          {/* Left: Logo/Profile */}
-          <Link
-            to="/"
-            className="group flex items-center space-x-3"
-            onClick={handleNavClick}
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-ui-border bg-background-dark/80 backdrop-blur-sm">
+      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-3">
+          <img
+            src={profilePic}
+            alt={profile.name}
+            className="h-8 w-8 rounded-full object-cover ring-2 ring-primary-cyan"
+          />
+          <span className="font-semibold text-text-primary">{profile.name}</span>
+        </Link>
+
+        {/* Desktop nav */}
+        <div className="hidden items-center gap-8 md:flex">
+          {navLinks.map(({ label, href }) => (
+            <Link
+              key={href}
+              to={href}
+              className={`text-sm transition-colors ${
+                pathname === href
+                  ? 'text-primary-cyan'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              {label}
+            </Link>
+          ))}
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-text-secondary transition-colors hover:text-text-primary"
           >
-            <div className="relative">
-              <img
-                src="src/assets/image.png" // Replace with your profile picture path
-                alt="Joel John Varghese"
-                className="h-10 w-10 rounded-full border-2 border-primary-cyan shadow-cyan-glow transition-all group-hover:shadow-cyan-glow-lg md:h-12 md:w-12"
-              />
+            Resume
+          </a>
+        </div>
+
+        {/* Desktop social icons */}
+        <div className="hidden items-center gap-3 md:flex">
+          {profile.socialLinks.map(({ label, href, icon }) => {
+            const Icon = iconMap[icon];
+            return (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="text-text-muted transition-colors hover:text-primary-cyan"
+              >
+                <Icon className="h-5 w-5" />
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Mobile menu */}
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="md:hidden text-text-secondary">
+              <Menu className="h-5 w-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-64 border-ui-border bg-background-card">
+            <div className="mt-8 flex flex-col gap-6">
+              {navLinks.map(({ label, href }) => (
+                <Link
+                  key={href}
+                  to={href}
+                  className={`text-base transition-colors ${
+                    pathname === href
+                      ? 'text-primary-cyan'
+                      : 'text-text-secondary hover:text-text-primary'
+                  }`}
+                >
+                  {label}
+                </Link>
+              ))}
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-base text-text-secondary transition-colors hover:text-text-primary"
+              >
+                Resume
+              </a>
+              <div className="flex gap-4 pt-4 border-t border-ui-border">
+                {profile.socialLinks.map(({ label, href, icon }) => {
+                  const Icon = iconMap[icon];
+                  return (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="text-text-muted transition-colors hover:text-primary-cyan"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
-            <span className="text-lg font-semibold text-text-primary transition-colors group-hover:text-primary-cyan md:text-xl">
-              Joel John Varghese
-            </span>
-          </Link>
-
-          {/* Center: Desktop Navigation */}
-          <div className="hidden items-center space-x-8 md:flex">
-            {navItems.map((item) => renderNavItem(item))}
-          </div>
-
-          {/* Right: Social Links */}
-          <div className="hidden items-center space-x-4 md:flex">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.ariaLabel}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-primary-cyan/30 text-primary-cyan transition-all hover:bg-primary-cyan hover:text-background-darkest hover:shadow-cyan-glow"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
-              );
-            })}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-primary-cyan/30 text-primary-cyan transition-colors hover:bg-primary-cyan/10 md:hidden"
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? (
-              <HiX className="h-6 w-6" />
-            ) : (
-              <HiMenuAlt3 className="h-6 w-6" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <div
-        className={`transition-all duration-300 ease-in-out md:hidden ${
-          isMenuOpen
-            ? 'max-h-screen opacity-100'
-            : 'max-h-0 overflow-hidden opacity-0'
-        }`}
-      >
-        <div className="space-y-4 border-t border-ui-border bg-background-card px-4 py-6">
-          {/* Mobile Navigation Links */}
-          {navItems.map((item) => renderMobileNavItem(item))}
-
-          {/* Mobile Social Links */}
-          <div className="flex items-center space-x-4 border-t border-ui-border pt-4">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.ariaLabel}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-primary-cyan/30 text-primary-cyan transition-all hover:bg-primary-cyan hover:text-background-darkest"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </nav>
+          </SheetContent>
+        </Sheet>
+      </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

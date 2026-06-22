@@ -4,29 +4,55 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Primary colors
+        // Portfolio palette
         primary: {
           cyan: '#00D9FF',
           purple: '#8B5CF6',
           'deep-purple': '#3b1f6b',
         },
-        // Background colors
         background: {
           darkest: '#0a0a14',
           dark: '#0f0f23',
           slate: '#1a1a2e',
           card: '#1e1e2e',
         },
-        // Text colors
         text: {
           primary: '#FFFFFF',
           secondary: '#C0C0D0',
           muted: '#808090',
         },
-        // UI elements
         ui: {
           badge: '#2a2a3e',
           border: '#2a2a3e',
+        },
+        // Shadcn CSS variable mappings
+        border: 'hsl(var(--border))',
+        input: 'hsl(var(--input))',
+        ring: 'hsl(var(--ring))',
+        foreground: 'hsl(var(--foreground))',
+        secondary: {
+          DEFAULT: 'hsl(var(--secondary))',
+          foreground: 'hsl(var(--secondary-foreground))',
+        },
+        destructive: {
+          DEFAULT: 'hsl(var(--destructive))',
+          foreground: 'hsl(var(--destructive-foreground))',
+        },
+        muted: {
+          DEFAULT: 'hsl(var(--muted))',
+          foreground: 'hsl(var(--muted-foreground))',
+        },
+        accent: {
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))',
+        },
+        popover: {
+          DEFAULT: 'hsl(var(--popover))',
+          foreground: 'hsl(var(--popover-foreground))',
+        },
+        card: {
+          DEFAULT: 'hsl(var(--card))',
+          foreground: 'hsl(var(--card-foreground))',
         },
       },
       backgroundImage: {
@@ -36,31 +62,13 @@ export default {
       boxShadow: {
         'cyan-glow': '0 0 30px rgba(0, 217, 255, 0.6)',
         'cyan-glow-lg': '0 0 40px rgba(0, 217, 255, 0.8)',
-        card: '0 4px 20px rgba(0, 0, 0, 0.5)',
       },
-      borderColor: {
-        'cyan-glow': '#00D9FF',
+      borderRadius: {
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 2px)',
+        sm: 'calc(var(--radius) - 4px)',
       },
     },
   },
-  plugins: ['daisyui'],
-  daisyui: {
-    themes: [
-      {
-        mytheme: {
-          primary: '#00D9FF',
-          secondary: '#8B5CF6',
-          accent: '#00D9FF',
-          neutral: '#1a1a2e',
-          'base-100': '#0f0f23',
-          'base-200': '#1e1e2e',
-          'base-300': '#2a2a3e',
-          info: '#00D9FF',
-          success: '#00D9FF',
-          warning: '#8B5CF6',
-          error: '#ff4444',
-        },
-      },
-    ],
-  },
+  plugins: [],
 };

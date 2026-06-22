@@ -1,166 +1,61 @@
-// src/pages/Home.tsx (with animations)
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import PageWrapper from '@/components/PageWrapper';
+import { profile } from '@/data/profile';
+import { skillCategories } from '@/data/skills';
+import profilePic from '../assets/image.jpeg';
 
-const Home = () => {
-  const skills = {
-    frontend: [
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      'HTML',
-      'CSS',
-      'JavaScript',
-    ],
-    backend: ['NestJS', 'Node.js', 'PostgreSQL', 'REST APIs', 'GraphQL'],
-    tools: ['Git', 'AWS', 'Postman', 'Docker', 'Jenkins'],
-  };
-
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-      },
-    },
-  };
-
-  const imageVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.8,
-        ease: 'easeOut',
-      },
-    },
-  };
-
+export default function Home() {
   return (
-    <div className="flex h-fit flex-col pt-20">
-      {/* Hero Section */}
-      <section className="flex flex-1 items-center justify-center px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-7xl">
-          <div className="flex flex-col items-center justify-evenly gap-12 lg:flex-row lg:gap-20">
-            {/* Profile Picture */}
-            <motion.div
-              className="relative flex-shrink-0"
-              variants={imageVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              <div className="relative">
-                <img
-                  src="src/assets/image.png"
-                  alt="Profile Picture"
-                  className="h-48 w-48 rounded-full border-4 border-primary-cyan object-cover shadow-cyan-glow md:h-64 md:w-64 lg:h-80 lg:w-80"
-                />
-                {/* Animated ring effect */}
-                <div className="absolute inset-0 animate-pulse rounded-full border-4 border-primary-cyan opacity-50"></div>
-              </div>
-            </motion.div>
-
-            {/* Text Content */}
-            <motion.div
-              className="text-center lg:text-left"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              <motion.h1
-                variants={itemVariants}
-                className="mb-4 text-4xl font-bold text-text-primary sm:text-5xl md:text-6xl lg:text-7xl"
-              >
-                Joel John Varghese
-              </motion.h1>
-              <motion.p
-                variants={itemVariants}
-                className="mb-8 text-xl text-text-secondary sm:text-2xl md:text-3xl"
-              >
-                Software Engineer • Full Stack Web Developer
-              </motion.p>
-
-              {/* Skills Section */}
-              <motion.div variants={itemVariants} className="mb-10 space-y-6">
-                {/* Frontend Skills */}
-                <div>
-                  <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary-cyan">
-                    Frontend
-                  </h3>
-                  <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
-                    {skills.frontend.map((skill, index) => (
-                      <motion.span
-                        key={skill}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.1 + 0.5 }}
-                        className="cursor-default rounded-full border border-primary-cyan/30 bg-ui-badge px-4 py-2 text-sm font-medium text-primary-cyan transition-colors hover:bg-primary-cyan/10"
-                      >
-                        {skill}
-                      </motion.span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Backend Skills */}
-                <div>
-                  <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary-cyan">
-                    Backend
-                  </h3>
-                  <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
-                    {skills.backend.map((skill, index) => (
-                      <motion.span
-                        key={skill}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.1 + 1 }}
-                        className="cursor-default rounded-full border border-primary-cyan/30 bg-ui-badge px-4 py-2 text-sm font-medium text-primary-cyan transition-colors hover:bg-primary-cyan/10"
-                      >
-                        {skill}
-                      </motion.span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Tools & Technologies */}
-                <div>
-                  <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary-cyan">
-                    Tools & Technologies
-                  </h3>
-                  <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
-                    {skills.tools.map((skill, index) => (
-                      <motion.span
-                        key={skill}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.1 + 1.5 }}
-                        className="cursor-default rounded-full border border-primary-cyan/30 bg-ui-badge px-4 py-2 text-sm font-medium text-primary-cyan transition-colors hover:bg-primary-cyan/10"
-                      >
-                        {skill}
-                      </motion.span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
+    <PageWrapper>
+      {/* Hero */}
+      <section className="flex flex-col items-center gap-10 text-center md:flex-row md:items-center md:text-left md:gap-16">
+        <img
+          src={profilePic}
+          alt={profile.name}
+          className="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-primary-cyan shadow-cyan-glow"
+        />
+        <div>
+          <h1 className="text-4xl font-bold text-text-primary sm:text-5xl">
+            {profile.name}
+          </h1>
+          <p className="mt-3 text-lg text-text-secondary">{profile.role}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
+            <Button asChild className="bg-primary-cyan text-background-dark hover:bg-primary-cyan/90">
+              <Link to="/projects">View Projects</Link>
+            </Button>
+            <Button asChild variant="outline" className="border-ui-border text-text-secondary hover:text-text-primary">
+              <Link to="/about">Get in touch</Link>
+            </Button>
           </div>
         </div>
       </section>
-    </div>
-  );
-};
 
-export default Home;
+      {/* Skills */}
+      <section className="mt-20">
+        <h2 className="text-xs font-semibold uppercase tracking-widest text-text-muted">
+          Tech Stack
+        </h2>
+        <div className="mt-6 space-y-6">
+          {skillCategories.map(({ category, skills }) => (
+            <div key={category}>
+              <p className="mb-2 text-sm text-text-secondary">{category}</p>
+              <div className="flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <Badge
+                    key={skill}
+                    variant="outline"
+                    className="border-ui-border bg-background-card text-text-secondary hover:border-primary-cyan hover:text-primary-cyan transition-colors cursor-default"
+                  >
+                    {skill}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </PageWrapper>
+  );
+}

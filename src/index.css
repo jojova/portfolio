@@ -1,21 +1,52 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@plugin "daisyui";
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-  border-radius: 10px;
-  background-color: #3d4365;
+@layer base {
+  :root {
+    --background: 235 43% 7%;
+    --foreground: 0 0% 100%;
+    --card: 235 30% 12%;
+    --card-foreground: 0 0% 100%;
+    --popover: 235 30% 12%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 191 100% 50%;
+    --primary-foreground: 235 43% 7%;
+    --secondary: 235 25% 18%;
+    --secondary-foreground: 0 0% 75%;
+    --muted: 235 25% 18%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 235 25% 18%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 235 20% 20%;
+    --input: 235 20% 20%;
+    --ring: 191 100% 50%;
+    --radius: 0.5rem;
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 12px;
-  background-color: #1a2130;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background-dark text-text-primary;
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-  background-color: #76abae;
+/* Thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0f23;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a3e;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00D9FF40;
 }
