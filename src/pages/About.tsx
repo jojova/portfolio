@@ -48,7 +48,7 @@ export default function About() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink-primary"
+                  className="flex items-center gap-1.5 text-sm font-medium text-accent/70 transition-colors hover:text-accent"
                 >
                   <Icon className="h-4 w-4" />
                   {label}

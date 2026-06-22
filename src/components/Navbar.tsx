@@ -71,7 +71,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-ink-muted transition-colors hover:text-ink-primary"
+                  className="text-accent/70 transition-colors hover:text-accent"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -108,7 +108,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-ink-muted transition-colors hover:text-ink-primary"
+                  className="text-accent/70 transition-colors hover:text-accent"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
