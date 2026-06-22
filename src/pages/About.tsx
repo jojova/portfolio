@@ -25,13 +25,14 @@ export default function About() {
   return (
     <PageWrapper>
       <div className="grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-20">
-        {/* ── Bio ───────────────────────────────────────────── */}
+        {/* ── Bio column ────────────────────────────────────── */}
         <div>
           <h1 className="mb-6 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
             About
           </h1>
 
-          <div className="space-y-4">
+          {/* Short bio */}
+          <div className="space-y-3">
             {profile.bio.map((para, i) => (
               <p key={i} className="text-sm leading-relaxed text-ink-secondary">
                 {para}
@@ -39,6 +40,20 @@ export default function About() {
             ))}
           </div>
 
+          {/* Highlight stats */}
+          <div className="mt-8 grid grid-cols-2 gap-3">
+            {profile.highlights.map(({ label, value }) => (
+              <div
+                key={label}
+                className="rounded-xl border border-surface-border bg-surface-raised p-4"
+              >
+                <p className="text-base font-semibold text-ink-primary">{value}</p>
+                <p className="mt-0.5 text-xs text-ink-muted">{label}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Social links */}
           <div className="mt-8 flex flex-wrap items-center gap-5">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
@@ -57,8 +72,8 @@ export default function About() {
             })}
           </div>
 
+          {/* Current role */}
           <div className="mt-8 h-px bg-surface-border" />
-
           <div className="mt-6">
             <p className="mb-1.5 text-xs text-ink-muted">Currently at</p>
             <p className="text-base font-semibold text-ink-primary">Visteon Corporation</p>
@@ -66,11 +81,9 @@ export default function About() {
           </div>
         </div>
 
-        {/* ── Contact ───────────────────────────────────────── */}
+        {/* ── Contact column ────────────────────────────────── */}
         <div>
-          <h2 className="mb-6 text-xl font-semibold text-ink-primary">
-            Get in touch
-          </h2>
+          <h2 className="mb-6 text-xl font-semibold text-ink-primary">Get in touch</h2>
 
           {status === 'sent' ? (
             <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
