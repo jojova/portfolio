@@ -26,14 +26,16 @@ function getDuration(startDate: string, endDate: string | null): string {
 }
 
 function getTotalExperience(): string {
-  // Sum months from earliest start to latest end
-  const starts = experiences.map((e) => e.startDate);
-  const earliest = starts.reduce((a, b) => (a < b ? a : b));
-  const [sy, sm] = earliest.split('-').map(Number);
   const now = new Date();
-  const months = (now.getFullYear() - sy) * 12 + (now.getMonth() + 1 - sm) + 1;
-  const years = Math.floor(months / 12);
-  const rem = months % 12;
+  const total = experiences.reduce((sum, e) => {
+    const [sy, sm] = e.startDate.split('-').map(Number);
+    const [ey, em] = e.endDate
+      ? e.endDate.split('-').map(Number)
+      : [now.getFullYear(), now.getMonth() + 1];
+    return sum + (ey - sy) * 12 + (em - sm) + 1;
+  }, 0);
+  const years = Math.floor(total / 12);
+  const rem = total % 12;
   const yearStr = `${years} ${years === 1 ? 'year' : 'years'}`;
   return rem > 0 ? `${yearStr} ${rem} ${rem === 1 ? 'month' : 'months'}` : yearStr;
 }
