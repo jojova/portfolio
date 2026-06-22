@@ -10,11 +10,12 @@ function formatDate(ym: string): string {
 }
 
 function getDuration(startDate: string, endDate: string | null): string {
-  const start = new Date(startDate + '-01');
-  const end = endDate ? new Date(endDate + '-01') : new Date();
-  const months =
-    (end.getFullYear() - start.getFullYear()) * 12 +
-    (end.getMonth() - start.getMonth());
+  const [sy, sm] = startDate.split('-').map(Number);
+  const now = new Date();
+  const [ey, em] = endDate
+    ? endDate.split('-').map(Number)
+    : [now.getFullYear(), now.getMonth() + 1];
+  const months = (ey - sy) * 12 + (em - sm) + 1;
   if (months < 12) return `${months}mo`;
   const years = Math.floor(months / 12);
   const rem = months % 12;
