@@ -10,6 +10,8 @@ function ProjectCard({ project }: { project: Project }) {
         <img
           src={project.image}
           alt={project.title}
+          loading="lazy"
+          decoding="async"
           className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>

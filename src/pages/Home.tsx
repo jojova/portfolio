@@ -18,6 +18,7 @@ export default function Home() {
         <img
           src={profilePic}
           alt={profile.name}
+          decoding="async"
           className="h-20 w-20 shrink-0 rounded-2xl object-cover md:h-28 md:w-28"
         />
         <div>

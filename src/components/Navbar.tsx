@@ -27,6 +27,7 @@ export default function Navbar() {
             <img
               src={profilePic}
               alt={profile.name}
+              decoding="async"
               className="h-7 w-7 rounded-full object-cover ring-1 ring-accent/40 transition-all group-hover:ring-accent"
             />
             <span className="text-sm font-medium tracking-tight text-ink-primary">
@@ -88,6 +89,7 @@ export default function Navbar() {
             <img
               src={profilePic}
               alt={profile.name}
+              decoding="async"
               className="h-6 w-6 rounded-full object-cover ring-1 ring-accent/40"
             />
             <span className="text-sm font-medium tracking-tight text-ink-primary">
