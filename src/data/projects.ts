@@ -17,17 +17,33 @@ export const projects: Project[] = [
     title: 'WebPage Insights',
     description:
       'A browser-integrated tool for real-time webpage summarisation, video transcription, and CSV data visualisation. Includes a Plasmo-based Chrome extension with image scraping and auto-captioning — reduced content processing time by 70%.',
-    tech: ['React', 'TypeScript', 'Plasmo', 'FastAPI', 'LangChain', 'HuggingFace', 'SpaCy'],
+    tech: [
+      'React',
+      'TypeScript',
+      'Plasmo',
+      'FastAPI',
+      'LangChain',
+      'HuggingFace',
+      'SpaCy',
+    ],
     image: wpiImage,
-    githubUrl: 'https://github.com/jojova',
+    githubUrl: 'https://github.com/jojova?tab=repositories&q=webpage-insights',
   },
   {
     title: 'Bootstrap',
     description:
       'A QR code-based asset management web app for restaurant institutions, deployed to production and actively used by two restaurants in Singapore. Built and shipped the full stack — frontend, backend, APIs, and AWS infrastructure — within 3 months.',
-    tech: ['React', 'TypeScript', 'NestJS', 'AWS Lambda', 'RDS', 'EC2', 'API Gateway'],
+    tech: [
+      'React',
+      'TypeScript',
+      'NestJS',
+      'AWS Lambda',
+      'RDS',
+      'EC2',
+      'API Gateway',
+    ],
     image: bootstrapImage,
-    githubUrl: 'https://github.com/jojova',
+    githubUrl: 'https://github.com/jojova?tab=repositories&q=MSMErise',
   },
   {
     title: 'MSMErise',
@@ -41,8 +57,17 @@ export const projects: Project[] = [
     title: 'Expense Tracker',
     description:
       'A personal finance web app to log and review daily transactions. Add, edit, and delete transactions with category, mode, amount, and date. Browse by month with income/expense summaries, search and filter across all fields, and highlights the transaction you just added or edited.',
-    tech: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Firebase', 'TanStack Query', 'Jotai', 'Radix UI'],
+    tech: [
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS v4',
+      'Firebase',
+      'TanStack Query',
+      'Jotai',
+      'Radix UI',
+    ],
     image: expenseTrackerImage,
-    githubUrl: 'https://github.com/jojova',
+    githubUrl: 'https://github.com/jojova?tab=repositories&q=expense-tracker',
   },
 ];
