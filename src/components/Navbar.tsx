@@ -8,10 +8,10 @@ import profilePic from '../assets/image.jpeg';
 const iconMap = { FaGithub, FaLinkedin, SiLeetcode };
 
 const navLinks = [
-  { label: 'Home', href: '/', Icon: User },
-  { label: 'Experience', href: '/experience', Icon: Briefcase },
-  { label: 'Projects', href: '/projects', Icon: FolderOpen },
-  { label: 'About', href: '/about', Icon: Mail },
+  { label: 'Home',       href: '/',            Icon: User },
+  { label: 'Experience', href: '/experience',  Icon: Briefcase },
+  { label: 'Projects',   href: '/projects',    Icon: FolderOpen },
+  { label: 'About',      href: '/about',       Icon: Mail },
 ];
 
 export default function Navbar() {
@@ -20,16 +20,16 @@ export default function Navbar() {
   return (
     <>
       {/* ── Desktop top bar ─────────────────────────────────────── */}
-      <header className="border-surface-border bg-surface-base/90 fixed inset-x-0 top-0 z-50 hidden border-b backdrop-blur-md md:block">
+      <header className="fixed inset-x-0 top-0 z-50 hidden border-b border-surface-border bg-surface-base/90 backdrop-blur-md md:block">
         <nav className="mx-auto flex h-14 max-w-5xl items-center justify-between px-8">
-          {/* Logo */}
+          {/* Logo — navigates home */}
           <Link to="/" className="group flex items-center gap-2.5">
             <img
               src={profilePic}
               alt={profile.name}
-              className="ring-accent/40 group-hover:ring-accent h-7 w-7 rounded-full object-cover ring-1 transition-all"
+              className="h-7 w-7 rounded-full object-cover ring-1 ring-accent/40 transition-all group-hover:ring-accent"
             />
-            <span className="text-ink-primary text-sm font-medium tracking-tight">
+            <span className="text-sm font-medium tracking-tight text-ink-primary">
               {profile.name}
             </span>
           </Link>
@@ -42,7 +42,7 @@ export default function Navbar() {
                 to={href}
                 className={`text-sm transition-colors ${
                   pathname === href
-                    ? 'text-accent font-medium'
+                    ? 'font-medium text-accent'
                     : 'text-ink-secondary hover:text-ink-primary'
                 }`}
               >
@@ -53,9 +53,9 @@ export default function Navbar() {
               href={profile.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ink-secondary hover:text-ink-primary text-sm transition-colors"
+              className="text-sm text-ink-secondary transition-colors hover:text-ink-primary"
             >
-              Resume ↗
+              Résumé ↗
             </a>
           </div>
 
@@ -70,7 +70,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-ink-muted hover:text-ink-primary transition-colors"
+                  className="text-ink-muted transition-colors hover:text-ink-primary"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -80,32 +80,44 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* ── Mobile top bar (name only) ──────────────────────────── */}
-      <header className="border-surface-border bg-surface-base/90 fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md md:hidden">
+      {/* ── Mobile top bar ──────────────────────────────────────── */}
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-surface-border bg-surface-base/90 backdrop-blur-md md:hidden">
         <div className="flex h-12 items-center justify-between px-5">
-          <div className="flex items-center gap-2">
+          {/* Logo — navigates home */}
+          <Link to="/" className="flex items-center gap-2">
             <img
               src={profilePic}
               alt={profile.name}
-              className="ring-accent/40 h-6 w-6 rounded-full object-cover ring-1"
+              className="h-6 w-6 rounded-full object-cover ring-1 ring-accent/40"
             />
-            <span className="text-ink-primary text-sm font-medium tracking-tight">
+            <span className="text-sm font-medium tracking-tight text-ink-primary">
               {profile.name}
             </span>
+          </Link>
+
+          {/* Social icons visible on mobile top bar */}
+          <div className="flex items-center gap-3">
+            {profile.socialLinks.map(({ label, href, icon }) => {
+              const Icon = iconMap[icon];
+              return (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="text-ink-muted transition-colors hover:text-ink-primary"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              );
+            })}
           </div>
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-ink-secondary border-surface-border hover:border-accent/40 hover:text-ink-primary rounded-full border px-3 py-1 text-xs transition-colors"
-          >
-            Resume ↗
-          </a>
         </div>
       </header>
 
       {/* ── Mobile bottom tab bar ───────────────────────────────── */}
-      <nav className="border-surface-border bg-surface-base/95 fixed inset-x-0 bottom-0 z-50 border-t backdrop-blur-md md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-surface-border bg-surface-base/95 backdrop-blur-md md:hidden">
         <div className="flex h-16 items-center">
           {navLinks.map(({ label, href, Icon }) => {
             const active = pathname === href;
@@ -116,14 +128,10 @@ export default function Navbar() {
                 className="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 transition-colors"
               >
                 <Icon
-                  className={`h-5 w-5 transition-colors ${
-                    active ? 'text-accent' : 'text-ink-muted'
-                  }`}
+                  className={`h-5 w-5 transition-colors ${active ? 'text-accent' : 'text-ink-muted'}`}
                 />
                 <span
-                  className={`text-2xs font-medium transition-colors ${
-                    active ? 'text-accent' : 'text-ink-muted'
-                  }`}
+                  className={`text-2xs font-medium transition-colors ${active ? 'text-accent' : 'text-ink-muted'}`}
                 >
                   {label}
                 </span>

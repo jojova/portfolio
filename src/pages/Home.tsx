@@ -4,6 +4,12 @@ import { profile } from '@/data/profile';
 import { skillCategories } from '@/data/skills';
 import profilePic from '../assets/image.jpeg';
 
+const quickLinks = [
+  { label: 'Work experience', stat: '3 roles', sub: 'startups & enterprise', href: '/experience' },
+  { label: 'Projects',        stat: '4 shipped', sub: 'open source & client work', href: '/projects' },
+  { label: 'Get in touch',    stat: 'Open to work', sub: 'full-time & freelance', href: '/about' },
+];
+
 export default function Home() {
   return (
     <PageWrapper>
@@ -24,18 +30,21 @@ export default function Home() {
           <p className="mt-2.5 text-lg font-normal text-ink-secondary md:text-xl">
             {profile.role}
           </p>
+
           <div className="mt-7 flex flex-wrap gap-3">
+            {/* Primary CTA */}
             <Link
               to="/projects"
               className="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90"
             >
               View Projects
             </Link>
+            {/* Secondary CTA — bordered so it reads as a button, not a link */}
             <Link
               to="/about"
-              className="inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink-primary"
+              className="inline-flex items-center rounded-lg border border-surface-border px-5 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink-primary"
             >
-              Get in touch →
+              Get in touch
             </Link>
           </div>
         </div>
@@ -68,19 +77,18 @@ export default function Home() {
 
       {/* ── Quick links ──────────────────────────────────────── */}
       <section className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {[
-          { label: 'Work experience', sub: '3 roles · startups & enterprise', href: '/experience' },
-          { label: 'Projects', sub: '4 shipped projects', href: '/projects' },
-          { label: 'Get in touch', sub: 'Full-time & freelance', href: '/about' },
-        ].map(({ label, sub, href }) => (
+        {quickLinks.map(({ label, stat, sub, href }) => (
           <Link
             key={href}
             to={href}
-            className="group flex flex-col gap-1 rounded-xl border border-surface-border bg-surface-raised p-5 transition-colors hover:border-accent/40"
+            className="group flex flex-col gap-2 rounded-xl border border-surface-border bg-surface-raised p-5 transition-colors hover:border-accent/40"
           >
             <span className="text-sm font-semibold text-ink-primary transition-colors group-hover:text-accent">
               {label} →
             </span>
+            {/* Stat — prominent, accent-adjacent weight */}
+            <span className="text-base font-semibold text-ink-primary">{stat}</span>
+            {/* Supporting detail — muted */}
             <span className="text-xs text-ink-muted">{sub}</span>
           </Link>
         ))}
