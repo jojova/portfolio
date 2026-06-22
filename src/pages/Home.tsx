@@ -21,7 +21,9 @@ export default function Home() {
             src={profilePic}
             alt={profile.name}
             decoding="async"
-            className="h-16 w-16 shrink-0 rounded-2xl object-cover md:h-28 md:w-28"
+            draggable={false}
+          onContextMenu={(e) => e.preventDefault()}
+          className="h-16 w-16 shrink-0 rounded-2xl object-cover select-none md:h-28 md:w-28"
           />
           {/* Name + role visible inline with image on mobile only */}
           <div className="md:hidden">

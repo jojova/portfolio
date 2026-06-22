@@ -38,7 +38,9 @@ export default function Navbar() {
               src={profilePic}
               alt={profile.name}
               decoding="async"
-              className="h-7 w-7 rounded-full object-cover ring-1 ring-accent/40 transition-all group-hover:ring-accent"
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+              className="h-7 w-7 rounded-full object-cover ring-1 ring-accent/40 transition-all group-hover:ring-accent select-none"
             />
             <span className="text-sm font-medium tracking-tight text-ink-primary">
               {profile.name}
@@ -103,7 +105,9 @@ export default function Navbar() {
               src={profilePic}
               alt={profile.name}
               decoding="async"
-              className="h-6 w-6 rounded-full object-cover ring-1 ring-accent/40"
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+              className="h-6 w-6 rounded-full object-cover ring-1 ring-accent/40 select-none"
             />
             <span className="text-sm font-medium tracking-tight text-ink-primary">
               {profile.name}

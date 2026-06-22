@@ -12,7 +12,9 @@ function ProjectCard({ project }: { project: Project }) {
           alt={project.title}
           loading="lazy"
           decoding="async"
-          className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          draggable={false}
+          onContextMenu={(e) => e.preventDefault()}
+          className="h-48 w-full object-cover select-none transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
