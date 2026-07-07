@@ -1,6 +1,7 @@
 export interface Skill {
   name: string;
   icon?: string; // react-icons import name
+  iconColor?: string; // brand hex color
 }
 
 export interface SkillCategory {
@@ -12,35 +13,35 @@ export const skillCategories: SkillCategory[] = [
   {
     category: 'Languages',
     skills: [
-      { name: 'TypeScript', icon: 'SiTypescript' },
-      { name: 'Python', icon: 'SiPython' },
-      { name: 'SQL', icon: 'SiPostgresql' },
+      { name: 'TypeScript', icon: 'SiTypescript', iconColor: '#3178C6' },
+      { name: 'Python', icon: 'SiPython', iconColor: '#3776AB' },
+      { name: 'SQL', icon: 'SiPostgresql', iconColor: '#4169E1' },
     ],
   },
   {
     category: 'Frontend',
     skills: [
-      { name: 'React', icon: 'SiReact' },
+      { name: 'React', icon: 'SiReact', iconColor: '#61DAFB' },
       { name: 'Microfrontends' },
-      { name: 'Module Federation', icon: 'SiWebpack' },
+      { name: 'Module Federation', icon: 'SiWebpack', iconColor: '#8DD6F9' },
     ],
   },
   {
     category: 'Backend',
     skills: [
-      { name: 'NestJS', icon: 'SiNestjs' },
-      { name: 'Node.js', icon: 'SiNodedotjs' },
-      { name: 'Express', icon: 'SiExpress' },
+      { name: 'NestJS', icon: 'SiNestjs', iconColor: '#E0234E' },
+      { name: 'Node.js', icon: 'SiNodedotjs', iconColor: '#5FA04E' },
+      { name: 'Express', icon: 'SiExpress', iconColor: '#9a9690' },
       { name: 'REST APIs' },
     ],
   },
   {
     category: 'Cloud & DevOps',
     skills: [
-      { name: 'AWS', icon: 'SiAmazonaws' },
-      { name: 'Docker', icon: 'SiDocker' },
-      { name: 'Jenkins', icon: 'SiJenkins' },
-      { name: 'CI/CD', icon: 'SiGithubactions' },
+      { name: 'AWS', icon: 'SiAmazonaws', iconColor: '#FF9900' },
+      { name: 'Docker', icon: 'SiDocker', iconColor: '#2496ED' },
+      { name: 'Jenkins', icon: 'SiJenkins', iconColor: '#D33833' },
+      { name: 'CI/CD', icon: 'SiGithubactions', iconColor: '#2088FF' },
     ],
   },
   {
@@ -48,7 +49,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'LangChain' },
       { name: 'LangGraph' },
-      { name: 'AWS Bedrock', icon: 'SiAmazonaws' },
+      { name: 'AWS Bedrock', icon: 'SiAmazonaws', iconColor: '#FF9900' },
       { name: 'Langfuse' },
       { name: 'RAG' },
     ],
@@ -56,8 +57,8 @@ export const skillCategories: SkillCategory[] = [
   {
     category: 'Databases',
     skills: [
-      { name: 'PostgreSQL', icon: 'SiPostgresql' },
-      { name: 'DynamoDB', icon: 'SiAmazondynamodb' },
+      { name: 'PostgreSQL', icon: 'SiPostgresql', iconColor: '#4169E1' },
+      { name: 'DynamoDB', icon: 'SiAmazondynamodb', iconColor: '#FF9900' },
     ],
   },
 ];
