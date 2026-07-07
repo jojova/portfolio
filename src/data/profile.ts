@@ -17,14 +17,14 @@ export const profile = {
   ],
   socialLinks: [
     {
-      label: 'GitHub',
-      href: 'https://github.com/jojova',
-      icon: 'FaGithub' as const,
-    },
-    {
       label: 'LinkedIn',
       href: 'https://linkedin.com/in/joeljohnvarghese1',
       icon: 'FaLinkedin' as const,
+    },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/jojova',
+      icon: 'FaGithub' as const,
     },
     {
       label: 'LeetCode',
