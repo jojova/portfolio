@@ -1,10 +1,5 @@
 import { useState } from 'react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { SiLeetcode } from 'react-icons/si';
 import PageWrapper from '@/components/PageWrapper';
-import { profile } from '@/data/profile';
-
-const iconMap = { FaGithub, FaLinkedin, SiLeetcode };
 
 type Status = 'idle' | 'sending' | 'sent';
 
@@ -24,106 +19,74 @@ export default function Contact() {
 
   return (
     <PageWrapper>
-      <div className="grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-20">
-        {/* ── Left: who + socials ───────────────────────────── */}
-        <div>
-          <h1 className="mb-3 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
-            Get in touch
-          </h1>
-          <p className="text-sm leading-relaxed text-ink-secondary">
-            Open to full-time and freelance roles in backend, full-stack, and AI engineering.
-            Drop me a message or reach out directly on any of the platforms below.
-          </p>
+      <div className="mx-auto max-w-lg">
+        <h1 className="mb-2 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
+          Get in touch
+        </h1>
+        <p className="mb-8 text-sm leading-relaxed text-ink-secondary">
+          Open to full-time and freelance roles in backend, full-stack, and AI engineering. I'll get back to you within a day.
+        </p>
 
-          <div className="mt-8 flex items-center justify-between">
-            {profile.socialLinks.map(({ label, href, icon }) => {
-              const Icon = iconMap[icon];
-              return (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink-primary"
-                >
-                  <Icon className="h-5 w-5 text-accent" />
-                  {label}
-                </a>
-              );
-            })}
+        {status === 'sent' ? (
+          <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
+            <p className="text-sm font-semibold text-accent">Message sent.</p>
+            <p className="mt-1.5 text-xs text-ink-secondary">
+              Thanks for reaching out — I'll get back to you soon.
+            </p>
           </div>
-
-          <div className="mt-8 h-px bg-surface-border" />
-          <div className="mt-6">
-            <p className="mb-1.5 text-xs text-ink-muted">Currently at</p>
-            <p className="text-base font-semibold text-ink-primary">Visteon Corporation</p>
-            <p className="mt-0.5 text-xs text-ink-muted">Trivandrum, India</p>
-          </div>
-        </div>
-
-        {/* ── Right: form ───────────────────────────────────── */}
-        <div>
-          {status === 'sent' ? (
-            <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
-              <p className="text-sm font-semibold text-accent">Message sent.</p>
-              <p className="mt-1.5 text-xs text-ink-secondary">
-                Thanks for reaching out — I'll get back to you soon.
-              </p>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="name">
+                Name
+              </label>
+              <input
+                id="name"
+                type="text"
+                required
+                value={form.name}
+                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                className={inputClass}
+                placeholder="Your name"
+              />
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="name">
-                  Name
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  className={inputClass}
-                  placeholder="Your name"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="email">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  value={form.email}
-                  onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                  className={inputClass}
-                  placeholder="you@example.com"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="message">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  required
-                  rows={5}
-                  value={form.message}
-                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                  className={`${inputClass} resize-none`}
-                  placeholder="What's on your mind?"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={status === 'sending'}
-                className="mt-2 w-full rounded-lg bg-accent py-3 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90 disabled:opacity-50"
-              >
-                {status === 'sending' ? 'Sending…' : 'Send message'}
-              </button>
-            </form>
-          )}
-        </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="email">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                value={form.email}
+                onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                className={inputClass}
+                placeholder="you@example.com"
+              />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="message">
+                Message
+              </label>
+              <textarea
+                id="message"
+                required
+                rows={5}
+                value={form.message}
+                onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                className={`${inputClass} resize-none`}
+                placeholder="What's on your mind?"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className="mt-2 w-full rounded-lg bg-accent py-3 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90 disabled:opacity-50"
+            >
+              {status === 'sending' ? 'Sending…' : 'Send message'}
+            </button>
+          </form>
+        )}
       </div>
     </PageWrapper>
   );
