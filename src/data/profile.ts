@@ -11,6 +11,11 @@ export const profile = {
     { label: 'Co-authored, Nature Portfolio', value: 'Published 2025' },
     { label: 'B.Tech CS, CUSAT', value: '2024' },
   ],
+  meta: [
+    { label: 'Currently', value: 'Software Engineer at Visteon Corporation' },
+    { label: 'Building', value: 'AllGo — Android Automotive OS app store for OEMs' },
+    { label: 'Education', value: 'B.Tech Computer Science, CUSAT · 2024' },
+  ],
   socialLinks: [
     {
       label: 'GitHub',

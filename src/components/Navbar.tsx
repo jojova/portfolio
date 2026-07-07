@@ -12,7 +12,7 @@ const navLinks = [
   { label: 'Home',       href: '/',            Icon: User },
   { label: 'Experience', href: '/experience',  Icon: Briefcase },
   { label: 'Projects',   href: '/projects',    Icon: FolderOpen },
-  { label: 'About',      href: '/about',       Icon: Mail },
+  { label: 'Contact',    href: '/contact',     Icon: Mail },
 ];
 
 export default function Navbar() {

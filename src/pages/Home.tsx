@@ -7,7 +7,7 @@ import profilePic from '../assets/image.jpeg';
 const quickLinks = [
   { label: 'Work experience', stat: '3 roles', sub: 'startups & enterprise', href: '/experience' },
   { label: 'Projects',        stat: '4 shipped', sub: 'web, AI, and research', href: '/projects' },
-  { label: 'Get in touch',    stat: 'Open to new roles', sub: 'full-time & freelance', href: '/about' },
+  { label: 'Get in touch',    stat: 'Open to new roles', sub: 'full-time & freelance', href: '/contact' },
 ];
 
 export default function Home() {
@@ -15,17 +15,15 @@ export default function Home() {
     <PageWrapper>
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="flex flex-col gap-5 md:flex-row md:items-center md:gap-14">
-        {/* Mobile: image + name side by side. Desktop: image alone on the left */}
         <div className="flex items-center gap-4 md:block">
           <img
             src={profilePic}
             alt={profile.name}
             decoding="async"
             draggable={false}
-          onContextMenu={(e) => e.preventDefault()}
-          className="h-16 w-16 shrink-0 rounded-2xl object-cover select-none md:h-28 md:w-28"
+            onContextMenu={(e) => e.preventDefault()}
+            className="h-16 w-16 shrink-0 rounded-2xl object-cover select-none md:h-28 md:w-28"
           />
-          {/* Name + role visible inline with image on mobile only */}
           <div className="md:hidden">
             <h1 className="text-2xl font-semibold leading-tight tracking-tight text-ink-primary">
               {profile.name}
@@ -38,7 +36,6 @@ export default function Home() {
           <p className="mb-2 text-xs font-medium uppercase tracking-widest text-accent">
             Open to new roles
           </p>
-          {/* Full name + role shown only on desktop */}
           <h1 className="hidden text-5xl font-semibold leading-none tracking-tight text-ink-primary md:block md:text-6xl">
             {profile.name}
           </h1>
@@ -47,16 +44,14 @@ export default function Home() {
           </p>
 
           <div className="mt-5 flex flex-wrap gap-3 md:mt-7">
-            {/* Primary CTA */}
             <Link
               to="/projects"
               className="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90"
             >
               View Projects
             </Link>
-            {/* Secondary CTA — bordered so it reads as a button, not a link */}
             <Link
-              to="/about"
+              to="/contact"
               className="inline-flex items-center rounded-lg border border-surface-border px-5 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink-primary"
             >
               Get in touch
@@ -68,10 +63,23 @@ export default function Home() {
       {/* ── Divider ──────────────────────────────────────────── */}
       <div className="mt-10 h-px bg-surface-border md:mt-14" />
 
+      {/* ── Metadata rows ────────────────────────────────────── */}
+      <section className="mt-8 space-y-3 md:mt-10">
+        {profile.meta.map(({ label, value }) => (
+          <div key={label} className="flex flex-col gap-0.5 sm:flex-row sm:gap-8">
+            <span className="w-24 shrink-0 text-xs text-ink-muted">{label}</span>
+            <span className="text-sm text-ink-primary">{value}</span>
+          </div>
+        ))}
+      </section>
+
+      {/* ── Divider ──────────────────────────────────────────── */}
+      <div className="mt-8 h-px bg-surface-border md:mt-10" />
+
       {/* ── Skills ───────────────────────────────────────────── */}
-      <section className="mt-8 md:mt-12">
-        <h2 className="mb-6 text-xl font-semibold text-ink-primary">Tech Stack</h2>
-        <div className="space-y-4">
+      <section className="mt-8 md:mt-10">
+        <h2 className="mb-5 text-sm font-medium text-ink-muted uppercase tracking-widest">Tech Stack</h2>
+        <div className="space-y-3">
           {skillCategories.map(({ category, skills }) => (
             <div key={category} className="flex flex-col gap-2 sm:flex-row sm:items-start">
               <p className="w-24 shrink-0 pt-1 text-xs text-ink-muted">{category}</p>
@@ -101,9 +109,7 @@ export default function Home() {
             <span className="text-sm font-semibold text-ink-primary transition-colors group-hover:text-accent">
               {label} →
             </span>
-            {/* Stat — prominent, accent-adjacent weight */}
             <span className="text-base font-semibold text-ink-primary">{stat}</span>
-            {/* Supporting detail — muted */}
             <span className="text-xs text-ink-muted">{sub}</span>
           </Link>
         ))}
