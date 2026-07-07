@@ -32,7 +32,7 @@ export default function Contact() {
           Open to new roles in backend, full-stack, and AI engineering.
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-2.5">
+        <div className="mt-8 flex justify-between gap-2.5">
           {profile.socialLinks.map(({ label, href, icon }) => {
             const Icon = iconMap[icon];
             return (
