@@ -55,7 +55,7 @@ export default function Navbar() {
                 to={href}
                 className={`text-sm transition-colors ${
                   pathname === href
-                    ? 'font-semibold text-ink-primary'
+                    ? 'font-medium text-accent'
                     : 'font-medium text-ink-muted hover:text-ink-secondary'
                 }`}
               >

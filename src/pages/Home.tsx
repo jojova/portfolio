@@ -147,8 +147,8 @@ export default function Home() {
             <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted transition-colors group-hover:text-accent/80">
               {label} →
             </span>
-            <span className="mt-1.5 text-lg font-semibold text-ink-primary">{stat}</span>
-            <span className="text-xs text-ink-muted">{sub}</span>
+            <span className="mt-1.5 text-base font-semibold leading-snug text-ink-primary">{stat}</span>
+            <span className="mt-0.5 text-xs text-ink-secondary">{sub}</span>
           </Link>
         ))}
       </section>
