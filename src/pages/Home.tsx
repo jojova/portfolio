@@ -124,7 +124,7 @@ export default function Home() {
                         key={skill.name}
                         className="flex items-center gap-1.5 rounded-md border border-surface-border bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink-secondary"
                       >
-                        {Icon && <Icon className="h-3 w-3 shrink-0 text-ink-muted" />}
+                        {Icon && <Icon className="h-3 w-3 shrink-0" />}
                         {skill.name}
                       </span>
                     );
