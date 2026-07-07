@@ -97,19 +97,24 @@ export default function Home() {
         <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.15em] text-ink-muted">
           Tech Stack
         </h2>
-        <div className="space-y-4">
+        <div className="space-y-5">
           {skillCategories.map(({ category, skills }) => (
-            <div key={category} className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-0">
-              <p className="w-32 shrink-0 pt-0.5 text-xs font-medium text-ink-secondary">{category}</p>
-              <div className="flex flex-wrap gap-2">
-                {skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-md border border-surface-border bg-surface-raised px-3 py-1 text-xs font-medium text-ink-secondary"
-                  >
-                    {skill}
-                  </span>
-                ))}
+            <div key={category} className="flex gap-3">
+              <div className="mt-1 w-0.5 shrink-0 rounded-full bg-accent/50" />
+              <div>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+                  {category}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-md border border-surface-border bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink-secondary"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
