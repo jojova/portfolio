@@ -13,7 +13,6 @@ export const profile = {
   ],
   meta: [
     { label: 'Currently', value: 'Software Engineer at Visteon Corporation' },
-    { label: 'Building', value: 'AllGo — Android Automotive OS app store for OEMs' },
     { label: 'Education', value: 'B.Tech Computer Science, CUSAT · 2024' },
   ],
   socialLinks: [

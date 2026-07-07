@@ -33,16 +33,31 @@ export default function Home() {
           <p className="mt-1.5 text-sm text-ink-secondary md:mt-2.5 md:text-xl">
             {profile.role}
           </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              to="/projects"
+              className="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90"
+            >
+              View Projects
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center rounded-lg border border-surface-border px-5 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink-primary"
+            >
+              Get in touch
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* ── Divider ──────────────────────────────────────────── */}
       <div className="mt-10 h-px bg-surface-border md:mt-14" />
 
-      {/* ── Metadata + Skills two-col on desktop ─────────────── */}
-      <section className="mt-8 md:mt-10 md:grid md:grid-cols-[1fr_auto] md:gap-16">
-        {/* Metadata rows */}
+      {/* ── Intro + meta + tech stack ────────────────────────── */}
+      <section className="mt-8 space-y-6 md:mt-10">
+        {/* One-liner + currently/education */}
         <div className="space-y-3">
+          <p className="text-sm leading-relaxed text-ink-secondary">{profile.bio[0]}</p>
           {profile.meta.map(({ label, value }) => (
             <div key={label} className="flex flex-col gap-0.5 sm:flex-row sm:gap-8">
               <span className="w-24 shrink-0 text-xs text-ink-muted">{label}</span>
@@ -51,9 +66,9 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Skills — right column on desktop, below on mobile */}
-        <div className="mt-8 md:mt-0 md:min-w-[280px]">
-          <p className="mb-4 text-xs font-medium uppercase tracking-widest text-ink-muted">Tech Stack</p>
+        {/* Tech stack */}
+        <div>
+          <p className="mb-3 text-xs font-medium uppercase tracking-widest text-ink-muted">Tech Stack</p>
           <div className="space-y-3">
             {skillCategories.map(({ category, skills }) => (
               <div key={category} className="flex flex-col gap-1.5 sm:flex-row sm:items-start">
