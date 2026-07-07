@@ -1,5 +1,10 @@
 import { useState } from 'react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { SiLeetcode } from 'react-icons/si';
 import PageWrapper from '@/components/PageWrapper';
+import { profile } from '@/data/profile';
+
+const iconMap = { FaGithub, FaLinkedin, SiLeetcode };
 
 type Status = 'idle' | 'sending' | 'sent';
 
@@ -23,9 +28,27 @@ export default function Contact() {
         <h1 className="text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
           Get in touch
         </h1>
-        <p className="mt-3 mb-10 text-sm leading-relaxed text-ink-secondary">
+        <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
           Open to full-time and freelance roles in backend, full-stack, and AI engineering. I'll get back to you within a day.
         </p>
+
+        <div className="mt-6 mb-10 flex items-center gap-5">
+          {profile.socialLinks.map(({ label, href, icon }) => {
+            const Icon = iconMap[icon];
+            return (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm font-medium text-ink-secondary transition-colors hover:text-ink-primary"
+              >
+                <Icon className="h-4 w-4 text-accent" />
+                {label}
+              </a>
+            );
+          })}
+        </div>
 
         {status === 'sent' ? (
           <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
