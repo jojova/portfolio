@@ -32,7 +32,7 @@ export default function Contact() {
           Open to full-time and freelance roles in backend, full-stack, and AI engineering. I'll get back to you within a day.
         </p>
 
-        <div className="mt-6 mb-10 flex items-center gap-5">
+        <div className="mt-6 mb-10 flex items-center justify-between">
           {profile.socialLinks.map(({ label, href, icon }) => {
             const Icon = iconMap[icon];
             return (
