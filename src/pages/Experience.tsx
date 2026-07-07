@@ -55,7 +55,7 @@ function ExperienceItem({ exp }: { exp: Experience }) {
             <p className="text-[15px] font-semibold leading-snug text-ink-primary">{exp.role}</p>
             <p className="mt-0.5 text-sm font-medium text-accent">{exp.company}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-muted">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-secondary">
             <span>{formatDate(exp.startDate)} – {exp.endDate ? formatDate(exp.endDate) : 'Present'}</span>
             <span className="opacity-30">·</span>
             <span>{getDuration(exp.startDate, exp.endDate)}</span>
@@ -101,7 +101,7 @@ export default function Experience() {
         <h1 className="text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
           Experience
         </h1>
-        <p className="mt-2 text-sm text-ink-muted">
+        <p className="mt-2 text-sm text-ink-secondary">
           {experiences.length} roles · {getTotalExperience()} total · startups and enterprise
         </p>
       </div>

@@ -51,7 +51,7 @@ export default function Contact() {
         </div>
 
         <div className="mt-10 border-t border-surface-border pt-8">
-          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-muted">
+          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-secondary">
             Or send a message
           </p>
           {status === 'sent' ? (
@@ -64,7 +64,7 @@ export default function Contact() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-muted" htmlFor="name">
+                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-secondary" htmlFor="name">
                   Name
                 </label>
                 <input
@@ -78,7 +78,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-muted" htmlFor="email">
+                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-secondary" htmlFor="email">
                   Email
                 </label>
                 <input
@@ -92,7 +92,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-muted" htmlFor="message">
+                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-secondary" htmlFor="message">
                   Message
                 </label>
                 <textarea

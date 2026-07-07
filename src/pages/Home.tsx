@@ -105,7 +105,7 @@ export default function Home() {
 
       {/* ── Tech stack ───────────────────────────────────────── */}
       <section className="mt-6 md:mt-12">
-        <h2 className="mb-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
+        <h2 className="mb-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-secondary">
           Tech Stack
         </h2>
         <div className="space-y-5">

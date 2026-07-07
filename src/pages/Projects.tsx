@@ -93,7 +93,7 @@ export default function Projects() {
         <h1 className="text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
           Projects
         </h1>
-        <p className="mt-2 text-sm text-ink-muted">{projects.length} projects</p>
+        <p className="mt-2 text-sm text-ink-secondary">{projects.length} projects</p>
       </div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {projects.map((project) => (
