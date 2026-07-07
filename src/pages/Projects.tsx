@@ -20,22 +20,22 @@ function ProjectCard({ project }: { project: Project }) {
           className="h-full w-full select-none object-contain transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-6">
         <h3 className="text-base font-semibold text-ink-primary">{project.title}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
+        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-ink-secondary">
           {project.description}
         </p>
         <div className="mt-5 flex flex-wrap gap-1.5">
           {project.tech.map((t) => (
             <span
               key={t}
-              className="rounded-md border border-surface-border px-2.5 py-0.5 text-xs text-ink-muted"
+              className="rounded-md border border-surface-border px-2.5 py-1 text-xs text-ink-muted"
             >
               {t}
             </span>
           ))}
         </div>
-        <div className="mt-5 flex items-center gap-4 border-t border-surface-border pt-4">
+        <div className="mt-5 flex items-center gap-5 border-t border-surface-border pt-4">
           {project.githubUrl ? (
             <a
               href={project.githubUrl}
@@ -89,10 +89,13 @@ function ProjectCard({ project }: { project: Project }) {
 export default function Projects() {
   return (
     <PageWrapper>
-      <h1 className="mb-10 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
-        Projects
-      </h1>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="mb-12">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
+          Projects
+        </h1>
+        <p className="mt-2 text-sm text-ink-muted">{projects.length} projects</p>
+      </div>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard key={project.title} project={project} />
         ))}

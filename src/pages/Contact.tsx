@@ -15,29 +15,29 @@ export default function Contact() {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-surface-border bg-surface-raised px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:border-accent/60 focus:outline-none transition-colors';
+    'w-full rounded-lg border border-surface-border bg-surface-raised px-4 py-3 text-sm text-ink-primary placeholder:text-ink-muted focus:border-accent/60 focus:outline-none transition-colors';
 
   return (
     <PageWrapper>
-      <div className="mx-auto max-w-lg">
-        <h1 className="mb-2 text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
+      <div className="mx-auto max-w-md">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
           Get in touch
         </h1>
-        <p className="mb-8 text-sm leading-relaxed text-ink-secondary">
+        <p className="mt-3 mb-10 text-sm leading-relaxed text-ink-secondary">
           Open to full-time and freelance roles in backend, full-stack, and AI engineering. I'll get back to you within a day.
         </p>
 
         {status === 'sent' ? (
           <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
             <p className="text-sm font-semibold text-accent">Message sent.</p>
-            <p className="mt-1.5 text-xs text-ink-secondary">
+            <p className="mt-1.5 text-sm text-ink-secondary">
               Thanks for reaching out — I'll get back to you soon.
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="name">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-muted" htmlFor="name">
                 Name
               </label>
               <input
@@ -51,7 +51,7 @@ export default function Contact() {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="email">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-muted" htmlFor="email">
                 Email
               </label>
               <input
@@ -65,13 +65,13 @@ export default function Contact() {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-ink-muted" htmlFor="message">
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-muted" htmlFor="message">
                 Message
               </label>
               <textarea
                 id="message"
                 required
-                rows={5}
+                rows={6}
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                 className={`${inputClass} resize-none`}
@@ -81,7 +81,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="mt-2 w-full rounded-lg bg-accent py-3 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="w-full rounded-lg bg-accent py-3 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>
