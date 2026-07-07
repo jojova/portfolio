@@ -20,37 +20,37 @@ function ProjectCard({ project }: { project: Project }) {
           className="h-full w-full select-none object-contain transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-base font-semibold text-ink-primary">{project.title}</h3>
-        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-ink-secondary">
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-[15px] font-semibold leading-snug text-ink-primary">{project.title}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
           {project.description}
         </p>
-        <div className="mt-5 flex flex-wrap gap-1.5">
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {project.tech.map((t) => (
             <span
               key={t}
-              className="rounded-md border border-surface-border px-2.5 py-1 text-xs text-ink-muted"
+              className="rounded-md border border-surface-border bg-surface-base px-2.5 py-1 text-xs text-ink-muted"
             >
               {t}
             </span>
           ))}
         </div>
-        <div className="mt-5 flex items-center gap-5 border-t border-surface-border pt-4">
+        <div className="mt-4 flex items-center gap-4 border-t border-surface-border pt-4">
           {project.githubUrl ? (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity hover:opacity-80"
+              className="flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity hover:opacity-75"
             >
               <FaGithub className="h-4 w-4" />
-              View on GitHub
+              GitHub
             </a>
           ) : (
             <div className="flex items-center gap-2">
               <span className="flex cursor-not-allowed items-center gap-1.5 text-sm font-medium text-ink-muted">
                 <FaGithub className="h-4 w-4" />
-                View on GitHub
+                GitHub
               </span>
               <div className="relative" onMouseEnter={() => setNoteOpen(true)} onMouseLeave={() => setNoteOpen(false)}>
                 <button
@@ -74,7 +74,7 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-ink-muted transition-colors hover:text-ink-secondary"
+              className="flex items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink-secondary"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Live demo
@@ -89,8 +89,8 @@ function ProjectCard({ project }: { project: Project }) {
 export default function Projects() {
   return (
     <PageWrapper>
-      <div className="mb-12">
-        <h1 className="text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
+      <div className="mb-10">
+        <h1 className="text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
           Projects
         </h1>
         <p className="mt-2 text-sm text-ink-muted">{projects.length} projects</p>

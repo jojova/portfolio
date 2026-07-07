@@ -55,8 +55,8 @@ export default function Navbar() {
                 to={href}
                 className={`text-sm transition-colors ${
                   pathname === href
-                    ? 'font-medium text-accent'
-                    : 'text-ink-secondary hover:text-ink-primary'
+                    ? 'font-semibold text-ink-primary'
+                    : 'font-medium text-ink-muted hover:text-ink-secondary'
                 }`}
               >
                 {label}
@@ -66,7 +66,7 @@ export default function Navbar() {
               href={profile.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-ink-secondary transition-colors hover:text-ink-primary"
+              className="text-sm font-medium text-ink-muted transition-colors hover:text-ink-secondary"
             >
               Résumé ↗
             </a>

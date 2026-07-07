@@ -25,14 +25,14 @@ export default function Contact() {
   return (
     <PageWrapper>
       <div className="mx-auto max-w-md">
-        <h1 className="text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
           Get in touch
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
           Open to new roles in backend, full-stack, and AI engineering.
         </p>
 
-        <div className="mt-8 flex gap-3">
+        <div className="mt-8 flex flex-wrap gap-2.5">
           {profile.socialLinks.map(({ label, href, icon }) => {
             const Icon = iconMap[icon];
             return (
@@ -41,7 +41,7 @@ export default function Contact() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-lg border border-surface-border bg-surface-raised px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink-primary"
+                className="flex items-center gap-2 rounded-lg border border-surface-border bg-surface-raised px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/40 hover:text-ink-primary"
               >
                 <Icon className="h-4 w-4 text-accent" />
                 {label}
@@ -51,7 +51,7 @@ export default function Contact() {
         </div>
 
         <div className="mt-10 border-t border-surface-border pt-8">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-muted">
             Or send a message
           </p>
           {status === 'sent' ? (

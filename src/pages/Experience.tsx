@@ -50,41 +50,39 @@ function ExperienceItem({ exp }: { exp: Experience }) {
         className="w-full text-left px-6 py-5 flex items-start justify-between gap-6 hover:bg-white/[0.02] transition-colors"
         aria-expanded={open}
       >
-        <div className="flex flex-col gap-3 min-w-0">
-          {/* Role — primary, largest */}
+        <div className="flex flex-col gap-2 min-w-0">
           <div>
-            <p className="text-base font-semibold leading-snug text-ink-primary">{exp.role}</p>
+            <p className="text-[15px] font-semibold leading-snug text-ink-primary">{exp.role}</p>
             <p className="mt-0.5 text-sm font-medium text-accent">{exp.company}</p>
           </div>
-          {/* Meta — clearly secondary */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
-            <span>{formatDate(exp.startDate)} — {exp.endDate ? formatDate(exp.endDate) : 'Present'}</span>
-            <span className="text-surface-border">·</span>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-muted">
+            <span>{formatDate(exp.startDate)} – {exp.endDate ? formatDate(exp.endDate) : 'Present'}</span>
+            <span className="opacity-30">·</span>
             <span>{getDuration(exp.startDate, exp.endDate)}</span>
-            <span className="text-surface-border">·</span>
+            <span className="opacity-30">·</span>
             <span>{exp.location}</span>
           </div>
         </div>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 mt-1 text-ink-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          className={`h-4 w-4 shrink-0 mt-0.5 text-ink-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />
       </button>
 
       {open && (
-        <div className="px-6 pb-6 border-t border-surface-border pt-5">
-          <ul className="space-y-3">
+        <div className="border-t border-surface-border px-6 pt-5 pb-6">
+          <ul className="space-y-2.5">
             {exp.description.map((point, i) => (
               <li key={i} className="flex gap-3 text-sm leading-relaxed text-ink-secondary">
-                <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-ink-muted" />
+                <span className="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-accent/50" />
                 {point}
               </li>
             ))}
           </ul>
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-1.5">
             {exp.tech.map((t) => (
               <span
                 key={t}
-                className="rounded-md border border-surface-border px-2.5 py-1 text-xs text-ink-muted"
+                className="rounded-md border border-surface-border bg-surface-base px-2.5 py-1 text-xs text-ink-muted"
               >
                 {t}
               </span>
@@ -99,8 +97,8 @@ function ExperienceItem({ exp }: { exp: Experience }) {
 export default function Experience() {
   return (
     <PageWrapper>
-      <div className="mb-12">
-        <h1 className="text-3xl font-semibold tracking-tight text-ink-primary md:text-4xl">
+      <div className="mb-10">
+        <h1 className="text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
           Experience
         </h1>
         <p className="mt-2 text-sm text-ink-muted">
