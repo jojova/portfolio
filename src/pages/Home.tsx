@@ -1,8 +1,19 @@
 import { Link } from 'react-router-dom';
+import {
+  SiTypescript, SiPython, SiPostgresql, SiReact, SiWebpack,
+  SiNestjs, SiNodedotjs, SiExpress, SiAmazonaws,
+  SiDocker, SiJenkins, SiGithubactions, SiAmazondynamodb,
+} from 'react-icons/si';
 import PageWrapper from '@/components/PageWrapper';
 import { profile } from '@/data/profile';
 import { skillCategories } from '@/data/skills';
 import profilePic from '../assets/image.jpeg';
+
+const skillIconMap: Record<string, React.ElementType> = {
+  SiTypescript, SiPython, SiPostgresql, SiReact, SiWebpack,
+  SiNestjs, SiNodedotjs, SiExpress, SiAmazonaws,
+  SiDocker, SiJenkins, SiGithubactions, SiAmazondynamodb,
+};
 
 const quickLinks = [
   { label: 'Work experience', stat: '3 roles', sub: 'startups & enterprise', href: '/experience' },
@@ -106,14 +117,18 @@ export default function Home() {
                   {category}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-md border border-surface-border bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink-secondary"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+                  {skills.map((skill) => {
+                    const Icon = skill.icon ? skillIconMap[skill.icon] : null;
+                    return (
+                      <span
+                        key={skill.name}
+                        className="flex items-center gap-1.5 rounded-md border border-surface-border bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink-secondary"
+                      >
+                        {Icon && <Icon className="h-3 w-3 shrink-0 text-ink-muted" />}
+                        {skill.name}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             </div>

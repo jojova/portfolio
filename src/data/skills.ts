@@ -1,31 +1,63 @@
+export interface Skill {
+  name: string;
+  icon?: string; // react-icons import name
+}
+
 export interface SkillCategory {
   category: string;
-  skills: string[];
+  skills: Skill[];
 }
 
 export const skillCategories: SkillCategory[] = [
   {
     category: 'Languages',
-    skills: ['TypeScript', 'Python', 'SQL'],
+    skills: [
+      { name: 'TypeScript', icon: 'SiTypescript' },
+      { name: 'Python', icon: 'SiPython' },
+      { name: 'SQL', icon: 'SiPostgresql' },
+    ],
   },
   {
     category: 'Frontend',
-    skills: ['React', 'Microfrontends', 'Module Federation'],
+    skills: [
+      { name: 'React', icon: 'SiReact' },
+      { name: 'Microfrontends' },
+      { name: 'Module Federation', icon: 'SiWebpack' },
+    ],
   },
   {
     category: 'Backend',
-    skills: ['NestJS', 'Node.js', 'Express', 'REST APIs'],
+    skills: [
+      { name: 'NestJS', icon: 'SiNestjs' },
+      { name: 'Node.js', icon: 'SiNodedotjs' },
+      { name: 'Express', icon: 'SiExpress' },
+      { name: 'REST APIs' },
+    ],
   },
   {
     category: 'Cloud & DevOps',
-    skills: ['AWS', 'Docker', 'Jenkins', 'CI/CD'],
+    skills: [
+      { name: 'AWS', icon: 'SiAmazonaws' },
+      { name: 'Docker', icon: 'SiDocker' },
+      { name: 'Jenkins', icon: 'SiJenkins' },
+      { name: 'CI/CD', icon: 'SiGithubactions' },
+    ],
   },
   {
     category: 'AI / ML',
-    skills: ['LangChain', 'LangGraph', 'AWS Bedrock', 'Langfuse', 'RAG'],
+    skills: [
+      { name: 'LangChain' },
+      { name: 'LangGraph' },
+      { name: 'AWS Bedrock', icon: 'SiAmazonaws' },
+      { name: 'Langfuse' },
+      { name: 'RAG' },
+    ],
   },
   {
     category: 'Databases',
-    skills: ['PostgreSQL', 'DynamoDB'],
+    skills: [
+      { name: 'PostgreSQL', icon: 'SiPostgresql' },
+      { name: 'DynamoDB', icon: 'SiAmazondynamodb' },
+    ],
   },
 ];
