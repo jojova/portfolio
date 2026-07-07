@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <PageWrapper>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="flex items-center gap-5 md:gap-14">
+      <section className="flex items-start gap-5 md:gap-14">
         <img
           src={profilePic}
           alt={profile.name}
@@ -23,7 +23,7 @@ export default function Home() {
           onContextMenu={(e) => e.preventDefault()}
           className="h-16 w-16 shrink-0 rounded-2xl object-cover select-none md:h-28 md:w-28"
         />
-        <div>
+        <div className="flex-1">
           <p className="mb-1.5 text-xs font-medium uppercase tracking-widest text-accent">
             Open to new roles
           </p>
@@ -33,6 +33,17 @@ export default function Home() {
           <p className="mt-1.5 text-sm text-ink-secondary md:mt-2.5 md:text-xl">
             {profile.role}
           </p>
+
+          {/* Currently + Education inline with hero */}
+          <div className="mt-4 space-y-1.5">
+            {profile.meta.map(({ label, value }) => (
+              <div key={label} className="flex gap-3">
+                <span className="w-20 shrink-0 text-xs text-ink-muted">{label}</span>
+                <span className="text-xs text-ink-secondary">{value}</span>
+              </div>
+            ))}
+          </div>
+
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               to="/projects"
@@ -53,39 +64,25 @@ export default function Home() {
       {/* ── Divider ──────────────────────────────────────────── */}
       <div className="mt-10 h-px bg-surface-border md:mt-14" />
 
-      {/* ── Intro + meta + tech stack ────────────────────────── */}
-      <section className="mt-8 space-y-6 md:mt-10">
-        {/* One-liner + currently/education */}
+      {/* ── Tech stack ───────────────────────────────────────── */}
+      <section className="mt-8 md:mt-10">
+        <p className="mb-4 text-xs font-medium uppercase tracking-widest text-ink-muted">Tech Stack</p>
         <div className="space-y-3">
-          <p className="text-sm leading-relaxed text-ink-secondary">{profile.bio[0]}</p>
-          {profile.meta.map(({ label, value }) => (
-            <div key={label} className="flex flex-col gap-0.5 sm:flex-row sm:gap-8">
-              <span className="w-24 shrink-0 text-xs text-ink-muted">{label}</span>
-              <span className="text-sm text-ink-primary">{value}</span>
+          {skillCategories.map(({ category, skills }) => (
+            <div key={category} className="flex flex-col gap-1.5 sm:flex-row sm:items-start">
+              <p className="w-24 shrink-0 text-xs text-ink-muted">{category}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-md border border-surface-border bg-surface-raised px-2.5 py-0.5 text-xs font-medium text-ink-secondary"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
-        </div>
-
-        {/* Tech stack */}
-        <div>
-          <p className="mb-3 text-xs font-medium uppercase tracking-widest text-ink-muted">Tech Stack</p>
-          <div className="space-y-3">
-            {skillCategories.map(({ category, skills }) => (
-              <div key={category} className="flex flex-col gap-1.5 sm:flex-row sm:items-start">
-                <p className="w-24 shrink-0 text-xs text-ink-muted">{category}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-md border border-surface-border bg-surface-raised px-2.5 py-0.5 text-xs font-medium text-ink-secondary"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
