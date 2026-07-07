@@ -32,24 +32,6 @@ export default function Contact() {
           Open to full-time and freelance roles in backend, full-stack, and AI engineering. I'll get back to you within a day.
         </p>
 
-        <div className="mt-6 mb-10 flex items-center justify-between">
-          {profile.socialLinks.map(({ label, href, icon }) => {
-            const Icon = iconMap[icon];
-            return (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm font-medium text-ink-secondary transition-colors hover:text-ink-primary"
-              >
-                <Icon className="h-4 w-4 text-accent" />
-                {label}
-              </a>
-            );
-          })}
-        </div>
-
         {status === 'sent' ? (
           <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
             <p className="text-sm font-semibold text-accent">Message sent.</p>
@@ -110,6 +92,29 @@ export default function Contact() {
             </button>
           </form>
         )}
+
+        <div className="mt-10 border-t border-surface-border pt-8">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+            Or find me on
+          </p>
+          <div className="flex gap-3">
+            {profile.socialLinks.map(({ label, href, icon }) => {
+              const Icon = iconMap[icon];
+              return (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-lg border border-surface-border bg-surface-raised px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink-primary"
+                >
+                  <Icon className="h-4 w-4 text-accent" />
+                  {label}
+                </a>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </PageWrapper>
   );
