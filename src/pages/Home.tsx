@@ -14,58 +14,86 @@ export default function Home() {
   return (
     <PageWrapper>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="flex items-start gap-6 md:gap-16">
-        <img
-          src={profilePic}
-          alt={profile.name}
-          decoding="async"
-          draggable={false}
-          onContextMenu={(e) => e.preventDefault()}
-          className="h-20 w-20 shrink-0 rounded-2xl object-cover select-none md:h-32 md:w-32"
-        />
-        <div className="flex-1 min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">
-            Open to new roles
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-ink-primary md:text-5xl lg:text-6xl">
-            {profile.name}
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-ink-secondary md:text-base">
-            {profile.role}
-          </p>
-
-          {/* Meta rows — clear tier below the role */}
-          <div className="mt-5 space-y-2 border-l-2 border-surface-border pl-4">
-            {profile.meta.map(({ label, value }) => (
-              <div key={label} className="flex items-baseline gap-3">
-                <span className="w-20 shrink-0 text-xs text-ink-muted">{label}</span>
-                <span className="text-sm text-ink-secondary">{value}</span>
-              </div>
-            ))}
+      <section>
+        {/* Mobile: photo + name inline. Desktop: photo left, full block right */}
+        <div className="flex items-center gap-4 md:hidden">
+          <img
+            src={profilePic}
+            alt={profile.name}
+            decoding="async"
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+            className="h-14 w-14 shrink-0 rounded-xl object-cover select-none"
+          />
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-accent">
+              Open to new roles
+            </p>
+            <h1 className="mt-0.5 text-xl font-semibold leading-tight tracking-tight text-ink-primary">
+              {profile.name}
+            </h1>
           </div>
+        </div>
 
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              to="/projects"
-              className="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90"
-            >
-              View Projects
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center rounded-lg border border-surface-border px-5 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink-primary"
-            >
-              Get in touch
-            </Link>
+        {/* Desktop hero */}
+        <div className="hidden md:flex md:items-start md:gap-16">
+          <img
+            src={profilePic}
+            alt={profile.name}
+            decoding="async"
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+            className="h-32 w-32 shrink-0 rounded-2xl object-cover select-none"
+          />
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+              Open to new roles
+            </p>
+            <h1 className="mt-2 text-5xl font-semibold leading-tight tracking-tight text-ink-primary lg:text-6xl">
+              {profile.name}
+            </h1>
+            <p className="mt-2 text-base leading-relaxed text-ink-secondary">
+              {profile.role}
+            </p>
           </div>
+        </div>
+
+        {/* Role — mobile only, below the inline row */}
+        <p className="mt-3 text-sm leading-relaxed text-ink-secondary md:hidden">
+          {profile.role}
+        </p>
+
+        {/* Meta rows */}
+        <div className="mt-4 space-y-1.5 border-l-2 border-surface-border pl-4">
+          {profile.meta.map(({ label, value }) => (
+            <div key={label} className="flex gap-3">
+              <span className="w-20 shrink-0 text-xs text-ink-muted">{label}</span>
+              <span className="text-xs text-ink-secondary md:text-sm">{value}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/projects"
+            className="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90"
+          >
+            View Projects
+          </Link>
+          <Link
+            to="/contact"
+            className="inline-flex items-center rounded-lg border border-surface-border px-5 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink-primary"
+          >
+            Get in touch
+          </Link>
         </div>
       </section>
 
       {/* ── Divider ──────────────────────────────────────────── */}
-      <div className="mt-14 h-px bg-surface-border md:mt-20" />
+      <div className="mt-8 h-px bg-surface-border md:mt-20" />
 
       {/* ── Tech stack ───────────────────────────────────────── */}
-      <section className="mt-10 md:mt-12">
+      <section className="mt-6 md:mt-12">
         <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.15em] text-ink-muted">
           Tech Stack
         </h2>
@@ -89,7 +117,7 @@ export default function Home() {
       </section>
 
       {/* ── Quick links ──────────────────────────────────────── */}
-      <section className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-3 md:mt-20">
+      <section className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3 md:mt-20">
         {quickLinks.map(({ label, stat, sub, href }) => (
           <Link
             key={href}
