@@ -70,6 +70,7 @@ export default {
       },
       boxShadow: {
         'accent-glow': '0 0 40px rgba(212, 168, 83, 0.12)',
+        'accent-glow-sm': '0 0 20px -4px rgba(212, 168, 83, 0.15)',
       },
       animation: {
         'fade-up': 'fadeUp 0.5s ease forwards',

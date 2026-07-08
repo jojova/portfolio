@@ -142,9 +142,10 @@ export default function Home() {
           <Link
             key={href}
             to={href}
-            className="group flex flex-col gap-1 rounded-xl border border-surface-border bg-surface-raised p-5 transition-colors hover:border-accent/40"
+            className="group relative flex flex-col gap-1 overflow-hidden rounded-xl border border-surface-border bg-surface-raised p-5 transition-all duration-200 hover:border-accent/50 hover:shadow-accent-glow-sm"
           >
-            <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted transition-colors group-hover:text-accent/80">
+            <div className="absolute left-0 top-0 h-full w-0.5 bg-accent/40 transition-all duration-200 group-hover:bg-accent/80" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent/70 transition-colors group-hover:text-accent">
               {label} →
             </span>
             <span className="mt-1.5 text-base font-semibold leading-snug text-ink-primary">{stat}</span>
