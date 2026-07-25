@@ -62,14 +62,6 @@ export default function Navbar() {
                 {label}
               </Link>
             ))}
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-ink-muted transition-colors hover:text-ink-secondary"
-            >
-              Résumé ↗
-            </a>
           </div>
 
           {/* Social icons */}

@@ -44,7 +44,7 @@ function ExperienceItem({ exp }: { exp: Experience }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <article className="overflow-hidden rounded-xl border border-surface-border bg-surface-raised">
+    <article className={`rounded-xl border bg-surface-raised shadow-accent-glow-sm transition-all duration-200 ${open ? 'border-accent/50' : 'border-surface-border hover:border-accent/50'}`}>
       <button
         onClick={() => setOpen((o) => !o)}
         className="w-full text-left px-6 py-5 flex items-start justify-between gap-6 hover:bg-white/[0.02] transition-colors"

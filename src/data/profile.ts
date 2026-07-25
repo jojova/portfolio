@@ -32,6 +32,4 @@ export const profile = {
       icon: 'SiLeetcode' as const,
     },
   ],
-  resumeUrl:
-    'https://drive.google.com/file/d/1cRt6V5Gb_Bsxae5zRoMCqeUh9gTGNh1n/view?usp=sharing',
 } as const;
