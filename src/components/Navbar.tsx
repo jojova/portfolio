@@ -58,7 +58,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Nav links */}
+          {/* Nav links + theme toggle */}
           <div className="flex items-center gap-7">
             {navLinks.map(({ label, href }) => (
               <Link
@@ -73,10 +73,19 @@ export default function Navbar() {
                 {label}
               </Link>
             ))}
+            <div className="h-4 w-px bg-surface-border" />
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="rounded-md p-1 text-ink-muted transition-colors hover:text-accent"
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
           </div>
 
-          {/* Social icons & theme toggle */}
-          <div className="flex items-center gap-5">
+          {/* Social icons */}
+          <div className="flex items-center gap-6">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
               return (
@@ -92,14 +101,6 @@ export default function Navbar() {
                 </a>
               );
             })}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="rounded-lg border border-surface-border bg-surface-raised p-1.5 text-ink-secondary transition-colors hover:border-accent/50 hover:text-accent"
-            >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
           </div>
         </nav>
       </header>
@@ -126,8 +127,8 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Social icons & theme toggle visible on mobile top bar */}
-          <div className="flex items-center gap-4">
+          {/* Social icons visible on mobile top bar */}
+          <div className="flex items-center gap-6">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
               return (
@@ -143,14 +144,6 @@ export default function Navbar() {
                 </a>
               );
             })}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="rounded-lg border border-surface-border bg-surface-raised p-1.5 text-ink-secondary transition-colors hover:border-accent/50 hover:text-accent"
-            >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
           </div>
         </div>
       </header>
@@ -177,6 +170,15 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-ink-muted transition-colors hover:text-accent"
+          >
+            {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            <span className="text-2xs font-medium">{isDark ? 'Light' : 'Dark'}</span>
+          </button>
         </div>
       </nav>
     </>
