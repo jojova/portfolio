@@ -16,9 +16,9 @@ export default {
           muted: '#4a4744',
         },
         accent: {
-          DEFAULT: '#d4a853',
-          dim: '#b88c3a',
-          glow: 'rgba(212, 168, 83, 0.15)',
+          DEFAULT: '#739be8',
+          dim: '#547cc9',
+          glow: 'rgba(115, 155, 232, 0.15)',
         },
         // Shadcn CSS variable mappings
         border: 'hsl(var(--border))',
@@ -43,9 +43,9 @@ export default {
           foreground: 'hsl(var(--muted-foreground))',
         },
         accent: {
-          DEFAULT: '#d4a853',
-          dim: '#b88c3a',
-          glow: 'rgba(212, 168, 83, 0.15)',
+          DEFAULT: '#739be8',
+          dim: '#547cc9',
+          glow: 'rgba(115, 155, 232, 0.15)',
           foreground: 'hsl(var(--accent-foreground))',
         },
         popover: {
@@ -69,8 +69,8 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       boxShadow: {
-        'accent-glow': '0 0 40px rgba(212, 168, 83, 0.12)',
-        'accent-glow-sm': '0 0 20px -4px rgba(212, 168, 83, 0.15)',
+        'accent-glow': '0 0 40px rgba(115, 155, 232, 0.12)',
+        'accent-glow-sm': '0 0 20px -4px rgba(115, 155, 232, 0.15)',
       },
       animation: {
         'fade-up': 'fadeUp 0.5s ease forwards',

@@ -10,7 +10,7 @@
     --card-foreground: 36 20% 93%;
     --popover: 0 0% 7%;
     --popover-foreground: 36 20% 93%;
-    --primary: 38 65% 58%;
+    --primary: 219 72% 68%;
     --primary-foreground: 0 0% 4%;
     --secondary: 0 0% 10%;
     --secondary-foreground: 36 10% 60%;
@@ -22,7 +22,7 @@
     --destructive-foreground: 36 20% 93%;
     --border: 0 0% 14%;
     --input: 0 0% 14%;
-    --ring: 38 65% 58%;
+    --ring: 219 72% 68%;
     --radius: 0.75rem;
   }
 }
@@ -55,5 +55,5 @@
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #d4a85340;
+  background: #739be840;
 }
