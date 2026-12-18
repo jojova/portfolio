@@ -55,7 +55,7 @@ function ExperienceItem({ exp, defaultOpen = false }: { exp: Experience; default
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full text-left px-5 py-3.5 flex items-start justify-between gap-6 hover:bg-white/[0.02] transition-colors"
+        className="w-full text-left px-5 py-3.5 flex items-start justify-between gap-6 hover:bg-surface-overlay/50 transition-colors"
         aria-expanded={open}
       >
         <div className="flex flex-col gap-1 min-w-0">

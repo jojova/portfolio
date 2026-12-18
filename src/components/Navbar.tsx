@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
-import { User, Briefcase, FolderOpen } from 'lucide-react';
+import { User, Briefcase, FolderOpen, Sun, Moon } from 'lucide-react';
 import { profile } from '@/data/profile';
 import profilePic from '../assets/image.jpeg';
 
@@ -17,6 +17,18 @@ const navLinks = [
 export default function Navbar() {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [isDark, setIsDark] = useState(() =>
+    typeof document !== 'undefined'
+      ? document.documentElement.classList.contains('dark')
+      : true,
+  );
+
+  function toggleTheme() {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    localStorage.setItem('theme', next ? 'dark' : 'light');
+  }
 
   useEffect(() => {
     if (pathname !== '/') { setScrolled(true); return; }
@@ -63,8 +75,8 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Social icons */}
-          <div className="flex items-center gap-6">
+          {/* Social icons & theme toggle */}
+          <div className="flex items-center gap-5">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
               return (
@@ -80,6 +92,14 @@ export default function Navbar() {
                 </a>
               );
             })}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="rounded-lg border border-surface-border bg-surface-raised p-1.5 text-ink-secondary transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
           </div>
         </nav>
       </header>
@@ -106,8 +126,8 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Social icons visible on mobile top bar */}
-          <div className="flex items-center gap-6">
+          {/* Social icons & theme toggle visible on mobile top bar */}
+          <div className="flex items-center gap-4">
             {profile.socialLinks.map(({ label, href, icon }) => {
               const Icon = iconMap[icon];
               return (
@@ -123,6 +143,14 @@ export default function Navbar() {
                 </a>
               );
             })}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="rounded-lg border border-surface-border bg-surface-raised p-1.5 text-ink-secondary transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
           </div>
         </div>
       </header>

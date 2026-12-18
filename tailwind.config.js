@@ -1,24 +1,26 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
         surface: {
-          base: '#0a0a0a',
-          raised: '#111111',
-          overlay: '#1a1a1a',
-          border: '#242424',
+          base: 'rgb(var(--surface-base) / <alpha-value>)',
+          raised: 'rgb(var(--surface-raised) / <alpha-value>)',
+          overlay: 'rgb(var(--surface-overlay) / <alpha-value>)',
+          border: 'rgb(var(--surface-border) / <alpha-value>)',
         },
         ink: {
-          primary: '#f0ede8',
-          secondary: '#9a9690',
-          muted: '#4a4744',
+          primary: 'rgb(var(--ink-primary) / <alpha-value>)',
+          secondary: 'rgb(var(--ink-secondary) / <alpha-value>)',
+          muted: 'rgb(var(--ink-muted) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: '#739be8',
-          dim: '#547cc9',
-          glow: 'rgba(115, 155, 232, 0.15)',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          dim: 'rgb(var(--accent-dim) / <alpha-value>)',
+          glow: 'var(--accent-glow)',
+          foreground: 'hsl(var(--accent-foreground))',
         },
         // Shadcn CSS variable mappings
         border: 'hsl(var(--border))',
@@ -69,8 +71,8 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       boxShadow: {
-        'accent-glow': '0 0 40px rgba(115, 155, 232, 0.12)',
-        'accent-glow-sm': '0 0 20px -4px rgba(115, 155, 232, 0.15)',
+        'accent-glow': '0 0 40px var(--accent-glow)',
+        'accent-glow-sm': '0 0 20px -4px var(--accent-glow)',
       },
       animation: {
         'fade-up': 'fadeUp 0.5s ease forwards',

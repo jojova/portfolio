@@ -4,6 +4,50 @@
 
 @layer base {
   :root {
+    --surface-base: 248 250 252;
+    --surface-raised: 255 255 255;
+    --surface-overlay: 241 245 249;
+    --surface-border: 226 232 240;
+    --ink-primary: 15 23 42;
+    --ink-secondary: 71 85 105;
+    --ink-muted: 100 116 139;
+    --accent: 47 93 184;
+    --accent-dim: 37 75 153;
+    --accent-glow: rgba(47, 93, 184, 0.14);
+
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 220 59% 45%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 19% 35%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 220 59% 45%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --surface-base: 10 10 10;
+    --surface-raised: 17 17 17;
+    --surface-overlay: 26 26 26;
+    --surface-border: 36 36 36;
+    --ink-primary: 240 237 232;
+    --ink-secondary: 154 150 144;
+    --ink-muted: 74 71 68;
+    --accent: 115 155 232;
+    --accent-dim: 84 124 201;
+    --accent-glow: rgba(115, 155, 232, 0.15);
+
     --background: 0 0% 4%;
     --foreground: 36 20% 93%;
     --card: 0 0% 7%;
@@ -16,14 +60,12 @@
     --secondary-foreground: 36 10% 60%;
     --muted: 0 0% 10%;
     --muted-foreground: 0 0% 40%;
-    --accent: 0 0% 13%;
     --accent-foreground: 36 20% 93%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 36 20% 93%;
     --border: 0 0% 14%;
     --input: 0 0% 14%;
     --ring: 219 72% 68%;
-    --radius: 0.75rem;
   }
 }
 
@@ -39,8 +81,9 @@
   }
 
   body {
-    background-color: #0a0a0a;
-    color: #f0ede8;
+    background-color: rgb(var(--surface-base));
+    color: rgb(var(--ink-primary));
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 }
 
@@ -51,9 +94,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #242424;
+  background: rgb(var(--surface-border));
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #739be840;
+  background: rgb(var(--accent) / 0.35);
 }
