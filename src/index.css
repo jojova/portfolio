@@ -4,35 +4,35 @@
 
 @layer base {
   :root {
-    --surface-base: 248 250 252;
+    --surface-base: 244 246 250;
     --surface-raised: 255 255 255;
-    --surface-overlay: 241 245 249;
-    --surface-border: 226 232 240;
-    --ink-primary: 15 23 42;
-    --ink-secondary: 71 85 105;
-    --ink-muted: 100 116 139;
-    --accent: 47 93 184;
-    --accent-dim: 37 75 153;
-    --accent-glow: rgba(47, 93, 184, 0.14);
+    --surface-overlay: 235 240 247;
+    --surface-border: 220 226 236;
+    --ink-primary: 17 24 39;
+    --ink-secondary: 75 85 99;
+    --ink-muted: 107 114 128;
+    --accent: 59 111 216;
+    --accent-dim: 45 90 184;
+    --accent-glow: rgba(15, 23, 42, 0.08);
 
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    --background: 220 33% 97%;
+    --foreground: 221 39% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 221 39% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 220 59% 45%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 215 19% 35%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent-foreground: 222 47% 11%;
+    --popover-foreground: 221 39% 11%;
+    --primary: 220 67% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 36% 95%;
+    --secondary-foreground: 215 16% 34%;
+    --muted: 215 36% 95%;
+    --muted-foreground: 220 9% 46%;
+    --accent-foreground: 221 39% 11%;
     --destructive: 0 72% 51%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 220 59% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 26% 89%;
+    --input: 217 26% 89%;
+    --ring: 220 67% 54%;
     --radius: 0.75rem;
   }
 

@@ -49,11 +49,11 @@ export const skillCategories: SkillCategory[] = [
   {
     category: 'AI / ML',
     skills: [
-      { name: 'LangChain', icon: 'Link2', iconColor: '#739be8' },
-      { name: 'LangGraph', icon: 'GitBranch', iconColor: '#739be8' },
+      { name: 'LangChain', icon: 'Link2' },
+      { name: 'LangGraph', icon: 'GitBranch' },
       { name: 'AWS Bedrock', icon: 'SiAmazonaws', iconColor: '#FF9900' },
-      { name: 'Langfuse', icon: 'Activity', iconColor: '#739be8' },
-      { name: 'RAG', icon: 'Search', iconColor: '#739be8' },
+      { name: 'Langfuse', icon: 'Activity' },
+      { name: 'RAG', icon: 'Search' },
       { name: 'PyTorch', icon: 'SiPytorch', iconColor: '#EE4C2C' },
       { name: 'Hugging Face', icon: 'Sparkles', iconColor: '#FFD21E' },
     ],

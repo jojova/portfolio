@@ -134,7 +134,12 @@ export default function Home() {
                         key={skill.name}
                         className="flex items-center gap-1.5 rounded-md border border-surface-border bg-surface-raised px-2.5 py-1 text-xs text-ink-secondary"
                       >
-                        {Icon && <Icon className="h-3 w-3 shrink-0" style={{ color: skill.iconColor }} />}
+                        {Icon && (
+                          <Icon
+                            className="h-3 w-3 shrink-0 text-accent"
+                            style={skill.iconColor ? { color: skill.iconColor } : undefined}
+                          />
+                        )}
                         {skill.name}
                       </span>
                     );
