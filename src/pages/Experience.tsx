@@ -3,30 +3,40 @@ import { ChevronDown } from 'lucide-react';
 import PageWrapper from '@/components/PageWrapper';
 import { experiences, type Experience } from '@/data/experience';
 import { renderHighlightedText } from '@/lib/renderHighlightedText';
+import { uiText } from '@/data/translations';
+import { useLanguage, type Lang } from '@/context/LanguageContext';
 
-function formatDate(ym: string): string {
+function formatDate(ym: string, lang: Lang): string {
   const [year, month] = ym.split('-').map(Number);
-  return new Date(year, month - 1).toLocaleDateString('en-US', {
+  return new Date(year, month - 1).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', {
     month: 'short',
     year: 'numeric',
   });
 }
 
-function getDuration(startDate: string, endDate: string | null): string {
+function formatMonths(totalMonths: number, lang: Lang): string {
+  const t = uiText[lang].experience;
+  if (totalMonths < 12) {
+    return `${totalMonths} ${totalMonths === 1 ? t.monthSingular : t.monthPlural}`;
+  }
+  const years = Math.floor(totalMonths / 12);
+  const rem = totalMonths % 12;
+  const yearStr = `${years} ${years === 1 ? t.yearSingular : t.yearPlural}`;
+  return rem > 0
+    ? `${yearStr} ${rem} ${rem === 1 ? t.monthSingular : t.monthPlural}`
+    : yearStr;
+}
+
+function getDuration(startDate: string, endDate: string | null, lang: Lang): string {
   const [sy, sm] = startDate.split('-').map(Number);
   const now = new Date();
   const [ey, em] = endDate
     ? endDate.split('-').map(Number)
     : [now.getFullYear(), now.getMonth() + 1];
-  const months = (ey - sy) * 12 + (em - sm) + 1;
-  if (months < 12) return `${months} ${months === 1 ? 'month' : 'months'}`;
-  const years = Math.floor(months / 12);
-  const rem = months % 12;
-  const yearStr = `${years} ${years === 1 ? 'year' : 'years'}`;
-  return rem > 0 ? `${yearStr} ${rem} ${rem === 1 ? 'month' : 'months'}` : yearStr;
+  return formatMonths((ey - sy) * 12 + (em - sm) + 1, lang);
 }
 
-function getTotalExperience(): string {
+function getTotalExperience(lang: Lang): string {
   const now = new Date();
   const total = experiences.reduce((sum, e) => {
     const [sy, sm] = e.startDate.split('-').map(Number);
@@ -35,14 +45,22 @@ function getTotalExperience(): string {
       : [now.getFullYear(), now.getMonth() + 1];
     return sum + (ey - sy) * 12 + (em - sm) + 1;
   }, 0);
-  const years = Math.floor(total / 12);
-  const rem = total % 12;
-  const yearStr = `${years} ${years === 1 ? 'year' : 'years'}`;
-  return rem > 0 ? `${yearStr} ${rem} ${rem === 1 ? 'month' : 'months'}` : yearStr;
+  return formatMonths(total, lang);
 }
 
-function ExperienceItem({ exp, defaultOpen = false }: { exp: Experience; defaultOpen?: boolean }) {
+function ExperienceItem({
+  exp,
+  localized,
+  lang,
+  defaultOpen = false,
+}: {
+  exp: Experience;
+  localized: { role: string; location: string; description: string[] };
+  lang: Lang;
+  defaultOpen?: boolean;
+}) {
   const [open, setOpen] = useState(defaultOpen);
+  const t = uiText[lang].experience;
 
   return (
     <article
@@ -60,15 +78,15 @@ function ExperienceItem({ exp, defaultOpen = false }: { exp: Experience; default
       >
         <div className="flex flex-col gap-1 min-w-0">
           <div>
-            <p className="text-[15px] font-semibold leading-snug text-ink-primary">{exp.role}</p>
+            <p className="text-[15px] font-semibold leading-snug text-ink-primary">{localized.role}</p>
             <p className="mt-0.5 text-sm font-medium text-accent">{exp.company}</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-secondary">
-            <span>{formatDate(exp.startDate)} – {exp.endDate ? formatDate(exp.endDate) : 'Present'}</span>
+            <span>{formatDate(exp.startDate, lang)} – {exp.endDate ? formatDate(exp.endDate, lang) : t.present}</span>
             <span className="opacity-30">·</span>
-            <span>{getDuration(exp.startDate, exp.endDate)}</span>
+            <span>{getDuration(exp.startDate, exp.endDate, lang)}</span>
             <span className="opacity-30">·</span>
-            <span>{exp.location}</span>
+            <span>{localized.location}</span>
           </div>
         </div>
         <ChevronDown
@@ -79,7 +97,7 @@ function ExperienceItem({ exp, defaultOpen = false }: { exp: Experience; default
       {open && (
         <div className="border-t border-surface-border px-5 pt-3.5 pb-4">
           <ul className="space-y-1.5">
-            {exp.description.map((point, i) => (
+            {localized.description.map((point, i) => (
               <li key={i} className="flex gap-2.5 text-xs leading-relaxed text-ink-secondary md:text-[13px]">
                 <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-accent/50" />
                 <span>{renderHighlightedText(point)}</span>
@@ -103,22 +121,31 @@ function ExperienceItem({ exp, defaultOpen = false }: { exp: Experience; default
 }
 
 export default function Experience() {
+  const { lang } = useLanguage();
+  const t = uiText[lang].experience;
+
   return (
     <PageWrapper>
       <div className="mb-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-          Career
+          {t.eyebrow}
         </p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink-primary md:text-3xl">
-          Experience
+          {t.title}
         </h1>
         <p className="mt-1 text-xs text-ink-secondary md:text-sm">
-          {experiences.length} roles · {getTotalExperience()} total · startups and enterprise
+          {experiences.length} {t.rolesLabel} · {getTotalExperience(lang)} {t.totalLabel} · {t.subtitleSuffix}
         </p>
       </div>
       <div className="flex flex-col gap-3">
         {experiences.map((exp, i) => (
-          <ExperienceItem key={i} exp={exp} defaultOpen={i === 0} />
+          <ExperienceItem
+            key={i}
+            exp={exp}
+            localized={t.items[i] ?? { role: exp.role, location: exp.location, description: exp.description }}
+            lang={lang}
+            defaultOpen={i === 0}
+          />
         ))}
       </div>
     </PageWrapper>

@@ -9,6 +9,8 @@ import { Link2, GitBranch, Activity, Search, Sparkles, ExternalLink } from 'luci
 import PageWrapper from '@/components/PageWrapper';
 import { profile } from '@/data/profile';
 import { skillCategories } from '@/data/skills';
+import { uiText } from '@/data/translations';
+import { useLanguage } from '@/context/LanguageContext';
 import profilePic from '../assets/image.jpeg';
 
 const skillIconMap: Record<string, React.ElementType> = {
@@ -20,6 +22,9 @@ const skillIconMap: Record<string, React.ElementType> = {
 };
 
 export default function Home() {
+  const { lang } = useLanguage();
+  const t = uiText[lang].home;
+
   return (
     <PageWrapper>
       {/* ── Hero ─────────────────────────────────────────────── */}
@@ -36,7 +41,7 @@ export default function Home() {
           />
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
-              Working Student · Karlsruhe, Germany
+              {t.eyebrow}
             </p>
             <h1 className="mt-0.5 text-xl font-bold leading-tight tracking-tight text-ink-primary">
               {profile.name}
@@ -56,25 +61,25 @@ export default function Home() {
           />
           <div className="flex-1 min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-              Working Student · Karlsruhe, Germany
+              {t.eyebrow}
             </p>
             <h1 className="mt-1.5 text-3xl font-bold leading-[1.1] tracking-tight text-ink-primary md:text-4xl lg:text-5xl">
               {profile.name}
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-ink-secondary md:text-base">
-              {profile.role}
+              {t.role}
             </p>
           </div>
         </div>
 
         {/* Role — mobile only */}
         <p className="mt-2 text-sm leading-relaxed text-ink-secondary md:hidden">
-          {profile.role}
+          {t.role}
         </p>
 
         {/* Meta rows */}
         <div className="mt-4 space-y-2 border-l-2 border-accent/30 pl-4">
-          {profile.meta.map(({ label, value, href }) => (
+          {t.meta.map(({ label, value, href }) => (
             <div key={label} className="flex items-baseline gap-3">
               <span className="w-24 shrink-0 text-xs font-medium text-ink-muted">{label}</span>
               {href ? (
@@ -99,13 +104,13 @@ export default function Home() {
             to="/projects"
             className="inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90"
           >
-            View Projects
+            {t.viewProjects}
           </Link>
           <Link
             to="/experience"
             className="inline-flex items-center rounded-lg border border-surface-border px-4 py-2 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/40 hover:text-ink-primary"
           >
-            View Experience
+            {t.viewExperience}
           </Link>
         </div>
       </section>
@@ -116,7 +121,7 @@ export default function Home() {
       {/* ── Tech stack ───────────────────────────────────────── */}
       <section>
         <h2 className="mb-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-secondary">
-          Tech Stack
+          {t.techStack}
         </h2>
         <div className="space-y-3">
           {skillCategories.map(({ category, skills }) => (
@@ -124,7 +129,7 @@ export default function Home() {
               <div className="mt-1 w-0.5 shrink-0 rounded-full bg-accent/40" />
               <div>
                 <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-secondary">
-                  {category}
+                  {t.categories[category] ?? category}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {skills.map((skill) => {

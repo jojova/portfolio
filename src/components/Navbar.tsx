@@ -4,18 +4,22 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import { User, Briefcase, FolderOpen, Sun, Moon } from 'lucide-react';
 import { profile } from '@/data/profile';
+import { uiText } from '@/data/translations';
+import { useLanguage } from '@/context/LanguageContext';
+import LanguageDropdown from '@/components/LanguageDropdown';
 import profilePic from '../assets/image.jpeg';
 
 const iconMap = { FaGithub, FaLinkedin, SiLeetcode };
 
-const navLinks = [
-  { label: 'Home',       href: '/',            Icon: User },
-  { label: 'Experience', href: '/experience',  Icon: Briefcase },
-  { label: 'Projects',   href: '/projects',    Icon: FolderOpen },
-];
-
 export default function Navbar() {
   const { pathname } = useLocation();
+  const { lang } = useLanguage();
+  const t = uiText[lang].nav;
+  const navLinks = [
+    { label: t.home, href: '/', Icon: User },
+    { label: t.experience, href: '/experience', Icon: Briefcase },
+    { label: t.projects, href: '/projects', Icon: FolderOpen },
+  ];
   const [scrolled, setScrolled] = useState(false);
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined'
@@ -79,14 +83,17 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="h-4 w-px bg-surface-border" />
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="rounded-md p-1 text-ink-muted transition-colors hover:text-accent"
-            >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+            <div className="flex items-center gap-2">
+              <LanguageDropdown placement="down" />
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="rounded-md p-1 text-ink-muted transition-colors hover:text-accent"
+              >
+                {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
 
           {/* Social icons */}
@@ -175,6 +182,7 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <LanguageDropdown placement="up" compact />
           <button
             type="button"
             onClick={toggleTheme}
@@ -182,7 +190,7 @@ export default function Navbar() {
             className="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-ink-muted transition-colors hover:text-accent"
           >
             {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            <span className="text-2xs font-medium">{isDark ? 'Light' : 'Dark'}</span>
+            <span className="text-2xs font-medium">{isDark ? t.light : t.dark}</span>
           </button>
         </div>
       </nav>
