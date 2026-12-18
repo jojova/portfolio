@@ -15,11 +15,6 @@ const skillIconMap: Record<string, React.ElementType> = {
   SiDocker, SiJenkins, SiGithubactions, SiAmazondynamodb,
 };
 
-const quickLinks = [
-  { label: 'Work experience', stat: '3 roles', sub: 'startups & enterprise', href: '/experience' },
-  { label: 'Projects',        stat: '6 shipped', sub: 'web, desktop, and AI', href: '/projects' },
-];
-
 export default function Home() {
   return (
     <PageWrapper>
@@ -133,24 +128,6 @@ export default function Home() {
             </div>
           ))}
         </div>
-      </section>
-
-      {/* ── Quick links ──────────────────────────────────────── */}
-      <section className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-20">
-        {quickLinks.map(({ label, stat, sub, href }) => (
-          <Link
-            key={href}
-            to={href}
-            className="group relative flex flex-col gap-1 overflow-hidden rounded-xl border border-surface-border bg-surface-raised p-5 transition-all duration-200 hover:border-accent/50 hover:shadow-accent-glow-sm"
-          >
-            <div className="absolute left-0 top-0 h-full w-0.5 bg-accent/40 transition-all duration-200 group-hover:bg-accent/80" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent/70 transition-colors group-hover:text-accent">
-              {label} →
-            </span>
-            <span className="mt-1.5 text-base font-semibold leading-snug text-ink-primary">{stat}</span>
-            <span className="mt-0.5 text-xs text-ink-secondary">{sub}</span>
-          </Link>
-        ))}
       </section>
     </PageWrapper>
   );
