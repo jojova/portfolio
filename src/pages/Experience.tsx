@@ -54,10 +54,10 @@ function ExperienceItem({ exp, defaultOpen = false }: { exp: Experience; default
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full text-left px-6 py-5 flex items-start justify-between gap-6 hover:bg-white/[0.02] transition-colors"
+        className="w-full text-left px-5 py-3.5 flex items-start justify-between gap-6 hover:bg-white/[0.02] transition-colors"
         aria-expanded={open}
       >
-        <div className="flex flex-col gap-2 min-w-0">
+        <div className="flex flex-col gap-1 min-w-0">
           <div>
             <p className="text-[15px] font-semibold leading-snug text-ink-primary">{exp.role}</p>
             <p className="mt-0.5 text-sm font-medium text-accent">{exp.company}</p>
@@ -76,20 +76,20 @@ function ExperienceItem({ exp, defaultOpen = false }: { exp: Experience; default
       </button>
 
       {open && (
-        <div className="border-t border-surface-border px-6 pt-5 pb-6">
-          <ul className="space-y-2.5">
+        <div className="border-t border-surface-border px-5 pt-3.5 pb-4">
+          <ul className="space-y-1.5">
             {exp.description.map((point, i) => (
-              <li key={i} className="flex gap-3 text-sm leading-relaxed text-ink-secondary">
-                <span className="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-accent/50" />
+              <li key={i} className="flex gap-2.5 text-xs leading-relaxed text-ink-secondary md:text-[13px]">
+                <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-accent/50" />
                 {point}
               </li>
             ))}
           </ul>
-          <div className="mt-5 flex flex-wrap gap-1.5">
+          <div className="mt-3.5 flex flex-wrap gap-1.5">
             {exp.tech.map((t) => (
               <span
                 key={t}
-                className="rounded-md border border-surface-border bg-surface-base px-2.5 py-1 text-xs text-ink-secondary"
+                className="rounded-md border border-surface-border bg-surface-base px-2 py-0.5 text-[11px] text-ink-secondary"
               >
                 {t}
               </span>
@@ -104,18 +104,18 @@ function ExperienceItem({ exp, defaultOpen = false }: { exp: Experience; default
 export default function Experience() {
   return (
     <PageWrapper>
-      <div className="mb-10">
+      <div className="mb-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
           Career
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink-primary md:text-3xl">
           Experience
         </h1>
-        <p className="mt-2 text-sm text-ink-secondary">
+        <p className="mt-1 text-xs text-ink-secondary md:text-sm">
           {experiences.length} roles · {getTotalExperience()} total · startups and enterprise
         </p>
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
         {experiences.map((exp, i) => (
           <ExperienceItem key={i} exp={exp} defaultOpen={i === 0} />
         ))}

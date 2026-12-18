@@ -9,7 +9,7 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-surface-border bg-surface-raised transition-all duration-200 hover:border-accent/50 hover:shadow-accent-glow-sm">
-      <div className="overflow-hidden border-b border-surface-border bg-surface-base" style={{ aspectRatio: '16/9' }}>
+      <div className="h-32 overflow-hidden border-b border-surface-border bg-surface-base">
         <img
           src={project.image}
           alt={project.title}
@@ -20,22 +20,22 @@ function ProjectCard({ project }: { project: Project }) {
           className="h-full w-full select-none object-contain transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-[15px] font-semibold leading-snug text-ink-primary">{project.title}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
+      <div className="flex flex-1 flex-col p-3.5">
+        <h3 className="text-sm font-semibold leading-snug text-ink-primary">{project.title}</h3>
+        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ink-secondary line-clamp-3">
           {project.description}
         </p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.tech.map((t) => (
+        <div className="mt-2.5 flex flex-wrap gap-1">
+          {project.tech.slice(0, 5).map((t) => (
             <span
               key={t}
-              className="rounded-md border border-surface-border bg-surface-base px-2.5 py-1 text-xs text-ink-secondary"
+              className="rounded border border-surface-border bg-surface-base px-2 py-0.5 text-[11px] text-ink-secondary"
             >
               {t}
             </span>
           ))}
         </div>
-        <div className="mt-4 flex items-center gap-4 border-t border-surface-border pt-4">
+        <div className="mt-2.5 flex items-center gap-4 border-t border-surface-border pt-2.5">
           {project.githubUrl ? (
             <a
               href={project.githubUrl}
@@ -89,18 +89,18 @@ function ProjectCard({ project }: { project: Project }) {
 export default function Projects() {
   return (
     <PageWrapper>
-      <div className="mb-10">
+      <div className="mb-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
           Selected Work
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink-primary md:text-3xl">
           Projects
         </h1>
-        <p className="mt-2 text-sm text-ink-secondary">
+        <p className="mt-1 text-xs text-ink-secondary md:text-sm">
           {projects.length} shipped · web, desktop, and AI systems
         </p>
       </div>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
           <ProjectCard key={project.title} project={project} />
         ))}
