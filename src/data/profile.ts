@@ -14,7 +14,7 @@ export const profile = {
   meta: [
     { label: 'Currently', value: 'M.Sc. Computer Science, Karlsruhe Institute of Technology' },
     { label: 'Previously', value: 'Software Engineer II at Visteon Corporation' },
-    { label: 'B.Tech CS', value: 'CUSAT · 2024' },
+    { label: 'Education', value: 'B.Tech Computer Science, CUSAT (2024)' },
   ],
   socialLinks: [
     {

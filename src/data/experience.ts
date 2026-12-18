@@ -11,7 +11,7 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     company: 'Visteon Corporation',
-    role: 'Software Engineer II',
+    role: 'Software Engineer (Promoted to Software Engineer II)',
     location: 'Trivandrum, India',
     startDate: '2024-08',
     endDate: '2026-09',
