@@ -20,9 +20,9 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
         placeholder={project.placeholder}
         alt={project.title}
         loading="lazy"
-        fit="contain"
-        wrapperClassName="h-32 border-b border-surface-border bg-surface-base"
-        className="transition-transform duration-500 group-hover:scale-[1.02]"
+        fit="cover"
+        wrapperClassName="aspect-[16/9] w-full border-b border-surface-border bg-surface-base"
+        className="object-top transition-transform duration-500 group-hover:scale-[1.02]"
       />
       <div className="flex flex-1 flex-col p-3.5">
         <h3 className="text-sm font-semibold leading-snug text-ink-primary">{project.title}</h3>
@@ -45,10 +45,11 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity hover:opacity-75"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent"
             >
               <FaGithub className="h-4 w-4" />
-              GitHub
+              <span>GitHub</span>
+              <ExternalLink className="h-3.5 w-3.5" />
             </a>
           ) : (
             <div className="flex items-center gap-2">
@@ -78,10 +79,10 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink-secondary"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent"
             >
+              <span>{t.liveDemo}</span>
               <ExternalLink className="h-3.5 w-3.5" />
-              {t.liveDemo}
             </a>
           )}
         </div>

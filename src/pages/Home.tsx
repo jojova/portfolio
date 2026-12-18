@@ -88,10 +88,10 @@ export default function Home() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-ink-secondary transition-colors hover:text-accent md:text-sm"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent md:text-sm"
                 >
                   <span>{value}</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-accent" />
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                 </a>
               ) : (
                 <span className="text-xs text-ink-secondary md:text-sm">{value}</span>
