@@ -26,7 +26,7 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
       />
       <div className="flex flex-1 flex-col p-3.5">
         <h3 className="text-sm font-semibold leading-snug text-ink-primary">{project.title}</h3>
-        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ink-secondary line-clamp-3">
+        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ink-secondary">
           {renderHighlightedText(description)}
         </p>
         <div className="mt-2.5 flex flex-wrap gap-1">
