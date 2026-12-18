@@ -85,10 +85,14 @@
     color: rgb(var(--ink-primary));
   }
 
-  .no-transitions *,
-  .no-transitions *::before,
-  .no-transitions *::after {
-    transition: none !important;
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      color 300ms ease,
+      box-shadow 300ms ease !important;
   }
 }
 
