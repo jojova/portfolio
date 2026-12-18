@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
-import { User, Briefcase, FolderOpen, Mail } from 'lucide-react';
+import { User, Briefcase, FolderOpen } from 'lucide-react';
 import { profile } from '@/data/profile';
 import profilePic from '../assets/image.jpeg';
 
@@ -12,7 +12,6 @@ const navLinks = [
   { label: 'Home',       href: '/',            Icon: User },
   { label: 'Experience', href: '/experience',  Icon: Briefcase },
   { label: 'Projects',   href: '/projects',    Icon: FolderOpen },
-  { label: 'Contact',    href: '/contact',     Icon: Mail },
 ];
 
 export default function Navbar() {

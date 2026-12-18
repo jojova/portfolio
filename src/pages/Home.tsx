@@ -18,7 +18,6 @@ const skillIconMap: Record<string, React.ElementType> = {
 const quickLinks = [
   { label: 'Work experience', stat: '3 roles', sub: 'startups & enterprise', href: '/experience' },
   { label: 'Projects',        stat: '6 shipped', sub: 'web, desktop, and AI', href: '/projects' },
-  { label: 'Get in touch',    stat: 'Open to new roles', sub: 'full-time & freelance', href: '/contact' },
 ];
 
 export default function Home() {
@@ -92,10 +91,10 @@ export default function Home() {
             View Projects
           </Link>
           <Link
-            to="/contact"
+            to="/experience"
             className="inline-flex items-center rounded-lg border border-surface-border px-5 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/40 hover:text-ink-primary"
           >
-            Get in touch
+            View Experience
           </Link>
         </div>
       </section>
@@ -137,7 +136,7 @@ export default function Home() {
       </section>
 
       {/* ── Quick links ──────────────────────────────────────── */}
-      <section className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3 md:mt-20">
+      <section className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-20">
         {quickLinks.map(({ label, stat, sub, href }) => (
           <Link
             key={href}

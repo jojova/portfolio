@@ -13,7 +13,6 @@ Personal portfolio website for Joel John Varghese, built as a client-side single
 - **Home & Overview:** Hero section with role summary, key highlights, bio, and categorized technical skills.
 - **Experience Timeline:** Expandable work history cards with automatically calculated role durations and total experience.
 - **Projects Showcase:** Project cards with tech tags, source/demo links, and availability notes for private repositories.
-- **Contact Page:** Links to GitHub, LinkedIn, and LeetCode alongside a client-side contact form.
 
 ## Project Structure
 
@@ -24,7 +23,7 @@ Personal portfolio website for Joel John Varghese, built as a client-side single
 │   ├── components/  # Layout, navigation, and UI primitives
 │   ├── data/        # Typed profile, experience, projects, and skills data
 │   ├── lib/         # Utility helpers
-│   └── pages/       # Route views (Home, Experience, Projects, Contact)
+│   └── pages/       # Route views (Home, Experience, Projects)
 ├── firebase.json    # Firebase Hosting configuration
 ├── index.html       # HTML entry point
 └── vite.config.ts   # Vite build and alias configuration
