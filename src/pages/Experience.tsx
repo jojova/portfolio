@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import PageWrapper from '@/components/PageWrapper';
 import { experiences, type Experience } from '@/data/experience';
+import { renderHighlightedText } from '@/lib/renderHighlightedText';
 
 function formatDate(ym: string): string {
   const [year, month] = ym.split('-').map(Number);
@@ -81,7 +82,7 @@ function ExperienceItem({ exp, defaultOpen = false }: { exp: Experience; default
             {exp.description.map((point, i) => (
               <li key={i} className="flex gap-2.5 text-xs leading-relaxed text-ink-secondary md:text-[13px]">
                 <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-accent/50" />
-                {point}
+                <span>{renderHighlightedText(point)}</span>
               </li>
             ))}
           </ul>

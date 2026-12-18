@@ -19,7 +19,7 @@ export const projects: Project[] = [
   {
     title: 'WebPage Insights',
     description:
-      'AI-powered web assistant with a FastAPI backend, React/Vite frontend, and Plasmo browser extension. Supports webpage Q&A via RAG (LangChain + ChromaDB), YouTube transcript and text summarization with spaCy, and natural-language CSV analysis and charting with PandasAI.',
+      'Built an **AI web assistant** that lets you chat with any webpage via **RAG**, summarize **YouTube videos**, and query **CSV files** in plain English—paired with a **Chrome extension** for one-click access.',
     tech: [
       'React',
       'TypeScript',
@@ -36,7 +36,7 @@ export const projects: Project[] = [
   {
     title: 'DeskCal',
     description:
-      'Interactive Windows desktop wallpaper calendar and task planner built with Tauri v2 (Rust), React 19, and Tailwind CSS v4. Embeds behind desktop icons via the Win32 WorkerW layer, toggles between click-through and edit modes, and syncs multiple Google Calendar and Tasks accounts via PKCE OAuth 2.0 with local SQLite caching.',
+      'Created a **live Windows wallpaper calendar** that sits behind desktop icons, supports **click-through mode**, and syncs **multiple Google Calendar & Tasks** accounts offline.',
     tech: [
       'Tauri v2',
       'Rust',
@@ -53,7 +53,7 @@ export const projects: Project[] = [
   {
     title: 'Expense Tracker',
     description:
-      'Full-stack personal finance app for tracking income and expenses, pairing a React 19 + TypeScript SPA with a serverless NestJS API on AWS Lambda and DynamoDB. Features Google sign-in via Firebase Auth, month and category filtering, and interactive spending analytics with Recharts.',
+      'Built a **personal finance tracker** to log daily income and expenses, filter by **month or category**, and visualize spending trends on a **serverless AWS** backend.',
     tech: [
       'React 19',
       'TypeScript',
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   {
     title: 'MSMErise',
     description:
-      'Full-stack web platform for micro, small, and medium enterprises (MSMEs) to manage crowdfunding campaigns, track investment portfolios, and list or browse industrial assets. Built with React, Vite, Tailwind CSS, and a NestJS REST API; won 2nd place at the Summer Startup Festival Archathon at GEC Thrissur.',
+      'Co-built an **MSME portal** for **crowdfunding**, **investment tracking**, and an **industrial equipment marketplace**. Won **2nd place** at the Summer Startup Festival Archathon.',
     tech: [
       'React',
       'Vite',
@@ -86,7 +86,7 @@ export const projects: Project[] = [
   {
     title: 'GymStreak',
     description:
-      'Workout tracking web application for logging gym sessions, managing routine templates, and tracking training streaks. Built with React 19, TypeScript, Tailwind CSS v4, Zustand, and Dexie (IndexedDB), backed by Supabase Auth and PostgreSQL.',
+      'Built a **workout tracker** for logging sets and weights with a **90s rest timer**, browsing **routine templates**, and keeping **training streaks** alive.',
     tech: [
       'React 19',
       'TypeScript',
@@ -103,7 +103,7 @@ export const projects: Project[] = [
   {
     title: 'Portfolio',
     description:
-      'Personal portfolio website built as a client-side single-page application with React, TypeScript, Vite, and Tailwind CSS, hosted on Firebase Hosting. Features typed content modules for experience, projects, and skills, an expandable work timeline, and responsive navigation.',
+      'Designed and built my **personal portfolio** as a fast, **type-safe React SPA** with a **dark blue-accented UI** and **Firebase Hosting** deployment.',
     tech: [
       'React',
       'TypeScript',

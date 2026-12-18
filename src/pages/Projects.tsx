@@ -3,6 +3,7 @@ import { ExternalLink } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import PageWrapper from '@/components/PageWrapper';
 import { projects, type Project } from '@/data/projects';
+import { renderHighlightedText } from '@/lib/renderHighlightedText';
 
 function ProjectCard({ project }: { project: Project }) {
   const [noteOpen, setNoteOpen] = useState(false);
@@ -23,7 +24,7 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-1 flex-col p-3.5">
         <h3 className="text-sm font-semibold leading-snug text-ink-primary">{project.title}</h3>
         <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ink-secondary line-clamp-3">
-          {project.description}
+          {renderHighlightedText(project.description)}
         </p>
         <div className="mt-2.5 flex flex-wrap gap-1">
           {project.tech.slice(0, 5).map((t) => (
