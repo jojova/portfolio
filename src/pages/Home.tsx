@@ -5,7 +5,7 @@ import {
   SiDocker, SiJenkins, SiGithubactions, SiAmazondynamodb,
   SiGitlab, SiLinux, SiPytorch, SiOpenapiinitiative, SiWebcomponentsdotorg,
 } from 'react-icons/si';
-import { Link2, GitBranch, Activity, Search, Sparkles } from 'lucide-react';
+import { Link2, GitBranch, Activity, Search, Sparkles, ExternalLink } from 'lucide-react';
 import PageWrapper from '@/components/PageWrapper';
 import { profile } from '@/data/profile';
 import { skillCategories } from '@/data/skills';
@@ -74,10 +74,22 @@ export default function Home() {
 
         {/* Meta rows */}
         <div className="mt-4 space-y-2 border-l-2 border-accent/30 pl-4">
-          {profile.meta.map(({ label, value }) => (
+          {profile.meta.map(({ label, value, href }) => (
             <div key={label} className="flex items-baseline gap-3">
               <span className="w-24 shrink-0 text-xs font-medium text-ink-muted">{label}</span>
-              <span className="text-xs text-ink-secondary md:text-sm">{value}</span>
+              {href ? (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-ink-secondary transition-colors hover:text-accent md:text-sm"
+                >
+                  <span>{value}</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-accent" />
+                </a>
+              ) : (
+                <span className="text-xs text-ink-secondary md:text-sm">{value}</span>
+              )}
             </div>
           ))}
         </div>

@@ -15,8 +15,12 @@ export const profile = {
     { label: 'Studying', value: 'M.Sc. Computer Science, KIT' },
     { label: 'Availability', value: '20 hrs/week during semester, full-time in breaks' },
     { label: 'Previously', value: 'Software Engineer II at Visteon' },
-    { label: 'Published', value: 'Co-author in Nature Portfolio (2025)' },
-  ],
+    {
+      label: 'Published',
+      value: 'Co-author in Nature Portfolio (2025)',
+      href: 'https://doi.org/10.1057/s41599-025-05484-6',
+    },
+  ] as { label: string; value: string; href?: string }[],
   socialLinks: [
     {
       label: 'LinkedIn',
