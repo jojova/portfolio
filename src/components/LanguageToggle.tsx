@@ -44,7 +44,7 @@ export default function LanguageToggle({ compact = false }: { compact?: boolean 
       aria-label={isDe ? 'Switch language to English' : 'Sprache auf Deutsch wechseln'}
       className={
         compact
-          ? 'flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-ink-muted transition-colors hover:text-accent'
+          ? 'flex flex-col items-center justify-center gap-0.5 px-2.5 py-2 text-ink-muted transition-colors hover:text-accent'
           : 'flex w-14 items-center justify-center gap-1.5 rounded-md border border-surface-border bg-surface-raised py-1 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink-primary'
       }
     >
