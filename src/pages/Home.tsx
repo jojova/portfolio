@@ -32,7 +32,7 @@ export default function Home() {
           />
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
-              Open to new roles
+              Karlsruhe, Germany · Open to Working Student roles
             </p>
             <h1 className="mt-0.5 text-xl font-bold leading-tight tracking-tight text-ink-primary">
               {profile.name}
@@ -52,7 +52,7 @@ export default function Home() {
           />
           <div className="flex-1 min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-              Open to new roles
+              Karlsruhe, Germany · Open to Working Student roles
             </p>
             <h1 className="mt-1.5 text-3xl font-bold leading-[1.1] tracking-tight text-ink-primary md:text-4xl lg:text-5xl">
               {profile.name}

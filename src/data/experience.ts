@@ -10,6 +10,17 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    company: 'Karlsruhe Institute of Technology (KIT)',
+    role: 'Praktikum — Speech Translation',
+    location: 'Karlsruhe, Germany',
+    startDate: '2026-10',
+    endDate: null,
+    description: [
+      'Built and evaluated cascaded (**Whisper + NLLB-200**) and end-to-end (**SALMONN-7B with LoRA**) English-to-German speech translation models on **bwUniCluster 3.0** using **PyTorch** and **Hugging Face**.',
+    ],
+    tech: ['PyTorch', 'Hugging Face', 'Whisper', 'NLLB-200', 'SALMONN-7B', 'LoRA'],
+  },
+  {
     company: 'Visteon Corporation',
     role: 'Software Engineer (Promoted to Software Engineer II)',
     location: 'Trivandrum, India',
@@ -19,7 +30,7 @@ export const experiences: Experience[] = [
       'Built **backend APIs** and the **OEM admin dashboard** for AllGo, letting automakers configure vehicle models, variants, and country-specific app releases for **2.2M+ users**.',
       'Created an **AI chatbot** with **LangChain**, **LangGraph**, and **AWS Bedrock** that turns plain-English questions into **SQL via RAG**, renders tables or charts, and enforces content **guardrails**.',
       'Built an **LLM evaluation framework** using **Langfuse** and **LLM-as-a-Judge** to track quality, **TTFT latency**, and cost—cutting inference spend by **~90%**.',
-      'Automated production releases with **Jenkins** and **Docker**, and led **zero-downtime data migrations** across schema updates.',
+      'Automated microservice CI/CD across dev, QA, stage, and prod with **Jenkins** and **Docker**, and built an **automated changelog stage (GitLab APIs)** exporting release-audit Excel sheets on merge.',
       'Revamped **Developer Portal v2** to streamline third-party developer onboarding and new OEM partnerships.',
     ],
     tech: [
@@ -33,6 +44,7 @@ export const experiences: Experience[] = [
       'PostgreSQL',
       'Docker',
       'Jenkins',
+      'GitLab',
     ],
   },
   {
@@ -42,6 +54,7 @@ export const experiences: Experience[] = [
     startDate: '2024-01',
     endDate: '2024-06',
     description: [
+      'Cut AllGo App Store API latency **under 250 ms** using **caching**, **PostgreSQL indexing**, and **connection pooling**.',
       'Built the **Admin Portal PoC** for AllGo in **React** and **TypeScript** to track third-party app performance across OEMs and vehicle models.',
       'Implemented **OEM configuration** workflows and **reporting views** for platform-wide app metrics.',
     ],

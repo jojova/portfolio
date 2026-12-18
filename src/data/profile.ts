@@ -12,9 +12,15 @@ export const profile = {
     { label: 'B.Tech CS, CUSAT', value: '2024' },
   ],
   meta: [
-    { label: 'Currently', value: 'M.Sc. Computer Science, Karlsruhe Institute of Technology' },
-    { label: 'Previously', value: 'Software Engineer II at Visteon Corporation' },
-    { label: 'Education', value: 'B.Tech Computer Science, CUSAT (2024)' },
+    {
+      label: 'Currently',
+      value: 'M.Sc. Computer Science, KIT · Working Student (20 h/wk, full-time in breaks)',
+    },
+    { label: 'Previously', value: 'Software Engineer (Promoted to SWE II), Visteon Corporation' },
+    {
+      label: 'Research',
+      value: 'Co-author, Humanities & Social Sciences Communications (Nature Portfolio, 2025)',
+    },
   ],
   socialLinks: [
     {
