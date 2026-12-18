@@ -6,7 +6,7 @@ import { User, Briefcase, FolderOpen, Sun, Moon } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { uiText } from '@/data/translations';
 import { useLanguage } from '@/context/LanguageContext';
-import LanguageDropdown from '@/components/LanguageDropdown';
+import LanguageToggle from '@/components/LanguageToggle';
 import profilePic from '../assets/image.jpeg';
 
 const iconMap = { FaGithub, FaLinkedin, SiLeetcode };
@@ -84,7 +84,7 @@ export default function Navbar() {
             ))}
             <div className="h-4 w-px bg-surface-border" />
             <div className="flex items-center gap-2">
-              <LanguageDropdown placement="down" />
+              <LanguageToggle />
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -182,7 +182,7 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <LanguageDropdown placement="up" compact />
+          <LanguageToggle compact />
           <button
             type="button"
             onClick={toggleTheme}
