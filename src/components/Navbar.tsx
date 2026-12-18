@@ -193,7 +193,7 @@ export default function Navbar() {
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="flex flex-col items-center justify-center gap-0.5 px-2.5 py-2 text-ink-muted transition-colors hover:text-accent"
+              className="flex w-12 flex-col items-center justify-center gap-0.5 py-2 text-ink-muted transition-colors hover:text-accent"
             >
               {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
               <span className="text-2xs font-medium">{isDark ? t.light : t.dark}</span>
