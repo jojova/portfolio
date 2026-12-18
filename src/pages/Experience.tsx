@@ -40,12 +40,19 @@ function getTotalExperience(): string {
   return rem > 0 ? `${yearStr} ${rem} ${rem === 1 ? 'month' : 'months'}` : yearStr;
 }
 
-function ExperienceItem({ exp }: { exp: Experience }) {
-  const [open, setOpen] = useState(false);
+function ExperienceItem({ exp, defaultOpen = false }: { exp: Experience; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <article className={`rounded-xl border bg-surface-raised shadow-accent-glow-sm transition-all duration-200 ${open ? 'border-accent/50' : 'border-surface-border hover:border-accent/50'}`}>
+    <article
+      className={`overflow-hidden rounded-xl border bg-surface-raised transition-all duration-200 ${
+        open
+          ? 'border-accent/50 shadow-accent-glow-sm'
+          : 'border-surface-border hover:border-accent/50 hover:shadow-accent-glow-sm'
+      }`}
+    >
       <button
+        type="button"
         onClick={() => setOpen((o) => !o)}
         className="w-full text-left px-6 py-5 flex items-start justify-between gap-6 hover:bg-white/[0.02] transition-colors"
         aria-expanded={open}
@@ -82,7 +89,7 @@ function ExperienceItem({ exp }: { exp: Experience }) {
             {exp.tech.map((t) => (
               <span
                 key={t}
-                className="rounded-md border border-surface-border bg-surface-base px-2.5 py-1 text-xs text-ink-muted"
+                className="rounded-md border border-surface-border bg-surface-base px-2.5 py-1 text-xs text-ink-secondary"
               >
                 {t}
               </span>
@@ -98,16 +105,19 @@ export default function Experience() {
   return (
     <PageWrapper>
       <div className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
+          Career
+        </p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
           Experience
         </h1>
         <p className="mt-2 text-sm text-ink-secondary">
           {experiences.length} roles · {getTotalExperience()} total · startups and enterprise
         </p>
       </div>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4">
         {experiences.map((exp, i) => (
-          <ExperienceItem key={i} exp={exp} />
+          <ExperienceItem key={i} exp={exp} defaultOpen={i === 0} />
         ))}
       </div>
     </PageWrapper>

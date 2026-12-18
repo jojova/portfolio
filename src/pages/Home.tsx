@@ -72,7 +72,7 @@ export default function Home() {
         <div className="mt-5 space-y-2 border-l-2 border-accent/30 pl-4">
           {profile.meta.map(({ label, value }) => (
             <div key={label} className="flex gap-3">
-              <span className="w-20 shrink-0 text-xs font-medium text-ink-muted">{label}</span>
+              <span className="w-24 shrink-0 text-xs font-medium text-ink-muted">{label}</span>
               <span className="text-xs text-ink-secondary md:text-sm">{value}</span>
             </div>
           ))}

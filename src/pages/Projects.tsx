@@ -8,8 +8,8 @@ function ProjectCard({ project }: { project: Project }) {
   const [noteOpen, setNoteOpen] = useState(false);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-surface-raised transition-colors hover:border-accent/30">
-      <div className="overflow-hidden bg-surface-base" style={{ aspectRatio: '16/9' }}>
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-surface-border bg-surface-raised transition-all duration-200 hover:border-accent/50 hover:shadow-accent-glow-sm">
+      <div className="overflow-hidden border-b border-surface-border bg-surface-base" style={{ aspectRatio: '16/9' }}>
         <img
           src={project.image}
           alt={project.title}
@@ -29,7 +29,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.tech.map((t) => (
             <span
               key={t}
-              className="rounded-md border border-surface-border bg-surface-base px-2.5 py-1 text-xs text-ink-muted"
+              className="rounded-md border border-surface-border bg-surface-base px-2.5 py-1 text-xs text-ink-secondary"
             >
               {t}
             </span>
@@ -90,10 +90,15 @@ export default function Projects() {
   return (
     <PageWrapper>
       <div className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
+          Selected Work
+        </p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink-primary md:text-4xl">
           Projects
         </h1>
-        <p className="mt-2 text-sm text-ink-secondary">{projects.length} projects</p>
+        <p className="mt-2 text-sm text-ink-secondary">
+          {projects.length} shipped · web, desktop, and AI systems
+        </p>
       </div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {projects.map((project) => (
