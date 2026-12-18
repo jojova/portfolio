@@ -25,9 +25,13 @@ export default function Navbar() {
 
   function toggleTheme() {
     const next = !isDark;
+    const root = document.documentElement;
+    root.classList.add('no-transitions');
     setIsDark(next);
-    document.documentElement.classList.toggle('dark', next);
+    root.classList.toggle('dark', next);
     localStorage.setItem('theme', next ? 'dark' : 'light');
+    void root.offsetHeight;
+    root.classList.remove('no-transitions');
   }
 
   useEffect(() => {

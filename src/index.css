@@ -83,7 +83,12 @@
   body {
     background-color: rgb(var(--surface-base));
     color: rgb(var(--ink-primary));
-    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .no-transitions *,
+  .no-transitions *::before,
+  .no-transitions *::after {
+    transition: none !important;
   }
 }
 
