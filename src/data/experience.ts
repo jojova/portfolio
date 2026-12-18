@@ -11,10 +11,10 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     company: 'Visteon Corporation',
-    role: 'Software Engineer',
+    role: 'Software Engineer II',
     location: 'Trivandrum, India',
     startDate: '2024-08',
-    endDate: null,
+    endDate: '2026-09',
     description: [
       'Built backend APIs and OEM admin dashboard for vehicle management — enabling OEMs to configure models, variants, and country-specific app releases across multiple vehicle models and variants serving 2.2M+ users.',
       'Developed an AI chatbot using LangChain, LangGraph, and AWS Bedrock that converts natural language queries into SQL via RAG, renders results as tables or visual graphs, and includes guardrails for sensitive content filtering.',

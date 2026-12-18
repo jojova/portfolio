@@ -17,7 +17,7 @@ const skillIconMap: Record<string, React.ElementType> = {
 
 const quickLinks = [
   { label: 'Work experience', stat: '3 roles', sub: 'startups & enterprise', href: '/experience' },
-  { label: 'Projects',        stat: '4 shipped', sub: 'web, AI, and research', href: '/projects' },
+  { label: 'Projects',        stat: '6 shipped', sub: 'web, desktop, and AI', href: '/projects' },
   { label: 'Get in touch',    stat: 'Open to new roles', sub: 'full-time & freelance', href: '/contact' },
 ];
 
