@@ -182,6 +182,7 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <div className="h-7 w-px shrink-0 bg-surface-border" />
           <LanguageToggle compact />
           <button
             type="button"
