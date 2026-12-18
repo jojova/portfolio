@@ -1,30 +1,38 @@
-# React + TypeScript + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio website for Joel John Varghese, built as a client-side single-page application with React, TypeScript, and Vite. Content is driven by typed data modules in `src/data/` and deployed as static assets to Firebase Hosting.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Frontend:** React 18, TypeScript, React Router, Tailwind CSS, Framer Motion, Radix UI, Lucide React, React Icons
+- **Build & Tooling:** Vite, PostCSS, ESLint, Prettier
+- **Hosting:** Firebase Hosting
 
-## Expanding the ESLint configuration
+## Core Features
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- **Home & Overview:** Hero section with role summary, key highlights, bio, and categorized technical skills.
+- **Experience Timeline:** Expandable work history cards with automatically calculated role durations and total experience.
+- **Projects Showcase:** Project cards with tech tags, source/demo links, and availability notes for private repositories.
+- **Contact Page:** Links to GitHub, LinkedIn, and LeetCode alongside a client-side contact form.
 
-- Configure the top-level `parserOptions` property like this:
+## Project Structure
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json', './tsconfig.app.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```text
+├── public/          # Static assets and headers
+├── src/
+│   ├── assets/      # Images and favicon
+│   ├── components/  # Layout, navigation, and UI primitives
+│   ├── data/        # Typed profile, experience, projects, and skills data
+│   ├── lib/         # Utility helpers
+│   └── pages/       # Route views (Home, Experience, Projects, Contact)
+├── firebase.json    # Firebase Hosting configuration
+├── index.html       # HTML entry point
+└── vite.config.ts   # Vite build and alias configuration
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Quick Start
+
+```bash
+npm install
+npm run dev
+```
