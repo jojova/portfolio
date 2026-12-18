@@ -7,6 +7,7 @@ import {
 } from 'react-icons/si';
 import { Link2, GitBranch, Activity, Search, Sparkles, ExternalLink } from 'lucide-react';
 import PageWrapper from '@/components/PageWrapper';
+import BlurImage from '@/components/BlurImage';
 import { profile } from '@/data/profile';
 import { skillCategories } from '@/data/skills';
 import { uiText } from '@/data/translations';
@@ -31,13 +32,13 @@ export default function Home() {
       <section>
         {/* Mobile: photo + name inline */}
         <div className="flex items-center gap-4 md:hidden">
-          <img
+          <BlurImage
             src={profilePic}
+            placeholder={profile.avatarPlaceholder}
             alt={profile.name}
-            decoding="async"
-            draggable={false}
-            onContextMenu={(e) => e.preventDefault()}
-            className="h-14 w-14 shrink-0 rounded-xl object-cover select-none"
+            loading="eager"
+            fetchPriority="high"
+            wrapperClassName="h-14 w-14 shrink-0 rounded-xl"
           />
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
@@ -51,13 +52,13 @@ export default function Home() {
 
         {/* Desktop hero */}
         <div className="hidden md:flex md:items-center md:gap-8">
-          <img
+          <BlurImage
             src={profilePic}
+            placeholder={profile.avatarPlaceholder}
             alt={profile.name}
-            decoding="async"
-            draggable={false}
-            onContextMenu={(e) => e.preventDefault()}
-            className="h-24 w-24 shrink-0 rounded-2xl object-cover select-none"
+            loading="eager"
+            fetchPriority="high"
+            wrapperClassName="h-24 w-24 shrink-0 rounded-2xl"
           />
           <div className="flex-1 min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">

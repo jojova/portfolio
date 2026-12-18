@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import PageWrapper from '@/components/PageWrapper';
+import BlurImage from '@/components/BlurImage';
 import { projects, type Project } from '@/data/projects';
 import { renderHighlightedText } from '@/lib/renderHighlightedText';
 import { uiText } from '@/data/translations';
@@ -14,17 +15,15 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-surface-border bg-surface-raised transition-all duration-200 hover:border-accent/50 hover:shadow-accent-glow-sm">
-      <div className="h-32 overflow-hidden border-b border-surface-border bg-surface-base">
-        <img
-          src={project.image}
-          alt={project.title}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          onContextMenu={(e) => e.preventDefault()}
-          className="h-full w-full select-none object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-        />
-      </div>
+      <BlurImage
+        src={project.image}
+        placeholder={project.placeholder}
+        alt={project.title}
+        loading="lazy"
+        fit="contain"
+        wrapperClassName="h-32 border-b border-surface-border bg-surface-base"
+        className="transition-transform duration-500 group-hover:scale-[1.02]"
+      />
       <div className="flex flex-1 flex-col p-3.5">
         <h3 className="text-sm font-semibold leading-snug text-ink-primary">{project.title}</h3>
         <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ink-secondary line-clamp-3">
