@@ -11,7 +11,7 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     company: 'Karlsruhe Institute of Technology (KIT)',
-    role: 'Praktikum — Speech Translation',
+    role: 'Praktikum: Speech Translation',
     location: 'Karlsruhe, Germany',
     startDate: '2026-10',
     endDate: null,
@@ -29,7 +29,7 @@ export const experiences: Experience[] = [
     description: [
       'Built **backend APIs** and the **OEM admin dashboard** for AllGo, letting automakers configure vehicle models, variants, and country-specific app releases for **2.2M+ users**.',
       'Created an **AI chatbot** with **LangChain**, **LangGraph**, and **AWS Bedrock** that turns plain-English questions into **SQL via RAG**, renders tables or charts, and enforces content **guardrails**.',
-      'Built an **LLM evaluation framework** using **Langfuse** and **LLM-as-a-Judge** to track quality, **TTFT latency**, and cost—cutting inference spend by **~90%**.',
+      'Built an **LLM evaluation framework** with **Langfuse** and **LLM-as-a-Judge** to track quality, **TTFT latency**, and cost, cutting inference spend by **~90%**.',
       'Automated microservice CI/CD across dev, QA, stage, and prod with **Jenkins** and **Docker**, and built an **automated changelog stage (GitLab APIs)** exporting release-audit Excel sheets on merge.',
       'Revamped **Developer Portal v2** to streamline third-party developer onboarding and new OEM partnerships.',
     ],
@@ -68,7 +68,7 @@ export const experiences: Experience[] = [
     endDate: '2023-07',
     description: [
       'Built **Bootstrap**, a **QR-code asset management** web app deployed to production and actively used by **two restaurants in Singapore**.',
-      'Shipped the **full stack in 3 months**—**React** frontend, **NestJS** APIs, and **AWS** infrastructure (**RDS**, **Lambda**, **EC2**, **API Gateway**).',
+      'Shipped the **full stack in 3 months** with a **React** frontend, **NestJS** APIs, and **AWS** infrastructure (**RDS**, **Lambda**, **EC2**, **API Gateway**).',
     ],
     tech: ['React', 'TypeScript', 'NestJS', 'AWS', 'REST APIs'],
   },

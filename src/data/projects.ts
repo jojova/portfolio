@@ -19,7 +19,7 @@ export const projects: Project[] = [
   {
     title: 'WebPage Insights',
     description:
-      'Built an **AI web assistant** that lets you chat with any webpage via **RAG**, summarize **YouTube videos**, and query **CSV files** in plain English—paired with a **Chrome extension** for one-click access.',
+      'Built an **AI web assistant** for chatting with webpages via **RAG**, summarizing **YouTube videos**, and querying **CSV files** in plain English, paired with a **Chrome extension**.',
     tech: [
       'React',
       'TypeScript',

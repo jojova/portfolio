@@ -3,7 +3,9 @@ import {
   SiTypescript, SiPython, SiPostgresql, SiReact, SiWebpack,
   SiNestjs, SiNodedotjs, SiExpress, SiAmazonaws,
   SiDocker, SiJenkins, SiGithubactions, SiAmazondynamodb,
+  SiGitlab, SiLinux, SiPytorch, SiOpenapiinitiative, SiWebcomponentsdotorg,
 } from 'react-icons/si';
+import { Link2, GitBranch, Activity, Search, Sparkles } from 'lucide-react';
 import PageWrapper from '@/components/PageWrapper';
 import { profile } from '@/data/profile';
 import { skillCategories } from '@/data/skills';
@@ -13,6 +15,8 @@ const skillIconMap: Record<string, React.ElementType> = {
   SiTypescript, SiPython, SiPostgresql, SiReact, SiWebpack,
   SiNestjs, SiNodedotjs, SiExpress, SiAmazonaws,
   SiDocker, SiJenkins, SiGithubactions, SiAmazondynamodb,
+  SiGitlab, SiLinux, SiPytorch, SiOpenapiinitiative, SiWebcomponentsdotorg,
+  Link2, GitBranch, Activity, Search, Sparkles,
 };
 
 export default function Home() {
@@ -32,7 +36,7 @@ export default function Home() {
           />
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
-              Karlsruhe, Germany · Open to Working Student roles
+              Working Student · Karlsruhe, Germany
             </p>
             <h1 className="mt-0.5 text-xl font-bold leading-tight tracking-tight text-ink-primary">
               {profile.name}
@@ -52,7 +56,7 @@ export default function Home() {
           />
           <div className="flex-1 min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-              Karlsruhe, Germany · Open to Working Student roles
+              Working Student · Karlsruhe, Germany
             </p>
             <h1 className="mt-1.5 text-3xl font-bold leading-[1.1] tracking-tight text-ink-primary md:text-4xl lg:text-5xl">
               {profile.name}
@@ -69,9 +73,9 @@ export default function Home() {
         </p>
 
         {/* Meta rows */}
-        <div className="mt-3.5 space-y-1.5 border-l-2 border-accent/30 pl-4">
+        <div className="mt-4 space-y-2 border-l-2 border-accent/30 pl-4">
           {profile.meta.map(({ label, value }) => (
-            <div key={label} className="flex gap-3">
+            <div key={label} className="flex items-baseline gap-3">
               <span className="w-24 shrink-0 text-xs font-medium text-ink-muted">{label}</span>
               <span className="text-xs text-ink-secondary md:text-sm">{value}</span>
             </div>
