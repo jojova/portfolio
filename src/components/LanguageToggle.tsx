@@ -45,7 +45,7 @@ export default function LanguageToggle({ compact = false }: { compact?: boolean 
       className={
         compact
           ? 'flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-ink-muted transition-colors hover:text-accent'
-          : 'flex items-center gap-1.5 rounded-md border border-surface-border bg-surface-raised px-2 py-1 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink-primary'
+          : 'flex w-14 items-center justify-center gap-1.5 rounded-md border border-surface-border bg-surface-raised py-1 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink-primary'
       }
     >
       <Flag className={compact ? 'h-3.5 w-5 rounded-[2px]' : 'h-3 w-4 rounded-[2px]'} />
