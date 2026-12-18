@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { setUrlParam } from '@/lib/utils';
 
 export type Lang = 'en' | 'de';
 
@@ -12,16 +13,19 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
     if (typeof window === 'undefined') return 'en';
+    const param = new URLSearchParams(window.location.search).get('lang');
+    if (param === 'en' || param === 'de') return param;
     return localStorage.getItem('lang') === 'de' ? 'de' : 'en';
   });
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    localStorage.setItem('lang', lang);
+    setUrlParam('lang', lang);
   }, [lang]);
 
   function setLang(next: Lang) {
     setLangState(next);
-    localStorage.setItem('lang', next);
   }
 
   return (

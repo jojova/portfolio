@@ -6,6 +6,7 @@ import { User, Briefcase, FolderOpen, Sun, Moon } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { uiText } from '@/data/translations';
 import { useLanguage } from '@/context/LanguageContext';
+import { setUrlParam } from '@/lib/utils';
 import LanguageToggle from '@/components/LanguageToggle';
 import profilePic from '../assets/image.jpeg';
 
@@ -27,6 +28,11 @@ export default function Navbar() {
       : true,
   );
 
+  useEffect(() => {
+    setUrlParam('lang', lang);
+    setUrlParam('theme', isDark ? 'dark' : 'light');
+  }, [lang, isDark, pathname]);
+
   function toggleTheme() {
     const next = !isDark;
     const root = document.documentElement;
@@ -34,6 +40,7 @@ export default function Navbar() {
     setIsDark(next);
     root.classList.toggle('dark', next);
     localStorage.setItem('theme', next ? 'dark' : 'light');
+    setUrlParam('theme', next ? 'dark' : 'light');
     window.setTimeout(() => {
       root.classList.remove('theme-transition');
     }, 320);
