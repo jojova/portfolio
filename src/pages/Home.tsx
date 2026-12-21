@@ -7,7 +7,7 @@ import {
   SiDocker, SiJenkins, SiGithubactions, SiAmazondynamodb,
   SiGitlab, SiLinux, SiPytorch, SiOpenapiinitiative, SiWebcomponentsdotorg,
 } from 'react-icons/si';
-import { Link2, GitBranch, Activity, Search, Sparkles, ExternalLink } from 'lucide-react';
+import { Link2, GitBranch, Activity, Search, Sparkles, ExternalLink, ArrowUpRight } from 'lucide-react';
 import PageWrapper from '@/components/PageWrapper';
 import BlurImage from '@/components/BlurImage';
 import { profile } from '@/data/profile';
@@ -57,15 +57,16 @@ export default function Home() {
             alt={profile.name}
             loading="eager"
             fetchPriority="high"
-            wrapperClassName="h-14 w-14 shrink-0 rounded-xl"
+            wrapperClassName="h-14 w-14 shrink-0 rounded-full ring-1 ring-surface-border"
           />
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
-              {t.eyebrow}
-            </p>
-            <h1 className="mt-0.5 text-xl font-bold leading-tight tracking-tight text-ink-primary">
+            <h1 className="text-xl font-semibold leading-tight tracking-tight text-ink-primary">
               {profile.name}
             </h1>
+            <p className="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] text-ink-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              {t.eyebrow}
+            </p>
           </div>
         </motion.div>
 
@@ -78,7 +79,7 @@ export default function Home() {
               : { opacity: 1, y: 0, scale: 1 }
           }
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden md:flex md:items-center md:gap-8"
+          className="hidden md:flex md:items-center md:gap-7"
         >
           <BlurImage
             src={profilePic}
@@ -86,99 +87,100 @@ export default function Home() {
             alt={profile.name}
             loading="eager"
             fetchPriority="high"
-            wrapperClassName="h-24 w-24 shrink-0 rounded-2xl"
+            wrapperClassName="h-24 w-24 shrink-0 rounded-full ring-1 ring-surface-border"
           />
           <div className="flex-1 min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-              {t.eyebrow}
-            </p>
-            <h1 className="mt-1.5 text-3xl font-bold leading-[1.1] tracking-tight text-ink-primary md:text-4xl lg:text-5xl">
+            <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-ink-primary lg:text-4xl">
               {profile.name}
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-ink-secondary md:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-ink-secondary md:text-[15px]">
               {t.role}
+            </p>
+            <p className="mt-2 inline-flex items-center gap-2 font-mono text-xs text-ink-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              {t.eyebrow}
             </p>
           </div>
         </motion.div>
 
         {/* Role — mobile only */}
-        <p className="mt-2 text-sm leading-relaxed text-ink-secondary md:hidden">
+        <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary md:hidden">
           {t.role}
         </p>
 
-        {/* Meta rows */}
-        <div className="mt-4 space-y-2 border-l-2 border-accent/30 pl-4">
+        {/* Spec-sheet meta table */}
+        <dl className="mt-5 divide-y divide-surface-border border-y border-surface-border">
           {t.meta.map(({ label, value, href }) => (
-            <div key={label} className="flex items-baseline gap-3">
-              <span className="w-24 shrink-0 text-xs font-medium text-ink-muted">{label}</span>
-              {href ? (
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent md:text-sm"
-                >
-                  <span>{value}</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                </a>
-              ) : (
-                <span className="text-xs text-ink-secondary md:text-sm">{value}</span>
-              )}
+            <div key={label} className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-baseline sm:gap-4">
+              <dt className="w-28 shrink-0 font-mono text-xs text-ink-muted">{label}</dt>
+              <dd className="text-xs text-ink-primary sm:text-sm">
+                {href ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent"
+                  >
+                    <span>{value}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                  </a>
+                ) : (
+                  value
+                )}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
 
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap items-center gap-4">
           <Link
             to="/projects"
-            className="inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-surface-base transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-md bg-ink-primary px-4 py-2 text-xs font-medium text-surface-base transition-opacity hover:opacity-90 sm:text-sm"
           >
-            {t.viewProjects}
+            <span>{t.viewProjects}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
           <Link
             to="/experience"
-            className="inline-flex items-center rounded-lg border border-surface-border px-4 py-2 text-sm font-medium text-ink-secondary transition-colors hover:border-accent/40 hover:text-ink-primary"
+            className="inline-flex items-center gap-1.5 rounded-md border border-surface-border px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-ink-muted hover:text-ink-primary sm:text-sm"
           >
-            {t.viewExperience}
+            <span>{t.viewExperience}</span>
           </Link>
         </div>
       </section>
 
-      {/* ── Divider ──────────────────────────────────────────── */}
-      <div className="my-5 h-px bg-surface-border md:my-6" />
-
       {/* ── Tech stack ───────────────────────────────────────── */}
-      <section>
-        <h2 className="mb-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-secondary">
-          {t.techStack}
+      <section className="mt-7">
+        <h2 className="mb-3 font-mono text-xs font-medium text-ink-muted">
+          // {t.techStack}
         </h2>
-        <div className="space-y-3">
+        <div className="divide-y divide-surface-border border-y border-surface-border">
           {skillCategories.map(({ category, skills }) => (
-            <div key={category} className="flex gap-3">
-              <div className="mt-1 w-0.5 shrink-0 rounded-full bg-accent/40" />
-              <div>
-                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-secondary">
-                  {t.categories[category] ?? category}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {skills.map((skill) => {
-                    const Icon = skill.icon ? skillIconMap[skill.icon] : null;
-                    return (
-                      <span
-                        key={skill.name}
-                        className="flex items-center gap-1.5 rounded-md border border-surface-border bg-surface-raised px-2.5 py-1 text-xs text-ink-secondary"
-                      >
-                        {Icon && (
-                          <Icon
-                            className="h-3 w-3 shrink-0 text-accent"
-                            style={skill.iconColor ? { color: skill.iconColor } : undefined}
-                          />
-                        )}
-                        {skill.name}
-                      </span>
-                    );
-                  })}
-                </div>
+            <div
+              key={category}
+              className="flex flex-col gap-1.5 py-2.5 sm:flex-row sm:items-center sm:gap-4"
+            >
+              <p className="w-28 shrink-0 font-mono text-xs text-ink-muted">
+                {t.categories[category] ?? category}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                {skills.map((skill) => {
+                  const Icon = skill.icon ? skillIconMap[skill.icon] : null;
+                  return (
+                    <span
+                      key={skill.name}
+                      className="inline-flex items-center gap-1.5 text-xs text-ink-primary sm:text-[13px]"
+                    >
+                      {Icon && (
+                        <Icon
+                          className="h-3.5 w-3.5 shrink-0 text-accent"
+                          style={skill.iconColor ? { color: skill.iconColor } : undefined}
+                        />
+                      )}
+                      {skill.name}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           ))}

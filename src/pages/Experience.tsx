@@ -63,57 +63,50 @@ function ExperienceItem({
   const t = uiText[lang].experience;
 
   return (
-    <article
-      className={`overflow-hidden rounded-xl border bg-surface-raised transition-all duration-200 ${
-        open
-          ? 'border-accent/50 shadow-accent-glow-sm'
-          : 'border-surface-border hover:border-accent/50 hover:shadow-accent-glow-sm'
-      }`}
-    >
+    <article className="py-3.5">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full text-left px-5 py-3.5 flex items-start justify-between gap-6 hover:bg-surface-overlay/50 transition-colors"
+        className="group flex w-full flex-col gap-1 text-left md:flex-row md:items-baseline md:gap-6"
         aria-expanded={open}
       >
-        <div className="flex flex-col gap-1 min-w-0">
+        <div className="shrink-0 font-mono text-xs text-ink-muted md:w-44">
           <div>
-            <p className="text-[15px] font-semibold leading-snug text-ink-primary">{localized.role}</p>
-            <p className="mt-0.5 text-sm font-medium text-accent">{exp.company}</p>
+            {formatDate(exp.startDate, lang)} – {exp.endDate ? formatDate(exp.endDate, lang) : t.present}
           </div>
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-secondary">
-            <span>{formatDate(exp.startDate, lang)} – {exp.endDate ? formatDate(exp.endDate, lang) : t.present}</span>
-            <span className="opacity-30">·</span>
-            <span>{getDuration(exp.startDate, exp.endDate, lang)}</span>
-            <span className="opacity-30">·</span>
-            <span>{localized.location}</span>
+          <div className="mt-0.5 text-[11px] text-ink-muted/80">
+            {getDuration(exp.startDate, exp.endDate, lang)}
           </div>
         </div>
-        <ChevronDown
-          className={`h-4 w-4 shrink-0 mt-0.5 text-ink-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
-        />
+
+        <div className="flex flex-1 items-start justify-between gap-4 min-w-0">
+          <div className="min-w-0">
+            <p className="text-[15px] font-semibold leading-snug text-ink-primary transition-colors group-hover:text-accent">
+              {localized.role}
+            </p>
+            <p className="mt-0.5 text-xs text-ink-secondary md:text-sm">
+              {exp.company} <span className="text-ink-muted">· {localized.location}</span>
+            </p>
+          </div>
+          <ChevronDown
+            className={`mt-1 h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 ${open ? 'rotate-180 text-accent' : ''}`}
+          />
+        </div>
       </button>
 
       {open && (
-        <div className="border-t border-surface-border px-5 pt-3.5 pb-4">
+        <div className="mt-3 md:pl-[12.5rem]">
           <ul className="space-y-1.5">
             {localized.description.map((point, i) => (
               <li key={i} className="flex gap-2.5 text-xs leading-relaxed text-ink-secondary md:text-[13px]">
-                <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-accent/50" />
+                <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-ink-muted" />
                 <span>{renderHighlightedText(point)}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-3.5 flex flex-wrap gap-1.5">
-            {exp.tech.map((t) => (
-              <span
-                key={t}
-                className="rounded-md border border-surface-border bg-surface-base px-2 py-0.5 text-[11px] text-ink-secondary"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
+          <p className="mt-2.5 font-mono text-[11px] text-ink-muted">
+            {exp.tech.join(' · ')}
+          </p>
         </div>
       )}
     </article>
@@ -126,18 +119,15 @@ export default function Experience() {
 
   return (
     <PageWrapper>
-      <div className="mb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-          {t.eyebrow}
-        </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink-primary md:text-3xl">
+      <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-primary md:text-3xl">
           {t.title}
         </h1>
-        <p className="mt-1 text-xs text-ink-secondary md:text-sm">
-          {experiences.length} {t.rolesLabel} · {getTotalExperience(lang)} {t.totalLabel} · {t.subtitleSuffix}
+        <p className="font-mono text-xs text-ink-muted">
+          {experiences.length} {t.rolesLabel} · {getTotalExperience(lang)} {t.totalLabel}
         </p>
       </div>
-      <div className="flex flex-col gap-3">
+      <div className="divide-y divide-surface-border border-y border-surface-border">
         {experiences.map((exp, i) => (
           <ExperienceItem
             key={i}

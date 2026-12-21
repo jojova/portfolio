@@ -26,7 +26,7 @@ export default function Navbar() {
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined'
       ? document.documentElement.classList.contains('dark')
-      : true,
+      : false,
   );
 
   useEffect(() => {

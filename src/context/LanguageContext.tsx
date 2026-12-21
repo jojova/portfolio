@@ -15,7 +15,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     if (typeof window === 'undefined') return 'en';
     const param = new URLSearchParams(window.location.search).get('lang');
     if (param === 'en' || param === 'de') return param;
-    return localStorage.getItem('lang') === 'de' ? 'de' : 'en';
+    const saved = localStorage.getItem('lang');
+    if (saved === 'en' || saved === 'de') return saved;
+    return navigator.language?.toLowerCase().startsWith('de') ? 'de' : 'en';
   });
 
   useEffect(() => {
