@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import { User, Briefcase, FolderOpen, Sun, Moon } from 'lucide-react';
@@ -59,23 +60,34 @@ export default function Navbar() {
       {/* ── Desktop top bar ─────────────────────────────────────── */}
       <header className="fixed inset-x-0 top-0 z-50 hidden border-b border-surface-border bg-surface-base/90 backdrop-blur-md md:block">
         <nav className="mx-auto grid h-14 max-w-5xl grid-cols-[1fr_auto_1fr] items-center px-8">
-          {/* Logo — fades in when hero name scrolls out of view */}
+          {/* Logo — glides in when hero name scrolls out of view */}
           <Link
             to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className={`justify-self-start group flex items-center gap-2.5 transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            className={`justify-self-start group flex items-center gap-2.5 ${scrolled ? '' : 'pointer-events-none'}`}
           >
-            <img
-              src={profilePic}
-              alt={profile.name}
-              decoding="async"
-              draggable={false}
-              onContextMenu={(e) => e.preventDefault()}
-              className="h-7 w-7 rounded-full object-cover ring-1 ring-accent/40 transition-all group-hover:ring-accent select-none"
-            />
-            <span className="text-sm font-medium tracking-tight text-ink-primary">
-              {profile.name}
-            </span>
+            <motion.div
+              initial={false}
+              animate={
+                scrolled
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: -6, scale: 0.94 }
+              }
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-2.5"
+            >
+              <img
+                src={profilePic}
+                alt={profile.name}
+                decoding="async"
+                draggable={false}
+                onContextMenu={(e) => e.preventDefault()}
+                className="h-7 w-7 rounded-full object-cover ring-1 ring-accent/40 transition-all group-hover:ring-accent select-none"
+              />
+              <span className="text-sm font-medium tracking-tight text-ink-primary">
+                {profile.name}
+              </span>
+            </motion.div>
           </Link>
 
           {/* Nav links + theme toggle */}
@@ -131,23 +143,34 @@ export default function Navbar() {
       {/* ── Mobile top bar ──────────────────────────────────────── */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-surface-border bg-surface-base/90 backdrop-blur-md md:hidden">
         <div className="flex h-12 items-center justify-between px-5">
-          {/* Logo — fades in when hero name scrolls out of view */}
+          {/* Logo — glides in when hero name scrolls out of view */}
           <Link
             to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className={`flex items-center gap-2 transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            className={scrolled ? '' : 'pointer-events-none'}
           >
-            <img
-              src={profilePic}
-              alt={profile.name}
-              decoding="async"
-              draggable={false}
-              onContextMenu={(e) => e.preventDefault()}
-              className="h-6 w-6 rounded-full object-cover ring-1 ring-accent/40 select-none"
-            />
-            <span className="text-sm font-medium tracking-tight text-ink-primary">
-              {profile.name}
-            </span>
+            <motion.div
+              initial={false}
+              animate={
+                scrolled
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: -6, scale: 0.94 }
+              }
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-2"
+            >
+              <img
+                src={profilePic}
+                alt={profile.name}
+                decoding="async"
+                draggable={false}
+                onContextMenu={(e) => e.preventDefault()}
+                className="h-6 w-6 rounded-full object-cover ring-1 ring-accent/40 select-none"
+              />
+              <span className="text-sm font-medium tracking-tight text-ink-primary">
+                {profile.name}
+              </span>
+            </motion.div>
           </Link>
 
           {/* Social icons visible on mobile top bar */}

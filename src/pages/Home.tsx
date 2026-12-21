@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   SiTypescript, SiPython, SiPostgresql, SiReact, SiWebpack,
   SiNestjs, SiNodedotjs, SiExpress, SiAmazonaws,
@@ -25,13 +27,30 @@ const skillIconMap: Record<string, React.ElementType> = {
 export default function Home() {
   const { lang } = useLanguage();
   const t = uiText[lang].home;
+  const [heroHidden, setHeroHidden] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setHeroHidden(window.scrollY > 60);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <PageWrapper>
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section>
         {/* Mobile: photo + name inline */}
-        <div className="flex items-center gap-4 md:hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 6, scale: 0.98 }}
+          animate={
+            heroHidden
+              ? { opacity: 0, y: -6, scale: 0.96 }
+              : { opacity: 1, y: 0, scale: 1 }
+          }
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center gap-4 md:hidden"
+        >
           <BlurImage
             src={profilePic}
             placeholder={profile.avatarPlaceholder}
@@ -48,10 +67,19 @@ export default function Home() {
               {profile.name}
             </h1>
           </div>
-        </div>
+        </motion.div>
 
         {/* Desktop hero */}
-        <div className="hidden md:flex md:items-center md:gap-8">
+        <motion.div
+          initial={{ opacity: 0, y: 8, scale: 0.98 }}
+          animate={
+            heroHidden
+              ? { opacity: 0, y: -8, scale: 0.96 }
+              : { opacity: 1, y: 0, scale: 1 }
+          }
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="hidden md:flex md:items-center md:gap-8"
+        >
           <BlurImage
             src={profilePic}
             placeholder={profile.avatarPlaceholder}
@@ -71,7 +99,7 @@ export default function Home() {
               {t.role}
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Role — mobile only */}
         <p className="mt-2 text-sm leading-relaxed text-ink-secondary md:hidden">
